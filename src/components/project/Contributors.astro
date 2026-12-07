@@ -1,0 +1,259 @@
+---
+/**
+ * Contributors — the people behind a project, each with a round photo, a role and a short contribution.
+ *
+ *   import Contributors from '@components/project/Contributors.astro';
+ *
+ *   <Contributors
+ *     layout="cards"
+ *     people={[
+ *       { name: 'Alexandros Kontogiannis', role: 'Lead developer', photo: '/assets/img/people/alex.jpg',
+ *         text: 'Designed the solver and the inverse framework.', link: 'https://github.com/…', me: true },
+ *       { name: 'Jane Doe', role: 'Experiments', text: 'Ran the flow-MRI scans.' },
+ *     ]}
+ *   />
+ *
+ * layout:
+ *   'cards'  — a grid of tall cards: photo on top, centred text (default)
+ *   'rows'   — one box with a row per person: photo left, text right
+ *   'tiles'  — two-column grid of wide cards: photo left, text right
+ *
+ * Each person: name (required), role, text, photo (else initials are shown), link (name becomes a link),
+ * me: true (outlines that person in pink, e.g. to mark yourself),
+ * student: true (outlines that person in green, e.g. PhD students — the same green as tip boxes).
+ */
+interface Person {
+  name: string;
+  role?: string;
+  text?: string;
+  photo?: string;
+  link?: string;
+  me?: boolean;
+  student?: boolean;
+}
+interface Props {
+  people: Person[];
+  layout?: 'cards' | 'rows' | 'tiles';
+  title?: string;
+}
+import { withBase } from '@utils/base';
+
+const { people, layout = 'cards', title } = Astro.props;
+const initials = (name: string) =>
+  name
+    .split(/\s+/)
+    .filter(Boolean)
+    .map((w) => w[0])
+    .slice(0, 2)
+    .join('')
+    .toUpperCase();
+const src = (p: string) => (p.includes('://') ? p : withBase(p));
+---
+
+<section class:list={['pcon', `pcon-${layout}`]}>
+  {title && <h4 class="pcon-title">{title}</h4>}
+  <div class="pcon-list">
+    {
+      people.map((p) => (
+        <article class:list={['pcon-person', { 'pcon-me': p.me, 'pcon-student': p.student && !p.me }]}>
+          {p.photo ? (
+            <img class="pcon-photo" src={src(p.photo)} alt={p.name} loading="lazy" />
+          ) : (
+            <span class="pcon-photo pcon-initials" aria-hidden="true">
+              {initials(p.name)}
+            </span>
+          )}
+          <div class="pcon-body">
+            <div class="pcon-name">
+              {p.link ? (
+                <a href={p.link} target={p.link.startsWith('http') ? '_blank' : undefined} rel="noopener">
+                  {p.name}
+                </a>
+              ) : (
+                p.name
+              )}
+            </div>
+            {p.role && <div class="pcon-role">{p.role}</div>}
+            {p.text && <p class="pcon-text" set:html={p.text} />}
+          </div>
+        </article>
+      ))
+    }
+  </div>
+</section>
+
+<style>
+  .pcon {
+    --pcon-accent: var(--global-theme-color);
+    --pcon-pink: var(--theme-pink, #e0569f);
+    --pcon-green: #2da44e;
+    margin: 1.75rem 0;
+  }
+  .pcon-title {
+    margin: 0 0 0.75rem;
+    font-size: 0.8rem;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--global-text-color-light);
+  }
+  .pcon-person {
+    border: 1px solid var(--global-divider-color);
+    border-radius: 10px;
+    background: var(--global-card-bg-color);
+  }
+  .pcon-me {
+    border-color: color-mix(in srgb, var(--pcon-pink) 70%, transparent);
+  }
+  .pcon-photo {
+    flex: none;
+    width: var(--pcon-size);
+    height: var(--pcon-size);
+    border-radius: 50%;
+    object-fit: cover;
+    border: 2px solid var(--global-divider-color);
+    background: var(--global-bg-color);
+  }
+  .pcon-me .pcon-photo {
+    border-color: var(--pcon-pink);
+  }
+  .pcon-student {
+    border-color: color-mix(in srgb, var(--pcon-green) 70%, transparent);
+  }
+  .pcon-student .pcon-photo {
+    border-color: var(--pcon-green);
+  }
+  .pcon-student .pcon-initials {
+    color: var(--pcon-green);
+    background: color-mix(in srgb, var(--pcon-green) 14%, var(--global-card-bg-color));
+  }
+  .pcon-student .pcon-role {
+    color: var(--pcon-green);
+    background: color-mix(in srgb, var(--pcon-green) 14%, transparent);
+  }
+  .pcon-initials {
+    display: inline-grid;
+    place-items: center;
+    font-weight: 700;
+    font-size: calc(var(--pcon-size) * 0.34);
+    color: var(--pcon-accent);
+    background: color-mix(in srgb, var(--pcon-accent) 14%, var(--global-card-bg-color));
+  }
+  .pcon-name {
+    font-weight: 700;
+    line-height: 1.25;
+    color: var(--global-text-color);
+  }
+  .pcon-name a {
+    color: inherit;
+  }
+  .pcon-name a:hover {
+    color: var(--pcon-accent);
+  }
+  .pcon-role {
+    display: inline-block;
+    margin-top: 0.3rem;
+    padding: 0.1rem 0.55rem;
+    border-radius: 999px;
+    font-size: 0.75rem;
+    font-weight: 600;
+    color: var(--pcon-accent);
+    background: color-mix(in srgb, var(--pcon-accent) 13%, transparent);
+  }
+  .pcon-me .pcon-role {
+    color: var(--pcon-pink);
+    background: color-mix(in srgb, var(--pcon-pink) 14%, transparent);
+  }
+  .pcon-text {
+    margin: 0.5rem 0 0;
+    font-size: 0.875rem;
+    line-height: 1.5;
+    color: var(--global-text-color-light);
+  }
+
+  /* ---- layout: cards (photo on top, centred) ---- */
+  .pcon-cards {
+    --pcon-size: 84px;
+  }
+  .pcon-cards .pcon-list {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(12.5rem, 1fr));
+    gap: 1rem;
+  }
+  .pcon-cards .pcon-person {
+    padding: 1.25rem 1rem 1.1rem;
+    text-align: center;
+  }
+  .pcon-cards .pcon-photo {
+    margin: 0 auto 0.7rem;
+  }
+
+  /* ---- layout: rows (one box, a row per person) ---- */
+  .pcon-rows {
+    --pcon-size: 64px;
+  }
+  .pcon-rows .pcon-list {
+    border: 1px solid var(--global-divider-color);
+    border-radius: 10px;
+    background: var(--global-card-bg-color);
+    overflow: hidden;
+  }
+  .pcon-rows .pcon-person {
+    display: flex;
+    gap: 1rem;
+    align-items: flex-start;
+    padding: 1rem 1.1rem;
+    border: 0;
+    border-radius: 0;
+    background: none;
+  }
+  .pcon-rows .pcon-person + .pcon-person {
+    border-top: 1px solid var(--global-divider-color);
+  }
+  .pcon-rows .pcon-me {
+    box-shadow: inset 3px 0 0 var(--pcon-pink);
+  }
+  .pcon-rows .pcon-student {
+    box-shadow: inset 3px 0 0 var(--pcon-green);
+  }
+  .pcon-rows .pcon-name {
+    display: inline;
+    margin-right: 0.5rem;
+  }
+  .pcon-rows .pcon-role {
+    margin-top: 0;
+    vertical-align: 1px;
+  }
+  .pcon-rows .pcon-text {
+    margin-top: 0.35rem;
+  }
+
+  /* ---- layout: tiles (two columns, photo left) ---- */
+  .pcon-tiles {
+    --pcon-size: 48px;
+  }
+  .pcon-tiles .pcon-list {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(19rem, 1fr));
+    gap: 0.5rem;
+  }
+  .pcon-tiles .pcon-person {
+    display: flex;
+    gap: 0.7rem;
+    align-items: flex-start;
+    padding: 0.55rem 0.75rem;
+  }
+  .pcon-tiles .pcon-name {
+    font-size: 0.95rem;
+  }
+  .pcon-tiles .pcon-role {
+    margin-top: 0.15rem;
+    padding: 0 0.5rem;
+    font-size: 0.7rem;
+  }
+  .pcon-tiles .pcon-text {
+    margin-top: 0.25rem;
+    font-size: 0.825rem;
+    line-height: 1.4;
+  }
+</style>

@@ -1,0 +1,55 @@
+---
+/**
+ * A highlighted text box.
+ *
+ *   <Callout title="Key idea">
+ *     Markdown text inside the box.
+ *   </Callout>
+ *
+ *   type: 'note' (default, accent colour) | 'tip' (green) | 'warning' (amber) | 'important' (red)
+ */
+interface Props {
+  type?: 'note' | 'tip' | 'warning' | 'important';
+  /** Bold heading inside the box (optional). */
+  title?: string;
+}
+
+const { type = 'note', title } = Astro.props;
+---
+
+<aside class={`pcall pcall-${type}`}>
+  {title && <p class="pcall-title">{title}</p>}
+  <div class="pcall-body"><slot /></div>
+</aside>
+
+<style>
+  .pcall {
+    --pcall-color: var(--global-theme-color);
+    margin: 1.5rem 0;
+    padding: 0.9rem 1.1rem;
+    border: 1px solid var(--global-divider-color);
+    border-left: 4px solid var(--pcall-color);
+    border-radius: 4px;
+    background: color-mix(in srgb, var(--pcall-color) 7%, transparent);
+  }
+  .pcall-tip {
+    --pcall-color: #2da44e;
+  }
+  .pcall-warning {
+    --pcall-color: #d4a72c;
+  }
+  .pcall-important {
+    --pcall-color: #e5534b;
+  }
+  .pcall-title {
+    margin: 0 0 0.35rem;
+    font-weight: 700;
+    color: var(--pcall-color);
+  }
+  .pcall-body > :global(:first-child) {
+    margin-top: 0;
+  }
+  .pcall-body > :global(:last-child) {
+    margin-bottom: 0;
+  }
+</style>

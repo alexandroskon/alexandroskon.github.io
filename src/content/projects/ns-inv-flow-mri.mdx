@@ -1,0 +1,296 @@
+---
+title: N-S Inversion for Flow MRI
+description: |
+    reconstruction, super-resolution,
+    and physics-based digital twins
+img: /assets/img/projects/ns-inv-flow-mri/inv-flow-mri-cover.jpg
+# img: /assets/img/publication_preview/graphical_abstract.png
+category: inverse problems in fluid mechanics
+importance: 29
+status: completed
+short_title: 'Inverse problems for flow MRI (PhD)' 
+related_publications: [Kontogiannis_2025]
+---
+
+import Figure from '@components/project/Figure.astro';
+import Gallery from '@components/project/Gallery.astro';
+import Callout from '@components/project/Callout.astro';
+import Slider from '@components/project/Slider.astro';
+import StlViewer from '@components/project/StlViewer.astro';
+
+<Callout title="Publications">
+- **Alexandros Kontogiannis**, Scott V. Elgersma, Andrew J. Sederman, and Matthew P. Juniper,
+  [Bayesian inverse Navier–Stokes problems: joint flow field reconstruction and parameter learning](https://doi.org/10.1088/1361-6420/ad9cb7),
+  *Inverse Problems* 41, 015008, 2025.
+- **Alexandros Kontogiannis**,
+  [Inverse problems in fluid dynamics for magnetic resonance velocimetry](https://www.repository.cam.ac.uk/handle/1810/365315),
+  PhD thesis, University of Cambridge, 2023.
+</Callout>
+
+
+<div style={{ height: '1rem' }} />
+## Why invert the Navier–Stokes equations?
+
+Flow MRI measures blood velocity **non-invasively**, but the images are noisy, coarse, and say nothing directly
+about pressure or wall shear stress. Standard pipelines also need a separate scan (CT or MR angiography) to segment
+the vessel wall, which adds effort and **geometric inconsistencies**.
+
+We take a different route: find the Navier–Stokes solution that best explains the measurements. The vessel geometry,
+the inlet and outlet conditions, and the viscosity are all treated as **unknowns** and learned from the velocity data.
+In other words, the velocity field is used to find the boundary, and the boundary is used to find the velocity field.
+The result is a **physics-based digital twin** of the experiment: a clean, high-resolution flow field, together with
+the quantities that are hard to measure directly, such as pressure and wall shear stress.
+
+{/* `mention that a CT scan can still be used as a prior` */}
+
+{/* <Figure
+  src="/assets/img/projects/ns_inversion/schematic.svg"
+  caption="The Bayesian inverse N–S problem assimilates velocimetry data to jointly reconstruct the flow field and learn the N–S parameters."
+  dark="invert"
+/> */}
+
+<div style={{ height: '1rem' }} />
+## Problem formulation
+
+<div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(20rem, 1fr))', gap: '0 1rem' }}>
+<div style={{ display: 'grid' }}>
+
+<Callout title="Input">
+Measured velocity field data $\boldsymbol{u}^\star$, noisy and/or sparse.
+</Callout>
+
+</div>
+<div style={{ display: 'grid' }}>
+
+<Callout type="warning" title="Assumption">
+We know a physical model $\mathcal{Z}(\boldsymbol{x})$ that can fit $\boldsymbol{u}^\star$.
+</Callout>
+
+</div>
+<div style={{ display: 'grid' }}>
+
+<Callout type="important" title="Inverse problem">
+Infer the most probable parameters $\boldsymbol{x}^\circ$ such that $\boldsymbol{u}^\star \sim 
+\mathcal{Z}(\boldsymbol{x}^\circ)$
+by solving a **saddle-point** problem.
+</Callout>
+
+</div>
+<div style={{ display: 'grid' }}>
+
+<Callout type="tip" title="Output">
+- Reconstructed velocity field $\boldsymbol{u}^\circ \equiv \mathcal{Z}(\boldsymbol{x}^\circ) \sim \boldsymbol{u}^\star$
+- Hidden flow quantities (e.g. pressure, viscosity)
+- A digital twin of the experiment, which can simulate other flow conditions
+</Callout>
+
+</div>
+</div>
+
+<Figure
+  src="/assets/img/projects/ns-inv-flow-mri/inv_flow_mri_concept.svg"
+  caption="Inverse N–S problem: a digital twin for flow imaging. From the measured (noisy) velocity image
+  <b><i>u</i></b><sup>⋆</sup>, we infer the most likely N–S parameters <b><i>x</i></b>, whose N–S solution is the
+  reconstructed velocity image <b><i>u</i></b><sup>∘</sup>(<b><i>x</i></b>). The discrepancy
+  <b><i>u</i></b><sup>⋆</sup> − S<b><i>u</i></b><sup>∘</sup>(<b><i>x</i></b>) contains the filtered noise and artefacts."
+  dark='paper'
+/>
+
+### Posterior ∝ likelihood × prior
+
+We assume Gaussian measurement noise, 
+$$
+\boldsymbol{u}^\star - \mathcal{Z}\boldsymbol{x} = \boldsymbol{\epsilon}
+ \sim \mathcal{N}(\boldsymbol{0}, \mathcal{C}_{\boldsymbol{u}}),
+$$
+and a Gaussian prior on the unknowns, 
+$$
+\boldsymbol{x} \sim \mathcal{N}(\overline{\boldsymbol{x}}, \mathcal{C}_{\boldsymbol{x}}).
+$$
+Bayes' rule then gives the probability of the parameters given the data:
+
+$$
+\begin{aligned}
+\pi\big(\boldsymbol{x} \,\big|\, \boldsymbol{u}^\star\big)
+&\propto \underbrace{\pi\big(\boldsymbol{u}^\star \,\big|\, \boldsymbol{x}\big)}_{\text{likelihood}}\;\underbrace{\pi(\boldsymbol{x})}_{\text{prior}}
+= \exp\Big(-\tfrac{1}{2}\big\lVert \boldsymbol{u}^\star - \mathcal{Z}\boldsymbol{x} \big\rVert^2_{\mathcal{C}_{\boldsymbol{u}}}
+- \tfrac{1}{2}\big\lVert \boldsymbol{x} - \overline{\boldsymbol{x}} \big\rVert^2_{\mathcal{C}_{\boldsymbol{x}}}\Big) \\
+&\simeq \exp\Big(-\tfrac{1}{2}\big\lVert \boldsymbol{x} - \boldsymbol{x}^\circ \big\rVert^2_{\mathcal{C}} + \text{const.}\Big),
+\end{aligned}
+$$
+
+where $\boldsymbol{u}^\star$ is the data, $\mathcal{Z}$ the model, $\boldsymbol{x}$ the unknowns, $\overline{\boldsymbol{x}}$ the prior,
+and $\boldsymbol{x}^\circ$ the solution. The norm $\lVert \boldsymbol{x} \rVert_{\mathcal{C}} \coloneqq \big(\int \boldsymbol{x}\,\mathcal{C}^{-1}\boldsymbol{x}\big)^{1/2}$
+is the covariance-weighted $L^2$ norm. Near its peak, the posterior is approximately Gaussian, centred on the most likely
+parameters $\boldsymbol{x}^\circ$ with covariance $\mathcal{C}$, which measures their uncertainty.
+
+<div style={{ height: '1rem' }} />
+## Bayesian inverse Navier–Stokes problem
+
+The most likely parameters, the *maximum a posteriori* (MAP) estimate, minimise the negative log of the posterior:
+
+$$
+\boldsymbol{x}^\circ = \operatorname*{argmin}_{\boldsymbol{x}}\, \mathscr{J},
+\qquad
+\mathscr{J} \coloneqq -\log \pi\big(\boldsymbol{x} \,\big|\, \boldsymbol{u}^\star\big)
+= \underbrace{\tfrac{1}{2}\big\lVert \boldsymbol{u}^\star - \mathcal{Z}\boldsymbol{x} \big\rVert^2_{\mathcal{C}_{\boldsymbol{u}}}}_{\text{fit the data}}
++ \underbrace{\tfrac{1}{2}\big\lVert \boldsymbol{x} - \overline{\boldsymbol{x}} \big\rVert^2_{\mathcal{C}_{\boldsymbol{x}}}}_{\text{stay close to the prior}} .
+$$
+
+Here the model $\mathcal{Z}$ is the **Navier–Stokes problem**
+
+$$
+\left\{
+\begin{alignedat}{2}
+\boldsymbol{u}\cdot\nabla\boldsymbol{u} - \nabla\cdot\big(2\,{\color{#e0569f}\nu_e}\,\boldsymbol{\varepsilon}(\boldsymbol{u})\big) + \nabla p &= \boldsymbol{0} &\quad& \text{in } {\color{#e0569f}\Omega}, \\
+\nabla\cdot\boldsymbol{u} &= 0 && \text{in } {\color{#e0569f}\Omega}, \\
+\boldsymbol{u} &= \boldsymbol{0} && \text{on } {\color{#e0569f}\Gamma}, \\
+\boldsymbol{u} &= {\color{#e0569f}\boldsymbol{g}_i} && \text{on } {\color{#e0569f}\Gamma_i}, \\
+-2\,{\color{#e0569f}\nu_e}\,\boldsymbol{\varepsilon}(\boldsymbol{u})\cdot\boldsymbol{\nu} + p\,\boldsymbol{\nu} &= {\color{#e0569f}\boldsymbol{g}_o} && \text{on } {\color{#e0569f}\Gamma_o},
+\end{alignedat}
+\right.
+$$
+
+with strain rate $\varepsilon_{ij} \coloneqq \tfrac{1}{2}(\partial_j u_i + \partial_i u_j)$, and the unknown parameters (in pink) are
+
+$$
+\boldsymbol{x} = \big({\color{#e0569f}\Omega},\, {\color{#e0569f}\boldsymbol{g}_i},\, {\color{#e0569f}\boldsymbol{g}_o},\, {\color{#e0569f}\nu_e}\big),
+$$
+
+namely the flow domain (vessel geometry), the inlet velocity, the outlet stresses, and the effective viscosity.
+The reconstructed flow is the Navier–Stokes solution for the learned parameters, so it conserves mass and momentum
+**exactly**, rather than approximately.
+
+<Callout type="warning" title="Model assumptions">
+Incompressible flow of a *generalised* Newtonian fluid. The model $\mathcal{Z}$ can be extended,
+e.g. to [non-Newtonian fluids](/projects/learning-rheology/), turbulence, and fluid-structure interaction.
+</Callout>
+
+Key ingredients of the method:
+
+- **Geometry as an unknown:** the vessel wall is defined implicitly by a *viscous signed distance field*, which keeps
+  the learned boundary smooth and lets it move freely during the optimisation.
+- **Robust solver:** a stabilised Nitsche cut-cell finite element method that stays robust at higher Reynolds numbers
+  and gives exact (adjoint-consistent) gradients.
+- **Uncertainty for free:** a quasi-Newton (BFGS) approximation of the inverse Hessian both speeds up the optimisation and
+  estimates the uncertainty of the learned parameters.
+
+<Callout title="Why not a neural network?">
+Physics-informed neural networks only *penalise* the Navier–Stokes residuals, and they have orders of magnitude more
+degrees of freedom, needing more data and training time. Here the physics is **hardwired**: the search space contains
+only Navier–Stokes solutions. The model needs no training, is small, interpretable, and can reconstruct flows it has
+never seen before.
+</Callout>
+
+<div style={{ height: '1rem' }} />
+## In Vitro Experiment · Steady Flow through a 3D-printed Aortic Arch
+
+<StlViewer
+  src="/assets/img/projects/ns-inv-flow-mri/aorta_replica3-aorta.stl"
+  caption="3D-printed model of the aortic arch."
+    roll={90}
+    view={[1, 0, 0]}
+    zoom={2.}
+    opacity={0.45}
+    color="#3fb9a1"
+/>
+
+We reconstructed flow-MRI data of a steady laminar flow through a **3D-printed model of an aortic arch**, taken from a
+CT scan, at two Reynolds numbers ($Re = 554$ and $Re = 1526$). For each, we used high-quality data (SNR > 200) and the
+same data corrupted with noise down to SNR ≈ 5, so the reconstruction could be checked against the clean measurement.
+
+<Figure
+  src="/assets/img/projects/ns-inv-flow-mri/low_re_results.jpg"
+  caption="Validation of the reconstruction (low Re). <b>Top:</b> noisy flow-MRI data <b><i>u</i></b><sup>⋆</sup> (SNR ≈ 5).
+  <b>Middle:</b> Navier–Stokes reconstruction <b><i>u</i></b><sup>∘</sup> from the noisy data alone.
+  <b>Bottom:</b> high-quality flow-MRI data <b><i>u</i></b><sup>•</sup> (SNR > 200), used as ground truth.
+  The reconstruction never saw the high-quality data."
+  dark="paper"
+/>
+
+<Figure
+  src="/assets/img/projects/ns-inv-flow-mri/high_re_results.jpg"
+  caption="Validation of the reconstruction (high Re). <b>Top:</b> noisy flow-MRI data <b><i>u</i></b><sup>⋆</sup> (SNR ≈ 5).
+  <b>Middle:</b> Navier–Stokes reconstruction <b><i>u</i></b><sup>∘</sup> from the noisy data alone.
+  <b>Bottom:</b> high-quality flow-MRI data <b><i>u</i></b><sup>•</sup> (SNR > 200), used as ground truth.
+  The reconstruction never saw the high-quality data."
+  dark="paper"
+/>
+
+{/* <Figure
+  src="/assets/img/projects/ns_inversion/aorta_3d_model_roi.png"
+  caption="3D-printed model of the aortic arch and the region of interest."
+  dark="paper"
+/>
+
+| | Data | Model |
+| --- | ---: | ---: |
+| Voxels | 115 × 54 × 77 | 207 × 97 × 174 |
+| Resolution | 469 × 469 × 586 µm | 260 × 260 × 260 µm |
+
+<p style={{ textAlign: 'center', fontSize: '0.875rem', opacity: 0.75, marginTop: '0.5rem' }}>
+  The reconstruction lives on a finer grid than the measurement (≈ 670k active voxels) [[1](https://doi.org/10.1088/1361-6420/ad9cb7)].
+</p>
+
+{/* Prior → reconstruction → check, e.g. from your Beamer slides:
+<Slider
+  fit="contain"
+  images={[
+    { src: '/assets/img/projects/ns_inversion/ml4fluid1_prior.png',
+      caption: 'Before: noisy measurement u⋆ (SNR = 5) vs. prior velocity ū (N–S solution for the prior parameters).' },
+    { src: '/assets/img/projects/ns_inversion/ml4fluid1_rec.png',
+      caption: 'After: noisy measurement u⋆ (SNR = 5) vs. reconstructed velocity u° (MAP estimate).' },
+    { src: '/assets/img/projects/ns_inversion/ml4fluid1_comp.png',
+      caption: 'Check: reconstructed velocity u° vs. high-quality measurement u• (SNR ≈ 250).' },
+  ]}
+/> */}
+
+<Callout title="Results">
+
+- **Low Re:** the reconstruction from the noisy data (SNR ≈ 5) is almost indistinguishable from the high-quality
+  measurement.
+- **High Re:** the flow has finer structure and sharper gradients, and the method recovers details that are
+  **completely hidden by noise**. Small remaining errors concentrate in recirculation zones and shear layers, where the flow is near
+  transition and the MRI averages it.
+- **No overfitting:** the method fits the high-quality data with no extra volumetric forcing terms, using only physically
+  meaningful parameters.
+
+</Callout>
+
+{/* | Mean error, high SNR (E/U) | Prior | Reconstruction |
+| --- | ---: | ---: |
+| Low Re (x, y, z) | 0.21, 0.14, 0.30 | **0.04, 0.04, 0.06** |
+| High Re (x, y, z) | 0.32, 0.34, 0.52 | **0.17, 0.15, 0.24** |
+
+<p style={{ textAlign: 'center', fontSize: '0.875rem', opacity: 0.75, marginTop: '0.5rem' }}>
+  Mean velocity error, relative to the mean inlet velocity U, before and after assimilating the data [[1](https://doi.org/10.1088/1361-6420/ad9cb7)].
+</p> */}
+
+{/* <Gallery
+  columns={2}
+  dark="invert"
+  images={[
+    { src: '/assets/img/projects/ns_inversion/reco_low_re.png', caption: '(a) Low Re (554)' },
+    { src: '/assets/img/projects/ns_inversion/reco_high_re.png', caption: '(b) High Re (1526)' },
+  ]}
+  caption="Noisy data, prior, reconstruction and high-quality measurement for the two flows."
+/> */}
+
+<Callout type="warning" title="Limitations and next steps">
+This study covers **3D steady laminar** flows on a uniform mesh. The framework extends to time-dependent (4D) flows,
+Reynolds-averaged turbulence, compliant walls and non-Newtonian fluids, as shown for the
+[rheology of a blood analogue](/projects/learning-rheology/). Adaptive meshes would cut the computational cost, and
+the method could work directly on raw, undersampled MRI data in frequency space.
+</Callout>
+
+<Callout type="tip" title="So what?">
+By hardwiring the Navier–Stokes equations, we turn noisy, coarse flow-MRI scans into **clean, higher-resolution flow
+fields**, and learn the vessel geometry, boundary conditions and viscosity along the way. This could shorten scan times,
+image smaller vessels (e.g. in neonatal and fetal cardiology), and give pressure and wall shear stress from velocity
+images alone. Because only a few learned parameters need to be stored, the method also **compresses** the data.
+</Callout>
+
+> The flow-MRI data are openly available: [doi.org/10.17863/CAM.109745](https://doi.org/10.17863/CAM.109745).
+
+> Supported by UKRI (EPSRC) National Fellowships in Fluid Dynamics (NFFDy), Grant
+EP/X028232/1.

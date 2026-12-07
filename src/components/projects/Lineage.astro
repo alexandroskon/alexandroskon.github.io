@@ -1,0 +1,735 @@
+---
+/**
+ * Lineage — an interactive map of which projects build on which (d3 force layout).
+ * It draws itself from the project pages: add to a project's front matter
+ *
+ *   builds_on: [cut-cell-fem, ns-inv-flow-mri]   # file names (without .mdx) of the projects it builds on
+ *   short_title: Rheology learning                # optional: shorter label for the chart
+ *
+ * Shown automatically at the top of the Projects page when any project has `builds_on`.
+ * Can also be used in any page:  <Lineage />   or   <Lineage all />  (also show unconnected projects)
+ *
+ * Interaction: drag nodes (they spring back) · click to collapse/expand a branch and see details ·
+ * double-click to open a project · hover to highlight a lineage · Ctrl/⌘ + scroll or pinch to zoom · drag
+ * the background to pan · Fit / Expand all / Collapse all buttons.
+ */
+import { getCollection } from 'astro:content';
+import { site } from '@config/site';
+
+interface Props {
+  /** Also show projects that have no lineage links. */
+  all?: boolean;
+  title?: string;
+  /** Height of the chart, e.g. '440px'. */
+  height?: string;
+}
+const { all = false, title, height = '440px' } = Astro.props;
+
+const projects = (await getCollection('projects', (p) => !p.data.hidden && !p.data.redirect)).sort(
+  (a, b) => (a.data.importance ?? 999) - (b.data.importance ?? 999),
+);
+const byId = new Map(projects.map((p) => [p.id, p]));
+
+const links: { source: string; target: string }[] = [];
+for (const p of projects) {
+  for (const parent of p.data.builds_on ?? []) {
+    if (byId.has(parent)) links.push({ source: parent, target: p.id });
+    else console.warn(`[Lineage] "${p.id}" builds_on unknown project "${parent}"`);
+  }
+}
+const connected = new Set(links.flatMap((l) => [l.source, l.target]));
+const list = projects.filter((p) => all || connected.has(p.id));
+
+// Generation (column) of each project: 1 + deepest parent; guards against cycles
+const parentsOf = (id: string) => links.filter((l) => l.target === id).map((l) => l.source);
+const rank = new Map<string, number>();
+const rankOf = (id: string, seen = new Set<string>()): number => {
+  if (rank.has(id)) return rank.get(id)!;
+  if (seen.has(id)) return 0;
+  seen.add(id);
+  const ps = parentsOf(id);
+  const r = ps.length ? 1 + Math.max(...ps.map((x) => rankOf(x, seen))) : 0;
+  rank.set(id, r);
+  return r;
+};
+list.forEach((n) => rankOf(n.id));
+
+const palette = ['#e0569f', '#58a6ff', '#3fb9a1', '#d4a72c', '#a371f7', '#f78166', '#56d364'];
+const cats: string[] = [];
+list.forEach((n) => n.data.category && !cats.includes(n.data.category) && cats.push(n.data.category));
+const colorOf = (id: string) => {
+  const c = byId.get(id)?.data.category;
+  return c ? palette[cats.indexOf(c) % palette.length] : '#8b949e';
+};
+
+const wrap = (s: string, max = 22) => {
+  const lines: string[] = [''];
+  for (const w of s.split(/\s+/)) {
+    const cur = lines[lines.length - 1];
+    if ((cur + ' ' + w).trim().length > max && cur) {
+      if (lines.length === 2) {
+        lines[1] = (lines[1] + ' ' + w).trim();
+        continue;
+      }
+      lines.push(w);
+    } else lines[lines.length - 1] = (cur + ' ' + w).trim();
+  }
+  if (lines[1] && lines[1].length > max + 2) lines[1] = lines[1].slice(0, max).trimEnd() + '…';
+  return lines;
+};
+
+const statusText: Record<string, string> = {
+  ongoing: 'Ongoing',
+  planned: 'Planned',
+  paused: 'Paused',
+  completed: 'Completed',
+};
+const data = {
+  nodes: list.map((p) => ({
+    id: p.id,
+    title: p.data.title,
+    label: wrap(p.data.short_title ?? p.data.title),
+    category: p.data.category ?? '',
+    color: colorOf(p.id),
+    status: p.data.status ?? '',
+    statusText: p.data.status ? (p.data.status_label ?? statusText[p.data.status]) : '',
+    href: `${site.base}/projects/${p.id}/`,
+    rank: rank.get(p.id) ?? 0,
+  })),
+  links: links.filter((l) => list.some((p) => p.id === l.source) && list.some((p) => p.id === l.target)),
+  colors: palette,
+};
+---
+
+{
+  data.nodes.length > 0 && (
+    <figure class="lin2">
+      {title && <h4 class="lin2-title">{title}</h4>}
+      <div class="lin2-box" style={`height: ${height}`}>
+        <svg class="lin2-svg" role="img" aria-label="Project lineage" />
+        <div class="lin2-tools">
+          <button type="button" data-act="fit">Fit</button>
+          <button type="button" data-act="expand">Expand all</button>
+          <button type="button" data-act="collapse">Collapse all</button>
+        </div>
+        <div class="lin2-card" hidden>
+          <div class="lin2-card-title" />
+          <div class="lin2-card-meta" />
+          <a class="lin2-card-open" href="#">
+            Open project →
+          </a>
+        </div>
+        <p class="lin2-hint">Click a project to collapse/expand · double-click to open</p>
+        <script type="application/json" class="lin2-data" set:html={JSON.stringify(data)} />
+      </div>
+      {cats.length > 1 && (
+        <figcaption class="lin2-legend">
+          {cats.map((c, i) => (
+            <span>
+              <i style={`background: ${palette[i % palette.length]}`} />
+              {c}
+            </span>
+          ))}
+        </figcaption>
+      )}
+    </figure>
+  )
+}
+
+<style is:global>
+  .lin2 {
+    margin: 1.5rem 0 2rem;
+  }
+  .lin2-title {
+    margin: 0 0 0.5rem;
+    font-size: 0.8rem;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--global-text-color-light);
+  }
+  .lin2-box {
+    position: relative;
+    overflow: hidden;
+    border: 1px solid var(--global-divider-color);
+    border-radius: 10px;
+    background: radial-gradient(
+      ellipse at 50% 50%,
+      color-mix(in srgb, var(--global-theme-color) 7%, transparent),
+      transparent 70%
+    );
+    touch-action: none;
+    user-select: none;
+  }
+  .lin2-svg {
+    display: block;
+    width: 100%;
+    height: 100%;
+    cursor: grab;
+    font-family: inherit;
+  }
+  .lin2-svg:active {
+    cursor: grabbing;
+  }
+
+  /* links */
+  .lin2-link {
+    fill: none;
+    stroke-width: 2;
+    stroke-opacity: 0.55;
+    transition: stroke-opacity 0.2s ease, opacity 0.2s ease;
+  }
+
+  /* nodes */
+  .lin2-node {
+    cursor: pointer;
+    transition: opacity 0.2s ease;
+    outline: none;
+  }
+  .lin2-node:focus-visible .dot {
+    stroke-width: 4;
+    fill: color-mix(in srgb, var(--c) 40%, var(--global-bg-color));
+  }
+  .lin2-node .dot {
+    fill: var(--global-bg-color);
+    stroke: var(--c);
+    stroke-width: 2.5;
+    transition: fill 0.15s ease, r 0.2s ease;
+  }
+  .lin2-node:hover .dot,
+  .lin2-node.is-selected .dot {
+    fill: var(--c);
+  }
+  .lin2-node.is-collapsed .dot {
+    fill: color-mix(in srgb, var(--c) 35%, var(--global-bg-color));
+    stroke-dasharray: 3 2;
+  }
+  .lin2-node .label {
+    font-size: 14px;
+    font-weight: 600;
+    fill: var(--c);
+    paint-order: stroke;
+    stroke: var(--global-bg-color);
+    stroke-width: 4px;
+    stroke-linejoin: round;
+    pointer-events: none;
+  }
+  .lin2-node .hit {
+    fill: transparent;
+  }
+  .lin2-node .badge rect {
+    fill: var(--c);
+  }
+  .lin2-node .badge text {
+    font-size: 10.5px;
+    font-weight: 700;
+    fill: var(--global-bg-color);
+  }
+  .lin2-node .pulse {
+    fill: var(--c);
+    transform-box: fill-box;
+    transform-origin: center;
+    animation: lin2-pulse 2s ease-out infinite;
+    pointer-events: none;
+  }
+  @keyframes lin2-pulse {
+    0% {
+      transform: scale(1);
+      opacity: 0.55;
+    }
+    100% {
+      transform: scale(2.7);
+      opacity: 0;
+    }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .lin2-node .pulse {
+      animation: none;
+      opacity: 0;
+    }
+  }
+
+  /* lineage highlight */
+  .lin2-svg.is-focus .lin2-node:not(.is-on),
+  .lin2-svg.is-focus .lin2-link:not(.is-on) {
+    opacity: 0.15;
+  }
+  .lin2-svg.is-focus .lin2-link.is-on {
+    stroke-opacity: 1;
+  }
+
+  /* toolbar */
+  .lin2-tools {
+    position: absolute;
+    top: 0.6rem;
+    right: 0.6rem;
+    display: flex;
+    gap: 0.4rem;
+  }
+  .lin2-tools button {
+    padding: 0.25rem 0.7rem;
+    font: inherit;
+    font-size: 0.78rem;
+    font-weight: 600;
+    color: var(--global-text-color);
+    background: var(--global-card-bg-color);
+    border: 1px solid var(--global-divider-color);
+    border-radius: 6px;
+    cursor: pointer;
+  }
+  .lin2-tools button:hover {
+    border-color: var(--global-theme-color);
+    color: var(--global-theme-color);
+  }
+
+  /* details card */
+  .lin2-card {
+    position: absolute;
+    left: 0.6rem;
+    bottom: 0.6rem;
+    max-width: 17rem;
+    padding: 0.6rem 0.8rem;
+    font-size: 0.82rem;
+    background: var(--global-card-bg-color);
+    border: 1px solid var(--global-divider-color);
+    border-left: 3px solid var(--c, var(--global-theme-color));
+    border-radius: 8px;
+    box-shadow: 0 6px 18px rgba(0, 0, 0, 0.25);
+  }
+  .lin2-card-title {
+    font-weight: 700;
+    color: var(--global-text-color);
+    line-height: 1.3;
+  }
+  .lin2-card-meta {
+    margin-top: 0.2rem;
+    color: var(--global-text-color-light);
+  }
+  .lin2-card-open {
+    display: inline-block;
+    margin-top: 0.4rem;
+    font-weight: 600;
+    color: var(--c, var(--global-theme-color));
+  }
+
+  .lin2-hint {
+    position: absolute;
+    left: 0.75rem;
+    bottom: 0.45rem;
+    margin: 0;
+    font-size: 0.72rem;
+    color: var(--global-text-color-light);
+    opacity: 0.8;
+    pointer-events: none;
+  }
+
+  .lin2-card:not([hidden]) ~ .lin2-hint {
+    display: none;
+  }
+  .lin2-legend {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 0.4rem 1.2rem;
+    margin-top: 0.6rem;
+    font-size: 0.8rem;
+    color: var(--global-text-color-light);
+  }
+  .lin2-legend i {
+    display: inline-block;
+    width: 0.6rem;
+    height: 0.6rem;
+    margin-right: 0.35rem;
+    border-radius: 50%;
+  }
+  @media (max-width: 640px) {
+    .lin2-hint {
+      display: none;
+    }
+  }
+</style>
+
+<script>
+  import { select } from 'd3-selection';
+  import 'd3-transition';
+  import { forceSimulation, forceLink, forceManyBody, forceCollide, forceX, forceY } from 'd3-force';
+  import type { SimulationNodeDatum } from 'd3-force';
+  import { zoom, zoomIdentity } from 'd3-zoom';
+  import { drag } from 'd3-drag';
+
+  type N = SimulationNodeDatum & {
+    id: string;
+    title: string;
+    label: string[];
+    category: string;
+    color: string;
+    status: string;
+    statusText: string;
+    href: string;
+    rank: number;
+  };
+  type L = { source: string | N; target: string | N };
+
+  const R = 9;
+  const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  function initLineage() {
+  document.querySelectorAll<HTMLElement>('.lin2-box').forEach((box) => {
+    if (box.dataset.ready) return; // already drawn
+    box.dataset.ready = '1';
+    const data = JSON.parse(box.querySelector('.lin2-data')!.textContent!) as {
+      nodes: N[];
+      links: { source: string; target: string }[];
+      colors: string[];
+    };
+    const svgEl = box.querySelector<SVGSVGElement>('.lin2-svg')!;
+    const card = box.querySelector<HTMLElement>('.lin2-card')!;
+    const nodes = data.nodes;
+    const byId = new Map(nodes.map((n) => [n.id, n]));
+    const allLinks = data.links;
+    const children = (id: string) => allLinks.filter((l) => l.source === id).map((l) => l.target);
+    const parents = (id: string) => allLinks.filter((l) => l.target === id).map((l) => l.source);
+    const maxRank = Math.max(0, ...nodes.map((n) => n.rank));
+
+    let W = box.clientWidth;
+    let H = box.clientHeight;
+    const colW = () => Math.min(270, Math.max(170, (W - 120) / Math.max(1, maxRank)));
+    const targetX = (n: N) => (n.rank - maxRank / 2) * colW();
+
+    // start each node near its column, spread vertically by order within the column
+    const perRank = new Map<number, number>();
+    nodes.forEach((n) => {
+      const k = perRank.get(n.rank) ?? 0;
+      perRank.set(n.rank, k + 1);
+      n.x = targetX(n);
+      n.y = (k - 1) * 90;
+    });
+
+    // ---------- collapse logic ----------
+    const collapsed = new Set<string>();
+    const roots = nodes.filter((n) => parents(n.id).length === 0).map((n) => n.id);
+    const visibleSet = () => {
+      const vis = new Set<string>(roots);
+      const queue = [...roots];
+      while (queue.length) {
+        const id = queue.shift()!;
+        if (collapsed.has(id)) continue;
+        for (const c of children(id)) if (!vis.has(c)) vis.add(c), queue.push(c);
+      }
+      return vis;
+    };
+    const hiddenUnder = (id: string, vis: Set<string>) => {
+      // descendants currently hidden because of this node
+      const seen = new Set<string>();
+      const stack = [...children(id)];
+      while (stack.length) {
+        const c = stack.pop()!;
+        if (seen.has(c) || vis.has(c)) continue;
+        seen.add(c);
+        stack.push(...children(c));
+      }
+      return seen.size;
+    };
+
+    // ---------- svg scaffolding ----------
+    const svg = select(svgEl);
+    const defs = svg.append('defs');
+    const colors = [...new Set(nodes.map((n) => n.color))];
+    colors.forEach((c, i) =>
+      defs
+        .append('marker')
+        .attr('id', `lin2-a-${i}-${Math.random().toString(36).slice(2, 7)}`)
+        .attr('data-color', c)
+        .attr('viewBox', '0 0 10 10')
+        .attr('refX', 8)
+        .attr('refY', 5)
+        .attr('markerWidth', 6)
+        .attr('markerHeight', 6)
+        .attr('orient', 'auto')
+        .append('path')
+        .attr('d', 'M1,1 L9,5 L1,9 Z')
+        .attr('fill', c),
+    );
+    const markerFor = (c: string) => `url(#${defs.select(`marker[data-color="${c}"]`).attr('id')})`;
+
+    const root = svg.append('g');
+    const linkLayer = root.append('g');
+    const nodeLayer = root.append('g');
+
+    // ---------- forces ----------
+    const sim = forceSimulation<N>(nodes)
+      .force(
+        'link',
+        forceLink<N, any>([]).id((d: N) => d.id).distance(150).strength(0.35),
+      )
+      .force('charge', forceManyBody().strength(-520))
+      .force('collide', forceCollide<N>().radius(62).strength(0.9))
+      .force('x', forceX<N>((d) => targetX(d)).strength(0.55))
+      .force('y', forceY<N>(0).strength(0.06))
+      .velocityDecay(0.32)
+      .alphaDecay(reduced ? 0.08 : 0.025);
+
+    // ---------- zoom / pan ----------
+    const zoomer = zoom<SVGSVGElement, unknown>()
+      .extent(() => [
+        [0, 0],
+        [W, H],
+      ]) // explicit size: the SVG may not be measurable while the page is swapping in
+      .scaleExtent([0.3, 3])
+      .filter((ev: any) => (ev.type === 'wheel' ? ev.ctrlKey || ev.metaKey : !ev.button))
+      .on('zoom', (ev) => root.attr('transform', ev.transform));
+    svg.call(zoomer).on('dblclick.zoom', null);
+
+    const fit = (animate = true) => {
+      const vis = nodes.filter((n) => shown.has(n.id));
+      if (!vis.length) return;
+      const xs = vis.map((n) => n.x!);
+      const ys = vis.map((n) => n.y!);
+      const x0 = Math.min(...xs) - 110,
+        x1 = Math.max(...xs) + 110,
+        y0 = Math.min(...ys) - 70,
+        y1 = Math.max(...ys) + 40;
+      const k = Math.min(1.1, 0.92 * Math.min(W / (x1 - x0), (H - 30) / (y1 - y0)));
+      const t = zoomIdentity
+        .translate(W / 2, (H - 10) / 2)
+        .scale(k)
+        .translate(-(x0 + x1) / 2, -(y0 + y1) / 2);
+      (animate && !reduced ? svg.transition().duration(650) : svg).call(zoomer.transform as any, t);
+    };
+
+    // ---------- render ----------
+    let shown = visibleSet();
+    let selected: string | null = null;
+
+    const linkPath = (l: any) => {
+      const s = l.source as N,
+        t = l.target as N;
+      const dx = t.x! - s.x!,
+        dy = t.y! - s.y!;
+      const len = Math.hypot(dx, dy) || 1;
+      const sx = s.x! + (dx / len) * (R + 2),
+        sy = s.y! + (dy / len) * (R + 2);
+      const tx = t.x! - (dx / len) * (R + 6),
+        ty = t.y! - (dy / len) * (R + 6);
+      const mx = (sx + tx) / 2;
+      return `M${sx},${sy} C${mx},${sy} ${mx},${ty} ${tx},${ty}`;
+    };
+
+    let linkSel: any, nodeSel: any;
+
+    const update = () => {
+      shown = visibleSet();
+      const vNodes = nodes.filter((n) => shown.has(n.id));
+      const vLinks = allLinks
+        .filter((l) => shown.has(l.source) && shown.has(l.target) && !collapsed.has(l.source))
+        .map((l) => ({ ...l }));
+
+      // new nodes grow out of their (visible) parent
+      vNodes.forEach((n) => {
+        if (n.x === undefined || (n as any)._hidden) {
+          const p = parents(n.id).map((id) => byId.get(id)!).find((p) => shown.has(p.id));
+          if (p) (n.x = p.x! + 20), (n.y = p.y! + (Math.random() - 0.5) * 30);
+        }
+        (n as any)._hidden = false;
+      });
+      nodes.filter((n) => !shown.has(n.id)).forEach((n) => ((n as any)._hidden = true));
+
+      linkSel = linkLayer
+        .selectAll<SVGPathElement, any>('path')
+        .data(vLinks, (d: any) => `${d.source.id ?? d.source}>${d.target.id ?? d.target}`)
+        .join(
+          (enter) =>
+            enter
+              .append('path')
+              .attr('class', 'lin2-link')
+              .attr('stroke', (d: any) => byId.get(d.source.id ?? d.source)!.color)
+              .attr('marker-end', (d: any) => markerFor(byId.get(d.source.id ?? d.source)!.color))
+              .style('opacity', 0)
+              .call((e: any) => e.transition().duration(400).style('opacity', null)),
+          (u) => u,
+          (exit) => exit.remove(),
+        );
+
+      nodeSel = nodeLayer
+        .selectAll<SVGGElement, N>('g.lin2-node')
+        .data(vNodes, (d: N) => d.id)
+        .join(
+          (enter) => {
+            const g = enter
+              .append('g')
+              .attr('class', 'lin2-node')
+              .attr('tabindex', 0)
+              .attr('role', 'button')
+              .attr('aria-label', (d) => d.title)
+              .style('--c', (d) => d.color)
+              .style('opacity', 0);
+            g.append('rect')
+              .attr('class', 'hit')
+              .attr('x', -95)
+              .attr('width', 190)
+              .attr('y', (d) => -R - 30 - (d.label.length - 1) * 16)
+              .attr('height', (d) => R * 2 + 36 + (d.label.length - 1) * 16)
+              .attr('rx', 8);
+            g.filter((d) => d.status === 'ongoing')
+              .append('circle')
+              .attr('class', 'pulse')
+              .attr('r', R);
+            g.append('circle').attr('class', 'dot').attr('r', R);
+            const t = g
+              .append('text')
+              .attr('class', 'label')
+              .attr('text-anchor', 'middle')
+              .attr('y', (d) => -R - 9 - (d.label.length - 1) * 16);
+            t.selectAll('tspan')
+              .data((d) => d.label)
+              .join('tspan')
+              .attr('x', 0)
+              .attr('dy', (_, i) => (i ? 16 : 0))
+              .text((s) => s);
+            const b = g.append('g').attr('class', 'badge').attr('transform', `translate(${R + 4},${R - 2})`);
+            b.append('rect').attr('rx', 7).attr('height', 15).attr('y', -1);
+            b.append('text').attr('x', 5).attr('y', 10);
+            g.transition().duration(450).style('opacity', null);
+            return g;
+          },
+          (u) => u,
+          (exit) => exit.transition().duration(250).style('opacity', 0).remove(),
+        );
+
+      // collapsed state + "+n" badge
+      nodeSel.classed('is-collapsed', (d: N) => collapsed.has(d.id));
+      nodeSel.select('g.badge').style('display', (d: N) => (collapsed.has(d.id) && hiddenUnder(d.id, shown) ? null : 'none'));
+      nodeSel.select('g.badge text').text((d: N) => `+${hiddenUnder(d.id, shown)}`);
+      nodeSel
+        .select('g.badge rect')
+        .attr('width', (d: N) => 12 + String(hiddenUnder(d.id, shown)).length * 6.5);
+
+      // interactions
+      nodeSel
+        .on('mouseenter', (_: any, d: N) => focus(d.id))
+        .on('mouseleave', () => (selected ? focus(selected) : clearFocus()))
+        .on('click', (ev: MouseEvent, d: N) => {
+          ev.stopPropagation();
+          select_(d);
+          if (children(d.id).length) {
+            collapsed.has(d.id) ? collapsed.delete(d.id) : collapsed.add(d.id);
+            update();
+          }
+        })
+        .on('dblclick', (ev: MouseEvent, d: N) => {
+          ev.stopPropagation();
+          window.location.href = d.href;
+        })
+        .on('keydown', (ev: KeyboardEvent, d: N) => {
+          if (ev.key === 'Enter') window.location.href = d.href;
+          if (ev.key === ' ') {
+            ev.preventDefault();
+            (ev.target as Element).dispatchEvent(new MouseEvent('click'));
+          }
+        })
+        .call(
+          drag<SVGGElement, N>()
+            .on('start', (ev, d) => {
+              if (!ev.active) sim.alphaTarget(0.25).restart();
+              d.fx = d.x;
+              d.fy = d.y;
+            })
+            .on('drag', (ev, d) => {
+              d.fx = ev.x;
+              d.fy = ev.y;
+            })
+            .on('end', (ev, d) => {
+              if (!ev.active) sim.alphaTarget(0);
+              d.fx = null; // let go: it springs back
+              d.fy = null;
+            }) as any,
+        );
+
+      sim.nodes(vNodes);
+      (sim.force('link') as any).links(vLinks);
+      sim.alpha(0.6).restart();
+      if (selected && !shown.has(selected)) hideCard();
+    };
+
+    sim.on('tick', () => {
+      linkSel?.attr('d', linkPath);
+      nodeSel?.attr('transform', (d: N) => `translate(${d.x},${d.y})`);
+    });
+
+    // ---------- highlight + card ----------
+    const lineage = (id: string) => {
+      const keep = new Set([id]);
+      const walk = (start: string, next: (x: string) => string[]) => {
+        const st = [start];
+        while (st.length) for (const n of next(st.pop()!)) if (!keep.has(n)) keep.add(n), st.push(n);
+      };
+      walk(id, parents);
+      walk(id, children);
+      return keep;
+    };
+    const focus = (id: string) => {
+      const keep = lineage(id);
+      svgEl.classList.add('is-focus');
+      nodeSel.classed('is-on', (d: N) => keep.has(d.id));
+      linkSel.classed('is-on', (d: any) => keep.has(d.source.id) && keep.has(d.target.id));
+    };
+    const clearFocus = () => {
+      svgEl.classList.remove('is-focus');
+      nodeSel?.classed('is-on', false);
+      linkSel?.classed('is-on', false);
+    };
+    const select_ = (d: N) => {
+      selected = d.id;
+      nodeSel.classed('is-selected', (n: N) => n.id === d.id);
+      card.hidden = false;
+      card.style.setProperty('--c', d.color);
+      card.querySelector('.lin2-card-title')!.textContent = d.title;
+      card.querySelector('.lin2-card-meta')!.textContent = [d.category, d.statusText].filter(Boolean).join(' · ');
+      card.querySelector<HTMLAnchorElement>('.lin2-card-open')!.href = d.href;
+      focus(d.id);
+    };
+    const hideCard = () => {
+      selected = null;
+      card.hidden = true;
+      nodeSel?.classed('is-selected', false);
+      clearFocus();
+    };
+    svg.on('click', hideCard);
+
+    // ---------- toolbar ----------
+    box.querySelector('[data-act="fit"]')!.addEventListener('click', () => fit());
+    box.querySelector('[data-act="expand"]')!.addEventListener('click', () => {
+      collapsed.clear();
+      update();
+      setTimeout(() => fit(), 500);
+    });
+    box.querySelector('[data-act="collapse"]')!.addEventListener('click', () => {
+      roots.forEach((r) => children(r).length && collapsed.add(r));
+      update();
+      setTimeout(() => fit(), 500);
+    });
+
+    // ---------- start: settle quietly, fit, then come alive ----------
+    update();
+    sim.stop();
+    for (let i = 0; i < 260; i++) sim.tick();
+    linkSel.attr('d', linkPath);
+    nodeSel.attr('transform', (d: N) => `translate(${d.x},${d.y})`);
+    fit(false);
+    sim.alpha(0.08).restart();
+
+    new ResizeObserver(() => {
+      if (box.clientWidth === W && box.clientHeight === H) return;
+      W = box.clientWidth;
+      H = box.clientHeight;
+      (sim.force('x') as any).x((d: N) => targetX(d));
+      sim.alpha(0.3).restart();
+      setTimeout(() => fit(), 400);
+    }).observe(box);
+  });
+  }
+
+  // Run on first load and again after each page change (the site swaps pages without reloading)
+  initLineage();
+  document.addEventListener('astro:page-load', initLineage);
+</script>

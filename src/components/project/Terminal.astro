@@ -1,0 +1,540 @@
+---
+import { withBase } from '@utils/base';
+
+/**
+ * An animated terminal window: commands type themselves out, output appears line
+ * by line. Starts when scrolled into view; ↻ replays, clicking the window skips
+ * to the end. Without JavaScript (or with reduced motion) everything is shown at once.
+ *
+ *   <Terminal
+ *     title="xfoil — NACA 4412"
+ *     lines={[
+ *       { cmd: 'xfoil' },                                  ← typed, after the default prompt "$"
+ *       { out: ' XFOIL Version 6.99' },                    ← printed
+ *       { prompt: ' XFOIL   c>', cmd: 'NACA 4412' },       ← typed, after a custom prompt
+ *       { out: '   a =  4.000   CL = 0.93', highlight: true },  ← printed in the accent colour
+ *       { pause: 800 },                                    ← wait (ms)
+ *     ]}
+ *   />
+ *
+ * Look: style="linux" (default, GNOME Terminal), "ubuntu" (classic purple) or "mac".
+ * bar={false} hides the title bar (replay button then sits in the top-right corner).
+ *
+ * A program window that pops up beside the terminal (e.g. XFOIL's plot):
+ *   window={{ src: '/assets/img/projects/atlas-aero/xfoil-cp.svg', title: 'XFOIL' }}
+ * and mark the line at which it should appear with  showWindow: true.
+ * White-background plots are shown inverted (black, like XFOIL's screen); set
+ * invert: false in `window` to show the image as it is.
+ * The default prompt is bash-style  user@host:~$  — set user / host / cwd to change it.
+ */
+
+type Line =
+  | { cmd: string; prompt?: string; showWindow?: boolean }
+  | { out: string; highlight?: boolean; showWindow?: boolean }
+  | { pause: number };
+
+interface Win {
+  /** Image shown in the window (e.g. the SVG made from XFOIL's plot.ps). */
+  src: string;
+  /** Window title. */
+  title?: string;
+  /** Show a white-background plot as white-on-black (default true). */
+  invert?: boolean;
+  alt?: string;
+}
+
+interface Props {
+  lines: Line[];
+  /** Text in the window's title bar. */
+  title?: string;
+  /** Prompt used when a command line doesn't set its own (default: user@host:cwd$). */
+  prompt?: string;
+  /** Parts of the default bash prompt. */
+  user?: string;
+  host?: string;
+  cwd?: string;
+  /** Window look: 'linux' (default), 'ubuntu' (classic purple) or 'mac'. */
+  style?: 'linux' | 'ubuntu' | 'mac';
+  /** Show the title bar (window controls + title). */
+  bar?: boolean;
+  /** A program window shown beside the terminal (see above). */
+  window?: Win;
+  /** Typing speed in milliseconds per character (lower = faster). */
+  speed?: number;
+  /** Maximum height of the window before it scrolls, e.g. '26rem'. */
+  maxHeight?: string;
+  caption?: string;
+}
+
+const {
+  lines,
+  title,
+  prompt,
+  user = 'al3x',
+  host = 'atlas',
+  cwd = '~',
+  style = 'linux',
+  bar = true,
+  window: win,
+  speed = 45,
+  maxHeight = '26rem',
+  caption,
+} = Astro.props;
+const windowTitle = title ?? `${user}@${host}: ${cwd}`;
+const resolve = (p: string) => (p.includes('://') ? p : withBase(p));
+---
+
+<figure class="term-fig">
+  <div class:list={['term-wrap', { 'term-with-win': !!win }]} data-term-wrap>
+  <div class={`term term-${style}`} data-terminal data-speed={speed} style={`--term-max-h: ${maxHeight}`}>
+    {
+      !bar && (
+        <button class="term-replay term-replay-float" type="button" data-replay aria-label="Replay" title="Replay">
+          ↻
+        </button>
+      )
+    }
+    {bar && (<div class="term-bar">
+      {
+        style === 'mac' ? (
+          <>
+            <span class="term-dots" aria-hidden="true"><i /><i /><i /></span>
+            <span class="term-title">{windowTitle}</span>
+            <button class="term-replay" type="button" data-replay aria-label="Replay" title="Replay">↻</button>
+          </>
+        ) : (
+          <>
+            <button class="term-replay" type="button" data-replay aria-label="Replay" title="Replay">↻</button>
+            <span class="term-title">{windowTitle}</span>
+            <span class="term-controls" aria-hidden="true">
+              <i class="min" />
+              <i class="max" />
+              <i class="close" />
+            </span>
+          </>
+        )
+      }
+    </div>)}
+    <pre class="term-body" data-body>{
+      lines.map((l) =>
+        'cmd' in l ? (
+          <div class="term-line term-cmd" data-kind="cmd" data-show-window={l.showWindow ? '' : undefined}>{(l.prompt ?? prompt) !== undefined ? <span class="term-prompt">{l.prompt ?? prompt}</span> : <span class="term-ps1"><span class="ps1-user">{user}@{host}</span>:<span class="ps1-cwd">{cwd}</span>$</span>} <span class="term-text" data-text={l.cmd}>{l.cmd}</span></div>
+        ) : 'out' in l ? (
+          <div class:list={['term-line', 'term-out', { 'term-hl': l.highlight }]} data-kind="out" data-show-window={l.showWindow ? '' : undefined}>{l.out || ' '}</div>
+        ) : (
+          <div class="term-pause" data-kind="pause" data-ms={l.pause} />
+        ),
+      )
+    }<span class="term-cursor" data-cursor aria-hidden="true"></span></pre>
+  </div>
+  {
+    win && (
+      <div class="xwin" data-xwin>
+        <div class="xwin-bar">
+          <span class="xwin-title">{win.title ?? 'plot'}</span>
+          <span class="term-controls" aria-hidden="true">
+            <i class="min" />
+            <i class="max" />
+            <i class="close" />
+          </span>
+        </div>
+        <div class="xwin-body">
+          <img
+            src={resolve(win.src)}
+            alt={win.alt ?? win.title ?? 'Plot'}
+            loading="lazy"
+            class:list={{ 'xwin-invert': win.invert !== false }}
+          />
+        </div>
+      </div>
+    )
+  }
+  </div>
+  {caption && <figcaption class="caption" set:html={caption} />}
+</figure>
+
+<script>
+  const sleep = (ms: number) => new Promise((r) => setTimeout(r, ms));
+
+  function setup(root: HTMLElement) {
+    if (root.dataset.ready) return;
+    root.dataset.ready = 'true';
+    const body = root.querySelector<HTMLElement>('[data-body]')!;
+    const cursor = root.querySelector<HTMLElement>('[data-cursor]')!;
+    const items = Array.from(body.querySelectorAll<HTMLElement>('[data-kind]'));
+    const speed = Number(root.dataset.speed) || 45;
+    const xwin = root.closest('[data-term-wrap]')?.querySelector<HTMLElement>('[data-xwin]') ?? null;
+    const setWin = (open: boolean) => xwin?.classList.toggle('xwin-open', open);
+    if (xwin) xwin.classList.add('xwin-js'); // without JS the window is simply shown
+    let run = 0; // increments to cancel a running animation
+
+    const showAll = () => {
+      run++;
+      items.forEach((el) => {
+        el.hidden = false;
+        const t = el.querySelector<HTMLElement>('[data-text]');
+        if (t) t.textContent = t.dataset.text ?? '';
+      });
+      body.appendChild(cursor);
+      body.scrollTop = body.scrollHeight;
+      root.classList.remove('typing');
+      setWin(true);
+    };
+
+    const play = async () => {
+      const id = ++run;
+      items.forEach((el) => {
+        el.hidden = true;
+        const t = el.querySelector<HTMLElement>('[data-text]');
+        if (t) t.textContent = '';
+      });
+      body.scrollTop = 0;
+      setWin(false);
+      root.classList.add('typing');
+      for (const el of items) {
+        if (id !== run) return; // replay/skip pressed
+        if (el.dataset.kind === 'pause') {
+          await sleep(Number(el.dataset.ms) || 0);
+          continue;
+        }
+        el.hidden = false;
+        if (el.dataset.kind === 'cmd') {
+          const t = el.querySelector<HTMLElement>('[data-text]')!;
+          t.after(cursor);
+          await sleep(350);
+          for (const ch of t.dataset.text ?? '') {
+            if (id !== run) return;
+            t.textContent += ch;
+            await sleep(speed * (0.6 + Math.random() * 0.8)); // human-ish rhythm
+          }
+          await sleep(300);
+        } else {
+          body.appendChild(cursor);
+          await sleep(55);
+        }
+        body.scrollTop = body.scrollHeight;
+        if (el.hasAttribute('data-show-window')) {
+          await sleep(250);
+          setWin(true);
+        }
+      }
+      if (id === run) {
+        setWin(true);
+        body.appendChild(cursor);
+        root.classList.remove('typing');
+      }
+    };
+
+    root.querySelector('[data-replay]')?.addEventListener('click', (e) => {
+      e.stopPropagation();
+      play();
+    });
+    // click inside the window while typing → jump to the end
+    body.addEventListener('click', () => root.classList.contains('typing') && showAll());
+
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return showAll();
+
+    // start when the terminal scrolls into view
+    const io = new IntersectionObserver(
+      (entries) => {
+        if (entries.some((en) => en.isIntersecting)) {
+          io.disconnect();
+          play();
+        }
+      },
+      { threshold: 0.35 },
+    );
+    io.observe(root);
+  }
+
+  const init = () => document.querySelectorAll<HTMLElement>('[data-terminal]').forEach(setup);
+  init();
+  document.addEventListener('astro:page-load', init);
+</script>
+
+<style>
+  .term-fig {
+    margin: 1.75rem 0;
+  }
+  /* terminal + program window side by side (stacked on phones) */
+  .term-with-win {
+    display: grid;
+    grid-template-columns: minmax(0, 1.05fr) minmax(0, 1fr);
+    gap: 1rem;
+    align-items: start;
+  }
+  /* a bit smaller text when sharing the width with a window */
+  .term-with-win .term-body {
+    font-size: 0.72rem;
+  }
+  @media (max-width: 760px) {
+    .term-with-win {
+      grid-template-columns: minmax(0, 1fr);
+    }
+  }
+  .xwin {
+    --term-text: #e6edf3;
+    border-radius: 10px;
+    overflow: hidden;
+    border: 1px solid color-mix(in srgb, var(--global-theme-color) 25%, var(--global-divider-color));
+    background: #000;
+    box-shadow: 0 14px 34px -14px rgba(0, 0, 0, 0.6);
+    transform-origin: 20% 0;
+  }
+  /* with JS: hidden until its line runs, then pops up */
+  .xwin.xwin-js {
+    opacity: 0;
+    transform: translateY(10px) scale(0.96);
+    transition:
+      opacity 0.35s ease,
+      transform 0.35s ease;
+  }
+  .xwin.xwin-js.xwin-open {
+    opacity: 1;
+    transform: none;
+  }
+  .xwin-bar {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    padding: 0.45rem 0.7rem;
+    background: #242424;
+  }
+  .xwin-title {
+    flex: 1;
+    text-align: center;
+    font-family: var(--font-sans);
+    font-weight: 600;
+    font-size: 0.75rem;
+    color: #e6edf3;
+    margin-left: 4.2rem; /* balance the controls on the right */
+  }
+  .xwin-body {
+    padding: 0.6rem;
+  }
+  .xwin-body img {
+    display: block;
+    width: 100%;
+    height: auto;
+  }
+  /* white page → black screen; hue-rotate keeps the colours (blue stays blue, red stays red) */
+  .xwin-invert {
+    filter: invert(1) hue-rotate(180deg) saturate(1.6) brightness(1.1);
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .xwin.xwin-js {
+      transition: none;
+    }
+  }
+  .term {
+    --term-bg: #0d0f13;
+    --term-bar: #242424;
+    --term-text: #e6edf3;
+    --term-dim: #9aa4b2;
+    --term-prompt: var(--theme-pink, #ff79c6);
+    --term-accent: var(--global-theme-color);
+    border: 1px solid color-mix(in srgb, var(--global-theme-color) 25%, var(--global-divider-color));
+    border-radius: 12px;
+    overflow: hidden;
+    background: var(--term-bg);
+    box-shadow: 0 10px 30px -14px color-mix(in srgb, var(--global-theme-color) 45%, transparent);
+  }
+  /* title bar */
+  .term-bar {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    padding: 0.55rem 0.85rem;
+    background: var(--term-bar);
+  }
+  /* ─── Linux (GNOME Terminal) title bar: replay left, title centre, controls right */
+  .term-controls {
+    display: flex;
+    gap: 0.55rem;
+  }
+  .term-controls i {
+    position: relative;
+    width: 1.05rem;
+    height: 1.05rem;
+    border-radius: 50%;
+    background: rgba(255, 255, 255, 0.1);
+  }
+  .term-controls i::before,
+  .term-controls i::after {
+    content: '';
+    position: absolute;
+    left: 50%;
+    top: 50%;
+    background: var(--term-text);
+    transform: translate(-50%, -50%);
+  }
+  .term-controls .min::before {
+    width: 0.45rem;
+    height: 1.5px;
+    top: 62%;
+  }
+  .term-controls .max::before {
+    width: 0.42rem;
+    height: 0.42rem;
+    background: transparent;
+    border: 1.5px solid var(--term-text);
+  }
+  .term-controls .close {
+    background: #e95420; /* Ubuntu orange */
+  }
+  .term-controls .close::before,
+  .term-controls .close::after {
+    width: 0.5rem;
+    height: 1.5px;
+    background: #fff;
+    transform: translate(-50%, -50%) rotate(45deg);
+  }
+  .term-controls .close::after {
+    transform: translate(-50%, -50%) rotate(-45deg);
+  }
+  .term-linux .term-title,
+  .term-ubuntu .term-title {
+    margin-right: 0;
+    font-family: var(--font-sans);
+    font-weight: 600;
+    color: var(--term-text);
+  }
+
+  /* bash prompt: green user@host, blue path */
+  .term-ps1 {
+    font-weight: 700;
+  }
+  .ps1-user {
+    color: #8ae234;
+  }
+  .ps1-cwd {
+    color: #729fcf;
+  }
+
+  /* ─── Classic Ubuntu aubergine */
+  .term-ubuntu {
+    --term-bg: #300a24;
+    --term-bar: #3d3d3d;
+    --term-text: #ffffff;
+    --term-dim: #d3d7cf;
+  }
+  .term-ubuntu .term-cursor {
+    background: #d3d7cf;
+  }
+
+  /* ─── macOS dots */
+  .term-dots {
+    display: flex;
+    gap: 0.4rem;
+  }
+  .term-dots i {
+    width: 0.7rem;
+    height: 0.7rem;
+    border-radius: 50%;
+    background: #ff5f57;
+  }
+  .term-dots i:nth-child(2) {
+    background: #febc2e;
+  }
+  .term-dots i:nth-child(3) {
+    background: #28c840;
+  }
+  .term-title {
+    flex: 1;
+    text-align: center;
+    font-family: var(--font-mono);
+    font-size: 0.75rem;
+    color: var(--term-dim);
+    margin-right: 1.5rem;
+  }
+  .term-replay {
+    border: 0;
+    background: transparent;
+    color: var(--term-dim);
+    font-size: 1rem;
+    line-height: 1;
+    cursor: pointer;
+    padding: 0.1rem 0.3rem;
+    border-radius: 6px;
+  }
+  /* without a title bar: replay floats in the corner, shown on hover */
+  .term {
+    position: relative;
+  }
+  .term-replay-float {
+    position: absolute;
+    top: 0.5rem;
+    right: 0.6rem;
+    z-index: 1;
+    opacity: 0;
+    transition: opacity 0.2s ease;
+  }
+  .term:hover .term-replay-float,
+  .term-replay-float:focus-visible {
+    opacity: 1;
+  }
+  @media (hover: none) {
+    .term-replay-float {
+      opacity: 0.8;
+    }
+  }
+  .term-replay:hover {
+    color: var(--term-text);
+    background: rgba(255, 255, 255, 0.08);
+  }
+  /* body */
+  .term-body {
+    margin: 0;
+    padding: 0.9rem 1.1rem 1rem;
+    max-height: var(--term-max-h);
+    overflow: auto;
+    background: transparent;
+    border: 0;
+    font-family: var(--font-mono);
+    font-size: 0.8rem;
+    line-height: 1.55;
+    color: var(--term-dim);
+    white-space: pre;
+    scroll-behavior: smooth;
+  }
+  .term-line {
+    min-height: 1.55em;
+  }
+  .term-line[hidden],
+  .term-pause {
+    display: none;
+  }
+  .term-prompt {
+    color: var(--term-prompt);
+    font-weight: 600;
+  }
+  .term-cmd .term-text {
+    color: var(--term-text);
+  }
+  .term-hl {
+    color: var(--term-accent);
+    font-weight: 600;
+  }
+  .term-cursor {
+    display: inline-block;
+    width: 0.55em;
+    height: 1.1em;
+    margin-left: 1px;
+    vertical-align: text-bottom;
+    background: var(--term-text);
+    animation: term-blink 1s steps(1) infinite;
+  }
+  @keyframes term-blink {
+    50% {
+      opacity: 0;
+    }
+  }
+  .term-fig :global(.caption) {
+    margin-bottom: 0;
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .term-cursor {
+      animation: none;
+    }
+  }
+</style>

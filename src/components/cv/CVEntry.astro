@@ -1,0 +1,51 @@
+---
+/** One entry on the bio page. All text fields accept HTML. */
+interface Props {
+  /** Date or date range, shown as a badge on the left. */
+  dates?: string | number;
+  /** Main line (role, degree, topic). */
+  title?: string;
+  /** Second line (institution, venue). */
+  subtitle?: string;
+  /** Bullet points. */
+  details?: string[];
+}
+
+const { dates, title, subtitle, details = [] } = Astro.props;
+---
+
+<li class="list-group-item">
+  <div class="row">
+    <div class="col-xs-2 col-sm-2 col-md-2 date-column text-center">
+      {
+        dates && (
+          <span
+            class="badge font-weight-bold danger-color-dark text-uppercase align-middle"
+            style="min-width: 75px;"
+          >
+            {dates}
+          </span>
+        )
+      }
+    </div>
+    <div class="col-xs-10 col-sm-10 col-md-10 mt-md-0 mt-2">
+      {title && <h6 class="title font-weight-bold ml-md-4 ml-1" set:html={title} />}
+      {
+        subtitle && (
+          <h6 class="ml-md-4 ml-1" style="font-size: 0.95rem;" set:html={subtitle} />
+        )
+      }
+      {
+        details.length > 0 && (
+          <ul class="items">
+            {details.map((d) => (
+              <li>
+                <span class="item" set:html={d} />
+              </li>
+            ))}
+          </ul>
+        )
+      }
+    </div>
+  </div>
+</li>

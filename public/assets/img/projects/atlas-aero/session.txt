@@ -1,0 +1,275 @@
+
+ ===================================================
+  XFOIL Version 6.99
+  Copyright (C) 2000   Mark Drela, Harold Youngren
+
+  This software comes with ABSOLUTELY NO WARRANTY,
+    subject to the GNU General Public License.
+
+  Caveat computor
+ ===================================================
+
+ File  xfoil.def  not found
+
+   QUIT    Exit program
+
+  .OPER    Direct operating point(s)
+  .MDES    Complex mapping design routine
+  .QDES    Surface speed design routine
+  .GDES    Geometry design routine
+
+   SAVE f  Write airfoil to labeled coordinate file
+   PSAV f  Write airfoil to plain coordinate file
+   ISAV f  Write airfoil to ISES coordinate file
+   MSAV f  Write airfoil to MSES coordinate file
+   REVE    Reverse written-airfoil node ordering
+   DELI i  Change written-airfoil file delimiters
+
+   LOAD f  Read buffer airfoil from coordinate file
+   NACA i  Set NACA 4,5-digit airfoil and buffer airfoil
+   INTE    Set buffer airfoil by interpolating two airfoils
+   NORM    Buffer airfoil normalization toggle
+   HALF    Halve the number of points in buffer airfoil
+   XYCM rr Change CM reference location, currently  0.25000 0.00000
+
+   BEND    Display structural properties of current airfoil
+
+   PCOP    Set current-airfoil panel nodes directly from buffer airfoil points
+   PANE    Set current-airfoil panel nodes ( 160 ) based on curvature
+  .PPAR    Show/change paneling
+
+  .PLOP    Plotting options
+
+   WDEF f  Write  current-settings file
+   RDEF f  Reread current-settings file
+   NAME s  Specify new airfoil name
+   NINC    Increment name version number
+
+   Z       Zoom    | (available in all menus)
+   U       Unzoom  | 
+
+ XFOIL   c>  
+ Labeled airfoil file.  Name:         S1210 12%                                
+
+ Number of input coordinate points:  81
+ Counterclockwise ordering
+ Max thickness =     0.120090  at x =   0.215
+ Max camber    =     0.072370  at x =   0.511
+
+  LE  x,y  =  -0.00018  -0.00063  |   Chord =   1.00018
+  TE  x,y  =   1.00000   0.00000  |
+
+ Current airfoil nodes set from buffer airfoil nodes (  81 )
+
+ XFOIL   c>  
+ Sharp trailing edge
+
+ Paneling parameters used...
+   Number of panel nodes       160
+   Panel bunching parameter    1.000
+   TE/LE panel density ratio   0.150
+   Refined-area/LE panel density ratio    0.200
+   Top    side refined area x/c limits  1.000 1.000
+   Bottom side refined area x/c limits  1.000 1.000
+
+ XFOIL   c>  
+.OPERi   c>  
+Enter Reynolds number   r>  
+ M  =    0.0000
+ Re =  0.1000E+06
+
+.OPERv   c>   Calculating unit vorticity distributions ...
+ Calculating wake trajectory ...
+ Calculating source influence matrix ...
+
+ Solving BL system ...
+
+ Initializing BL ...
+    side            1  ...
+ MRCHUE: Inverse mode at  46     Hk =   3.800
+ MRCHUE: Inverse mode at  47     Hk =   4.197
+ MRCHUE: Inverse mode at  48     Hk =   4.589
+ MRCHUE: Inverse mode at  49     Hk =   4.977
+ MRCHUE: Inverse mode at  50     Hk =   5.358
+ MRCHUE: Inverse mode at  51     Hk =   5.734
+ MRCHUE: Inverse mode at  52     Hk =   6.103
+ MRCHUE: Inverse mode at  53     Hk =   6.467
+ MRCHUE: Inverse mode at  54     Hk =   6.828
+ MRCHUE: Inverse mode at  55     Hk =   7.185
+ MRCHUE: Inverse mode at  56     Hk =   7.539
+ MRCHUE: Inverse mode at  57     Hk =   7.890
+ MRCHUE: Inverse mode at  58     Hk =   8.238
+ MRCHUE: Inverse mode at  59     Hk =   8.583
+ MRCHUE: Inverse mode at  60     Hk =   8.925
+ MRCHUE: Inverse mode at  61     Hk =   9.265
+ MRCHUE: Inverse mode at  62     Hk =   9.601
+ MRCHUE: Inverse mode at  63     Hk =   8.150
+ MRCHUE: Inverse mode at  64     Hk =   6.984
+ MRCHUE: Inverse mode at  65     Hk =   6.102
+ MRCHUE: Inverse mode at  66     Hk =   5.386
+ MRCHUE: Inverse mode at  67     Hk =   4.783
+ MRCHUE: Inverse mode at  68     Hk =   4.263
+ MRCHUE: Inverse mode at  69     Hk =   3.807
+ MRCHUE: Inverse mode at  70     Hk =   3.402
+ MRCHUE: Inverse mode at  88     Hk =   2.500
+ MRCHUE: Convergence failed at  89  side 1    Res =  0.3847E+01
+    side            2  ...
+ MRCHUE: Inverse mode at  34     Hk =   3.968
+ MRCHUE: Inverse mode at  35     Hk =   4.254
+ MRCHUE: Inverse mode at  36     Hk =   4.530
+ MRCHUE: Inverse mode at  37     Hk =   4.798
+ MRCHUE: Inverse mode at  38     Hk =   5.059
+ MRCHUE: Inverse mode at  39     Hk =   5.313
+ MRCHUE: Inverse mode at  40     Hk =   5.562
+ MRCHUE: Inverse mode at  41     Hk =   5.805
+ MRCHUE: Inverse mode at  42     Hk =   6.043
+ MRCHUE: Inverse mode at  43     Hk =   6.277
+ MRCHUE: Inverse mode at  44     Hk =   6.507
+ MRCHUE: Inverse mode at  45     Hk =   6.733
+ MRCHUE: Inverse mode at  46     Hk =   6.955
+ MRCHUE: Inverse mode at  47     Hk =   7.175
+ MRCHUE: Inverse mode at  48     Hk =   7.391
+ MRCHUE: Inverse mode at  49     Hk =   7.604
+ MRCHUE: Inverse mode at  50     Hk =   7.814
+ MRCHUE: Inverse mode at  51     Hk =   8.022
+ MRCHUE: Inverse mode at  52     Hk =   8.227
+ MRCHUE: Inverse mode at  53     Hk =   8.429
+ MRCHUE: Inverse mode at  54     Hk =   8.629
+ MRCHUE: Inverse mode at  55     Hk =   8.826
+ MRCHUE: Inverse mode at  56     Hk =   9.022
+ MRCHUE: Inverse mode at  57     Hk =   9.214
+ MRCHUE: Inverse mode at  58     Hk =   8.942
+ MRCHUE: Inverse mode at  59     Hk =   8.088
+ MRCHUE: Inverse mode at  60     Hk =   7.403
+ MRCHUE: Inverse mode at  61     Hk =   6.830
+ MRCHUE: Inverse mode at  62     Hk =   6.337
+ MRCHUE: Inverse mode at  63     Hk =   5.907
+ MRCHUE: Inverse mode at  64     Hk =   5.527
+ MRCHUE: Inverse mode at  65     Hk =   5.189
+ MRCHUE: Inverse mode at  66     Hk =   4.886
+ MRCHUE: Inverse mode at  67     Hk =   4.618
+ MRCHUE: Inverse mode at  68     Hk =   4.381
+ MRCHUE: Inverse mode at  69     Hk =   4.172
+ MRCHUE: Inverse mode at  70     Hk =   3.987
+ MRCHUE: Inverse mode at  71     Hk =   3.819
+ MRCHUE: Inverse mode at  72     Hk =   3.666
+ MRCHUE: Inverse mode at  73     Hk =   3.549
+
+ MRCHDU: Convergence failed at  89  side 1    Res =  0.3329E+01
+ Side 1  free  transition at x/c =  0.6122   63
+ Side 2  free  transition at x/c =  0.8018   58
+
+   1   rms: 0.1426E+01   max: -.4974E+01   D at   73  2   RLX: 0.101
+       a =  4.000      CL =  1.6991
+      Cm = -0.3015     CD =  0.02664   =>   CDf =  0.00720    CDp =  0.01944
+
+ Side 1  free  transition at x/c =  0.6130   62
+ Side 2  free  transition at x/c =  0.8245   61
+
+   2   rms: 0.1095E+01   max: -.1142E+02   D at    2  2   RLX: 0.044
+       a =  4.000      CL =  1.6541
+      Cm = -0.2913     CD =  0.02479   =>   CDf =  0.00681    CDp =  0.01797
+
+ Side 1  free  transition at x/c =  0.6134   62
+ Side 2  free  transition at x/c =  0.8281   61
+
+   3   rms: 0.7304E+00   max: -.4151E+01   D at   74  2   RLX: 0.120
+       a =  4.000      CL =  1.5580
+      Cm = -0.2713     CD =  0.02349   =>   CDf =  0.00681    CDp =  0.01668
+
+ Side 1  free  transition at x/c =  0.6142   62
+ Side 2  free  transition at x/c =  0.8433   62
+
+   4   rms: 0.4171E+00   max: -.3112E+01   D at   74  2   RLX: 0.161
+       a =  4.000      CL =  1.4921
+      Cm = -0.2561     CD =  0.02264   =>   CDf =  0.00711    CDp =  0.01553
+
+ Side 1  free  transition at x/c =  0.6140   61
+ Side 2  free  transition at x/c =  0.8610   64
+
+   5   rms: 0.2537E+00   max: -.2114E+01   D at   75  2   RLX: 0.237
+       a =  4.000      CL =  1.4531
+      Cm = -0.2450     CD =  0.02221   =>   CDf =  0.00689    CDp =  0.01532
+
+ Side 1  free  transition at x/c =  0.6128   61
+ Side 2  free  transition at x/c =  0.8912   66
+
+   6   rms: 0.2181E+00   max: -.2005E+01   C at   66  2   RLX: 0.249
+       a =  4.000      CL =  1.4400
+      Cm = -0.2396     CD =  0.02206   =>   CDf =  0.00702    CDp =  0.01505
+
+ Side 1  free  transition at x/c =  0.6112   61
+ Side 2  free  transition at x/c =  0.9205   68
+
+   7   rms: 0.3246E+00   max: -.3943E+01   C at   68  2   RLX: 0.127
+       a =  4.000      CL =  1.4389
+      Cm = -0.2388     CD =  0.02223   =>   CDf =  0.00718    CDp =  0.01506
+
+ Side 1  free  transition at x/c =  0.6104   60
+ Side 2  free  transition at x/c =  0.9386   69
+
+   8   rms: 0.1569E+00   max: -.1594E+01   C at   69  2   RLX: 0.314
+       a =  4.000      CL =  1.4370
+      Cm = -0.2374     CD =  0.02305   =>   CDf =  0.00727    CDp =  0.01578
+
+ Side 1  free  transition at x/c =  0.6042   60
+ Side 2 forced transition at x/c =  1.0000   75
+
+   9   rms: 0.1484E+00   max: -.3333E+01   C at   75  2   RLX: 0.150
+       a =  4.000      CL =  1.4367
+      Cm = -0.2369     CD =  0.02410   =>   CDf =  0.00732    CDp =  0.01678
+
+ Side 1  free  transition at x/c =  0.6025   60
+ Side 2 forced transition at x/c =  1.0000   75
+
+  10   rms: 0.1236E+00   max: -.2716E+01   C at   75  2   RLX: 0.184
+       a =  4.000      CL =  1.4383
+      Cm = -0.2367     CD =  0.02427   =>   CDf =  0.00737    CDp =  0.01690
+
+ Side 1  free  transition at x/c =  0.6009   60
+ Side 2 forced transition at x/c =  1.0000   75
+
+  11   rms: 0.9928E-01   max: -.2155E+01   C at   75  2   RLX: 0.232
+       a =  4.000      CL =  1.4401
+      Cm = -0.2365     CD =  0.02443   =>   CDf =  0.00743    CDp =  0.01699
+
+ Side 1  free  transition at x/c =  0.5993   60
+ Side 2 forced transition at x/c =  1.0000   75
+
+  12   rms: 0.7524E-01   max: -.1595E+01   C at   75  2   RLX: 0.313
+       a =  4.000      CL =  1.4422
+      Cm = -0.2363     CD =  0.02459   =>   CDf =  0.00751    CDp =  0.01708
+
+ Side 1  free  transition at x/c =  0.5978   60
+ Side 2 forced transition at x/c =  1.0000   75
+
+  13   rms: 0.5093E-01   max: -.1048E+01   C at   75  2   RLX: 0.477
+       a =  4.000      CL =  1.4449
+      Cm = -0.2362     CD =  0.02476   =>   CDf =  0.00760    CDp =  0.01716
+
+ Side 1  free  transition at x/c =  0.5963   60
+ Side 2 forced transition at x/c =  1.0000   75
+
+  14   rms: 0.2639E-01   max: -.5229E+00   C at   75  2   RLX: 0.956
+       a =  4.000      CL =  1.4471
+      Cm = -0.2360     CD =  0.02496   =>   CDf =  0.00772    CDp =  0.01724
+
+ Side 1  free  transition at x/c =  0.5948   60
+ Side 2 forced transition at x/c =  1.0000   75
+
+  15   rms: 0.2201E-02   max: -.2486E-01   C at   75  2
+       a =  4.000      CL =  1.4467
+      Cm = -0.2359     CD =  0.02501   =>   CDf =  0.00785    CDp =  0.01716
+
+ Side 1  free  transition at x/c =  0.5947   60
+ Side 2 forced transition at x/c =  1.0000   75
+
+  16   rms: 0.9260E-04   max: 0.3827E-03   n at   74  2
+       a =  4.000      CL =  1.4467
+      Cm = -0.2359     CD =  0.02502   =>   CDf =  0.00786    CDp =  0.01715
+      9.000    9.9031   0.025015   0.005566   0.011397   0.005831    0.5947     #
+
+.OPERv   c>   Writing   PostScript to file  plot.ps ...
+
+.OPERv   c>  
+ XFOIL   c>  

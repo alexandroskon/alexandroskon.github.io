@@ -1,0 +1,345 @@
+---
+# ─────────────────────────────────────────────────────────────────────────────
+# PROJECT PAGE TEMPLATE
+# Copy this file, rename it (the file name becomes the URL:
+# my-project.mdx → /projects/my-project/), then edit or delete the blocks below.
+# Preview this template at http://localhost:4321/projects/project-template/
+# ─────────────────────────────────────────────────────────────────────────────
+title: Design-Build-Fly of ATLAS V
+description: |
+  An agile box-wing cargo biplane
+  from theory to practice.
+# Card + top-of-page image (in public/). Leave out for no image.
+img: /assets/img/projects/atlas-aero/acc_img2.jpeg
+slides:                                                # slider at the top of the page
+  - src: /assets/img/projects/atlas-aero/acc_img2.jpeg
+    caption: ATLAS Aero Group at ACC2015.
+  - src: /assets/img/projects/atlas-aero/acc_img1.jpg
+    caption: ACC2015 pit stations.
+  - src: /assets/img/projects/atlas-aero/acc_img6.jpg
+    caption: Preparing for take-off.
+  - src: /assets/img/projects/atlas-aero/acc_img4.jpg
+    caption: Landing approach.
+  - src: /assets/img/projects/atlas-aero/test_flight/tf1.jpg
+    caption: Maiden flight.
+  - src: /assets/img/projects/atlas-aero/test_flight/tf3.jpg
+    caption: Maiden flight.
+slides_fit: cover        # cover = fill the frame (photos); contain = show the whole image (figures)
+slides_aspect: '16/9'    # frame shape: '16/9', '4/3', '3/2', '1/1'
+slides_autoplay: 5     # optional: next image every 5 s (pauses on hover)
+# Lower number = shown first on the projects page.
+importance: 99
+# Heading the card is grouped under on the projects page.
+category: 'pre-phd: fluid mechanics, aerospace, and optimisation'
+# Optional links shown at the top of the page:
+# github: your-username/your-repo
+# url: https://example.com
+# Papers from src/data/papers.bib listed as references at the bottom:
+related_publications: []
+status: completed
+# Keeps THIS template out of the projects list. Delete this line in your copies.
+hidden: false
+---
+
+{/* The building blocks. Keep these imports at the top of every project page that uses them. */}
+import Figure from '@components/project/Figure.astro';
+import Gallery from '@components/project/Gallery.astro';
+import SideBySide from '@components/project/SideBySide.astro';
+import Callout from '@components/project/Callout.astro';
+import Facts from '@components/project/Facts.astro';
+import Video from '@components/project/Video.astro';
+import Slider from '@components/project/Slider.astro';
+
+
+<Gallery
+  height="165px"
+  gap="3rem"
+  images={[
+    { src: '/assets/img/projects/atlas-aero/ATLASV_EMBLEM.png' },
+    { src: '/assets/img/projects/atlas-aero/cae/atlasv.svg', dark: 'invert' },
+    { src: '/assets/img/projects/atlas-aero/up_2017_logo_en_2.png' },
+  ]}
+/>
+
+<Facts items={[
+  { value: '1 year', label: 'to Design, Build, and Fly' },
+  { value: 'core team of 7', label: '3rd year Aero students @ UoP' },
+  { value: '2nd place / 23', label: 'Design' },
+  { value: '8th place / 23', label: 'Flight Challenge' }
+]} />
+
+{/* <Figure src="/assets/img/projects/atlas-aero/cae/atlasv.svg" 
+width="60%"
+dark="invert" /> */}
+
+<div style={{ height: '1rem' }} />
+
+> `ATLAS V` was the ATLAS Aero Group's entry to ACC 2015: an `agile box-wing cargo biplane` designed for this
+mixed `heavy-lift`, `high-speed` mission.
+
+<Callout title="Air Cargo Challenge 2015">
+The [Air Cargo Challenge](https://en.wikipedia.org/wiki/Air_Cargo_Challenge) (ACC) is an international
+student competition, held every two years in Europe, to design, build and fly an electric,
+radio-controlled cargo aircraft.
+The 2015 edition, hosted by AkaModell Stuttgart of the University of Stuttgart, added a new twist:
+aircraft had to carry the **heaviest possible payload** *and* fly it **fast**
+[[1](https://www.cambridge.org/core/journals/aeronautical-journal/article/mass-prediction-models-for-air-cargo-challenge-aircraft/514FAA316AC97B7FE9A3694E90ED1FDC)].
+<Figure
+  src="/assets/img/projects/atlas-aero/acc_img5.jpg"
+  caption="Teams of ACC2015."
+/>
+
+Flight profile:
+
+- **Short take-off:** within 60m, with shorter runs scoring higher.
+- **Heavy payload:** as much mass as possible in the cargo bay. Top teams carried around 10 kg (airplane weight ~3kg).
+- **Speed laps:** as many timed racetrack legs as possible. The winners, EUROAVIA Zagreb, flew 14 legs carrying 10 kg [[2](https://ubibliorum.ubi.pt/bitstream/10400.6/7950/1/5859_12391.pdf)].
+- **Safe landing:** inside the landing zone, or the flight didn't count.
+
+With a standardised electric motor for all teams, performance came 
+down to `aerodynamic efficiency`, `low-Re high-lift airfoils`, and `ultra-light
+structures` rather than raw power. 
+</Callout>
+
+
+<div style={{ height: '1rem' }} />
+## Maiden Flight
+
+<Video src="/assets/img/projects/atlas-aero/demo_video.mp4" 
+caption="ATLAS V maiden flight at Messolonghi Airport." 
+controls
+muted
+autoplay
+/>
+<Callout type="tip">
+Proof-of-flight video submitted to ACC 2015 (entry requirement).
+</Callout>
+
+## ACC2015 Flight
+
+<Video youtube="GHE_7ISzbC8"
+caption="ATLAS V at ACC2015 with a 6.6kg payload on board. 
+This was the first flight (Round 1) in the competition. 
+A total of four flights were completed and the payload of the last flight was 8.2kg. 
+ATLAS V weight is ~3.5kg." 
+controls
+muted
+autoplay
+/>
+
+<div style={{ height: '1rem' }} />
+## CAE & Simulation
+
+`CAD formed the core of ATLAS V’s development`. 
+Beyond modeling every component, tracking mass and center of gravity, 
+and simulating the assembly process, the 3D CAD models directly supplied 
+the geometry for our CFD and FEA simulations and generated the technical drawings 
+used for CNC machining and laser cutting.
+
+<Gallery
+  columns={3}
+  aspect="16/9"
+  caption="CAD-generated drawings."
+  dark="invert"
+  images={[
+    { src: '/assets/img/projects/atlas-aero/cae/cad1.svg', caption: '(a) wing displacement' },
+    { src: '/assets/img/projects/atlas-aero/cae/cad2.svg', caption: '(b) cargo bay (mounting plate)' },
+    { src: '/assets/img/projects/atlas-aero/cae/cad3.svg', caption: '(c) cargo bay (side plates)'},
+  ]}
+/>
+
+---
+
+For flight dynamics & control and aerodynamic & structural design, 
+we used `XFOIL` [[3]](https://web.mit.edu/drela/Public/web/xfoil/), 
+`AVL` [[4]](https://web.mit.edu/drela/Public/web/avl/), and our own flight mechanics 
+scripts during conceptual and preliminary design. Full `CFD (RANS)` and `FEA` was used for detailed analysis.
+
+{/* // import Terminal from '@components/project/Terminal.astro'; */}
+
+{/* Real XFOIL 6.99 session (NACA 4412, Re = 3e5, α = 4°). Plot: xfoil-cp.svg made from XFOIL's HARD output.
+<Terminal
+  bar={false}
+  user="al3x"
+  host="atlas"
+  cwd="~/atlas-v/aero"
+  maxHeight="24rem"
+  window={{ src: '/assets/img/projects/atlas-aero/xfoil-cp.svg', title: 'XFOIL' }}
+  caption="<b>Figure 4.</b> Viscous analysis of the NACA 4412 section in XFOIL at Re = 3×10<sup>5</sup> and α = 4°."
+  lines={[
+    { cmd: 'xfoil' },
+    { out: ' ===================================================' },
+    { out: '  XFOIL Version 6.99' },
+    { out: '  Copyright (C) 2000   Mark Drela, Harold Youngren' },
+    { out: ' ===================================================' },
+    { pause: 300 },
+    { prompt: ' XFOIL   c>', cmd: 'NACA 4412' },
+    { out: ' Max thickness =     0.120032  at x =   0.297' },
+    { out: ' Max camber    =     0.039999  at x =   0.403' },
+    { out: ' Buffer airfoil set using 245 points' },
+    { out: '   Number of panel nodes       160' },
+    { prompt: ' XFOIL   c>', cmd: 'OPER' },
+    { prompt: '.OPERi   c>', cmd: 'VISC 300000' },
+    { out: ' Re =  0.3000E+06' },
+    { prompt: '.OPERv   c>', cmd: 'ITER 100' },
+    { prompt: '.OPERv   c>', cmd: 'ALFA 4' },
+    { out: ' Calculating unit vorticity distributions ...' },
+    { out: ' Calculating wake trajectory ...' },
+    { out: ' Solving BL system ...' },
+    { pause: 300 },
+    { out: '   1   rms: 0.1553E+00   max: -.1070E+01   C at   73  2   RLX: 0.467' },
+    { out: '       a =  4.000      CL =  0.9553' },
+    { out: '   2   rms: 0.1484E+00   max: -.1018E+01   T at   59  1   RLX: 0.491' },
+    { out: '       a =  4.000      CL =  0.9189' },
+    { out: '   ...' },
+    { out: ' Side 1  free  transition at x/c =  0.5470   59' },
+    { out: ' Side 2 forced transition at x/c =  1.0000   74' },
+    { out: '   9   rms: 0.1128E-05   max: -.1560E-04   D at   83  1' },
+    { out: '       a =  4.000      CL =  0.9046', highlight: true, showWindow: true },
+    { out: '      Cm = -0.1000     CD =  0.01064   =>   CDf =  0.00630    CDp =  0.00434', highlight: true },
+  ]}
+/> */}
+
+import Terminal from '@components/project/Terminal.astro';
+
+{/* Real XFOIL 6.99 session: Selig S1210 12%, Re = 1e5, α = 4°. Plot made from XFOIL's HARD output. */}
+<Terminal
+  bar={false}
+  user="alex"
+  host="atlas"
+  cwd="~/atlas-v/aero"
+  maxHeight="24rem"
+  window={{ src: '/assets/img/projects/atlas-aero/s1210-cp.svg', title: 'XFOIL' }}
+  caption="An example of how XFOIL was used to analyse the laminar separation bubble 
+  of the S1210 airfoil at ATLAS V wingtips (Re ~ 100k)."
+  lines={[
+    { cmd: 'xfoil' },
+    { out: ' ===================================================' },
+    { out: '  XFOIL Version 6.99' },
+    { out: '  Copyright (C) 2000   Mark Drela, Harold Youngren' },
+    { out: ' ===================================================' },
+    { pause: 300 },
+    { prompt: ' XFOIL   c>', cmd: 'LOAD s1210.dat' },
+    { out: ' Labeled airfoil file.  Name:         S1210 12%' },
+    { out: ' Number of input coordinate points:  81' },
+    { out: ' Max thickness =     0.120090  at x =   0.215' },
+    { out: ' Max camber    =     0.072370  at x =   0.511' },
+    { prompt: ' XFOIL   c>', cmd: 'PANE' },
+    { out: ' Sharp trailing edge' },
+    { out: '   Number of panel nodes       160' },
+    { prompt: ' XFOIL   c>', cmd: 'OPER' },
+    { prompt: '.OPERi   c>', cmd: 'VISC' },
+    { prompt: 'Enter Reynolds number   r>', cmd: '100000' },
+    { out: ' Re =  0.1000E+06' },
+    { prompt: '.OPERv   c>', cmd: 'ALFA 4' },
+    { out: ' Calculating unit vorticity distributions ...' },
+    { out: ' Calculating wake trajectory ...' },
+    { out: ' Solving BL system ...' },
+    { pause: 300 },
+    { out: '   1   rms: 0.1426E+01   max: -.4974E+01   D at   73  2   RLX: 0.101' },
+    { out: '       a =  4.000      CL =  1.6991' },
+    { out: '   2   rms: 0.1095E+01   max: -.1142E+02   D at    2  2   RLX: 0.044' },
+    { out: '       a =  4.000      CL =  1.6541' },
+    { out: '   ...' },
+    { out: '  15   rms: 0.2201E-02   max: -.2486E-01   C at   75  2' },
+    { out: '       a =  4.000      CL =  1.4467' },
+    { out: ' Side 1  free  transition at x/c =  0.5947   60' },
+    { out: ' Side 2 forced transition at x/c =  1.0000   75' },
+    { out: '  16   rms: 0.9260E-04   max: 0.3827E-03   n at   74  2' },
+    { out: '       a =  4.000      CL =  1.4467', highlight: true, showWindow: true },
+    { out: '      Cm = -0.2359     CD =  0.02502   =>   CDf =  0.00786    CDp =  0.01715', highlight: true },
+  ]}
+/>
+
+---
+
+<Gallery
+  columns={3}
+  aspect="16/9"
+  caption="Flight Dynamics and Control."
+  dark="paper"
+  images={[
+    { src: '/assets/img/projects/atlas-aero/cae/stab1.svg', 
+    caption: '(a) AVL model (aero surfaces)', dark: 'invert' },
+    { src: '/assets/img/projects/atlas-aero/cae/stab3.svg', 
+    caption: '(b) aerodynamic stability analysis', dark: 'invert' },
+    { src: '/assets/img/projects/atlas-aero/cae/stab2.svg', 
+    caption: '(c) simulating spiral mode', dark: 'invert' },
+  ]}
+/>
+
+<Gallery
+  columns={3}
+  aspect="16/9"
+  caption="Aerodynamics (CFD) and Structures (FEA)."
+  images={[
+    { src: '/assets/img/projects/atlas-aero/cae/cfd1.png', caption: '(a) aero surfaces' },
+    { src: '/assets/img/projects/atlas-aero/cae/cfd3.png', caption: '(b) 2D biplane (pressure)' },
+    { src: '/assets/img/projects/atlas-aero/cae/cfd2.png', caption: '(c) 2D biplane (TKE - transition prediction)' },
+    { src: '/assets/img/projects/atlas-aero/cae/fea1.png', caption: '(d) wing displacement' },
+    { src: '/assets/img/projects/atlas-aero/cae/fea3.jpg', caption: '(e) cargo bay (mounting plate)' },
+    { src: '/assets/img/projects/atlas-aero/cae/fea2.jpg', caption: '(f) cargo bay (side plates)'},
+  ]}
+/>
+
+
+<div style={{ height: '1rem' }} />
+## The Team
+import OrgChart from '@components/project/OrgChart.astro';
+
+<OrgChart
+  caption="ATLAS Aero Group 2015."
+  highlight="Kontogiannis A."
+  groups={[{ from: 2, to: 3, label: 'Core team' }]}
+  levels={[
+    [
+      { role: 'Project Funding', people: ['Prof. Kostopoulos V.', 'Prof. Margaris D.'] },
+      { role: 'Team Supervisor', people: ['Dr. Mazarakos D.'] },
+    ],
+    [
+      { role: 'Technical Supervisor', people: ['Kontogiannis A.'] },
+      { role: 'Team Assistant', people: ['Dimoka P.'] },
+      { role: 'Executive Supervisor', people: ['Nikolakopoulos K.'] },
+    ],
+    [
+      { role: 'Wing Design', people: ['Kontogiannis A.', 'Papadopoulos G.'] },
+      { role: 'Empennage Design', people: ['Mizeros A.', 'Boli N.', 'Koufopoulos M.'] },
+      { role: 'Cargo-Bay & Landing Gear Design', people: ['Nikolakopoulos K.', 'Mavrikos A.'] },
+    ],
+    [
+      { role: 'CFD Advisor', people: ['Kontogiannis S.'] },
+      { role: 'FEA Assistant', people: ['Karakalas A.'] },
+      { role: 'CAD Assistant', people: ['Skitsas E.'] },
+    ],
+  ]}
+/>
+
+<div style={{ height: '1rem' }} />
+## References
+1. [Mass prediction models for Air Cargo Challenge aircraft](https://www.cambridge.org/core/journals/aeronautical-journal/article/mass-prediction-models-for-air-cargo-challenge-aircraft/514FAA316AC97B7FE9A3694E90ED1FDC), *The Aeronautical Journal*.
+2. [UBI thesis on ACC aircraft design](https://ubibliorum.ubi.pt/bitstream/10400.6/7950/1/5859_12391.pdf), Universidade da Beira Interior.
+3. [XFOIL program](https://web.mit.edu/drela/Public/web/xfoil/), M. Drela, MIT
+4. [AVL program](https://web.mit.edu/drela/Public/web/avl/), M. Drela, MIT
+
+{/* ## More text boxes
+
+<Callout type="tip" title="Tip">
+Green box, for practical advice or a "how to use this" note.
+</Callout>
+
+<Callout type="warning" title="Work in progress">
+Amber box, for caveats, preliminary results or "under construction".
+</Callout>
+
+<Callout type="important">
+Red box, for something readers must not miss. The title is optional.
+</Callout>
+
+> A quote or a highlighted sentence. Start the line with `>`.
+
+## Tables
+
+| Case     | Resolution | Noise (SNR) | Error |
+| -------- | ---------- | ----------- | ----- |
+| Phantom  | 1 mm       | 10          | 2.1%  |
+| In vivo  | 2 mm       | 5           | 4.8%  | */}

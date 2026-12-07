@@ -1,0 +1,274 @@
+---
+import ProfilePhoto from '@components/about/ProfilePhoto.astro';
+import SocialLinks from '@components/SocialLinks.astro';
+import { site } from '@config/site';
+import Base from '@layouts/Base.astro';
+import {
+  byDateDesc,
+  getAuthors,
+  getBoolField,
+  getTitle,
+  getVenue,
+  getYear,
+  parseBibtex,
+} from '@utils/bibtex';
+import { getCollection, render } from 'astro:content';
+
+import AboutContent from '../data/about.mdx';
+import bibRaw from '../data/papers.bib?raw';
+
+// Announcements
+const allAnnouncements = site.announcements.enabled
+  ? (await getCollection('announcements'))
+      .filter((e) => !e.data.hidden)
+      .sort((a, b) => {
+        if (a.data.pinned !== b.data.pinned) return a.data.pinned ? -1 : 1;
+        return b.data.date.getTime() - a.data.date.getTime();
+      })
+      .slice(0, site.announcements.limit)
+  : [];
+
+const formatDate = (d: Date) =>
+  d.toLocaleDateString('en-US', { year: 'numeric', month: 'short', day: 'numeric' });
+
+// Selected publications
+const selectedPapers = site.selectedPapers.enabled
+  ? parseBibtex(bibRaw)
+      .filter((e) => getBoolField(e, 'selected'))
+      .sort(byDateDesc)
+  : [];
+
+// Pre-render announcement content
+const renderedAnnouncements = await Promise.all(
+  allAnnouncements.map(async (item) => ({ item, rendered: await render(item) })),
+);
+---
+
+<Base isHome={true}>
+  <div class="post page-container py-8">
+    <header class="post-header">
+      <h1
+        class="post-title"
+        style="font-family: var(--font-sans); color: var(--global-text-color);"
+      >
+        {site.title}
+      </h1>
+      {
+        site.author.subtitle && (
+          <p
+            class="desc"
+            style="color: var(--global-text-color-light);"
+            set:html={site.author.subtitle}
+          />
+        )
+      }
+    </header>
+
+    <article>
+      <!-- Profile photo (floats right by default) -->
+      <ProfilePhoto align="right" />
+
+      <div class="clearfix">
+        <!-- Bio content from about.mdx -->
+        <div class="prose max-w-none">
+          <AboutContent />
+        </div>
+      </div>
+
+      <!-- Social icons -->
+      {
+        site.socials && (
+          <div class="social mt-6">
+            <div class="contact-icons">
+              <SocialLinks />
+            </div>
+          </div>
+        )
+      }
+
+      <!-- Announcements / News -->
+      {
+        site.announcements.enabled && allAnnouncements.length > 0 && (
+          <section class="home-card mt-10">
+            <header class="home-card-head">
+              <span class="home-card-label">News · {allAnnouncements.length}</span>
+              <a class="home-card-more" href={`${site.base}/news/`}>All news &rarr;</a>
+            </header>
+            <ul class:list={['home-news', { 'scrollable-list': site.announcements.scrollable }]}>
+              {renderedAnnouncements.map(({ item, rendered: { Content } }) => (
+                <li>
+                  <time class="home-news-date">{formatDate(item.data.date)}</time>
+                  <div class="home-news-text">
+                    <Content />
+                  </div>
+                </li>
+              ))}
+            </ul>
+          </section>
+        )
+      }
+
+      <!-- Selected publications -->
+      {
+        site.selectedPapers.enabled && selectedPapers.length > 0 && (
+          <section class="home-card mt-6">
+            <header class="home-card-head">
+              <span class="home-card-label">Selected publications · {selectedPapers.length}</span>
+              <a class="home-card-more" href={`${site.base}/publications/`}>Full list &rarr;</a>
+            </header>
+            <ol class="home-pubs">
+              {selectedPapers.map((entry) => {
+                const title = getTitle(entry);
+                const authors = getAuthors(entry);
+                const venue = getVenue(entry);
+                const year = getYear(entry);
+                const abbr = entry.fields.abbr;
+                const url =
+                  entry.fields.html ??
+                  (entry.fields.doi ? `https://doi.org/${entry.fields.doi}` : '');
+                const f = entry.fields;
+                const award = f.award_name ?? (f.award && f.award !== 'true' ? f.award : f.award ? 'Award' : '');
+                return (
+                  <li>
+                    {url ? (
+                      <a
+                        href={url}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        style="color: var(--global-text-color); font-weight: 600; text-decoration: none;"
+                      >
+                        {title}
+                      </a>
+                    ) : (
+                      <strong style="color: var(--global-text-color);">{title}</strong>
+                    )}
+                    {abbr && <span class="badge-abbr ml-2">{abbr}</span>}
+                    {award && <span class="award-badge">{award}</span>}
+                    <br />
+                    <span style="color: var(--global-text-color-light);">{authors}</span>
+                    {(venue || year) && (
+                      <>
+                        {' · '}
+                        <em style="color: var(--global-text-color-light);">
+                          {[venue, year || ''].filter(Boolean).join(', ')}
+                        </em>
+                      </>
+                    )}
+                  </li>
+                );
+              })}
+            </ol>
+          </section>
+        )
+      }
+    </article>
+  </div>
+</Base>
+
+<style>
+  /* ─── Cards for news + selected publications (raised panels on the page) ── */
+  .home-card {
+    background: var(--home-card-bg);
+    border: 1px solid var(--global-divider-color);
+    border-radius: 14px;
+    padding: 1.1rem 1.4rem 0.6rem;
+  }
+  :global(:root) {
+    --home-card-bg: #f6f8fa;
+  }
+  :global(html[data-theme='dark']) {
+    --home-card-bg: #161b22;
+  }
+  .home-card-head {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    padding-bottom: 0.75rem;
+    margin-bottom: 0.25rem;
+    border-bottom: 1px solid var(--global-divider-color);
+  }
+  .home-card-label {
+    font-family: var(--font-mono);
+    font-size: 0.75rem;
+    font-weight: 600;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--global-theme-color);
+  }
+  .home-card-more {
+    font-size: 0.8rem;
+    color: var(--global-text-color-light);
+    text-decoration: none;
+  }
+  .home-card-more:hover {
+    color: var(--global-theme-color);
+  }
+
+  /* news rows */
+  .home-news {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+  }
+  .home-news li {
+    display: grid;
+    grid-template-columns: 6.5rem minmax(0, 1fr);
+    gap: 1rem;
+    padding: 0.8rem 0;
+    border-bottom: 1px solid color-mix(in srgb, var(--global-divider-color) 60%, transparent);
+  }
+  .home-news li:last-child {
+    border-bottom: 0;
+  }
+  .home-news-date {
+    font-family: var(--font-mono);
+    font-size: 0.75rem;
+    color: var(--global-text-color-light);
+    padding-top: 0.15rem;
+  }
+  .home-news-text {
+    font-size: 0.92rem;
+    line-height: 1.6;
+    color: var(--global-text-color);
+  }
+  .home-news-text :global(p) {
+    margin: 0;
+  }
+  @media (max-width: 576px) {
+    .home-news li {
+      grid-template-columns: minmax(0, 1fr);
+      gap: 0.2rem;
+    }
+  }
+
+  /* publication rows */
+  .home-pubs {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+  }
+  .home-pubs li {
+    padding: 0.85rem 0;
+    font-size: 0.9rem;
+    line-height: 1.6;
+    border-bottom: 1px solid color-mix(in srgb, var(--global-divider-color) 60%, transparent);
+  }
+  .home-pubs li:last-child {
+    border-bottom: 0;
+  }
+
+  .clearfix::after {
+    content: '';
+    display: table;
+    clear: both;
+  }
+  .post-title {
+    font-size: 2rem;
+    font-weight: 700;
+    margin-bottom: 0.25rem;
+  }
+  .desc {
+    font-size: 1rem;
+    margin-bottom: 1rem;
+  }
+</style>

@@ -1,0 +1,99 @@
+---
+/**
+ * A video: either a YouTube video or a video file from public/.
+ *
+ *   <Video youtube="dQw4w9WgXcQ" caption="Talk at APS DFD 2023." />
+ *   <Video src="/assets/video/my-project/flow.mp4" caption="Reconstructed flow." />
+ *
+ * For files: by default it loops silently like an animated figure. With `controls`
+ * it gets play/pause/volume buttons and waits for the visitor to press play.
+ * Mix and match:
+ *   <Video src="..." controls muted autoplay />   ← starts playing muted; visitor can unmute
+ */
+import { withBase } from '@utils/base';
+
+interface Props {
+  /** YouTube video ID — the part after `v=` in the URL. */
+  youtube?: string;
+  /** Path to an .mp4/.webm file in public/. */
+  src?: string;
+  caption?: string;
+  /** Show play/pause/volume/fullscreen buttons (files only). */
+  controls?: boolean;
+  /** Start without sound (visitors can unmute with the controls). Default: on unless `controls`. */
+  muted?: boolean;
+  /** Start playing as soon as the page loads. Browsers only allow this when muted. Default: on unless `controls`. */
+  autoplay?: boolean;
+  /** Play again from the start when it ends. Default: on unless `controls`. */
+  loop?: boolean;
+  width?: string;
+}
+
+const {
+  youtube,
+  src,
+  caption,
+  controls = false,
+  muted = !controls,
+  autoplay = !controls,
+  loop = !controls,
+  width = '100%',
+} = Astro.props;
+---
+
+<figure class="pvid" style={`--pvid-width: ${width}`}>
+  {
+    youtube ? (
+      <div class="pvid-frame">
+        <iframe
+          src={`https://www.youtube-nocookie.com/embed/${youtube}`}
+          title={caption ?? 'Video'}
+          loading="lazy"
+          allow="accelerometer; encrypted-media; gyroscope; picture-in-picture; fullscreen"
+          allowfullscreen
+        />
+      </div>
+    ) : (
+      src && (
+        <video
+          src={src.includes('://') ? src : withBase(src)}
+          controls={controls}
+          autoplay={autoplay}
+          loop={loop}
+          muted={muted || autoplay}
+          playsinline
+          preload="metadata"
+        />
+      )
+    )
+  }
+  {caption && <figcaption class="caption" set:html={caption} />}
+</figure>
+
+<style>
+  .pvid {
+    width: var(--pvid-width);
+    max-width: 100%;
+    margin: 1.75rem auto;
+  }
+  .pvid-frame {
+    position: relative;
+    aspect-ratio: 16 / 9;
+  }
+  .pvid-frame iframe {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    border: 0;
+    border-radius: 4px;
+  }
+  .pvid video {
+    display: block;
+    width: 100%;
+    border-radius: 4px;
+  }
+  .pvid :global(.caption) {
+    margin-bottom: 0;
+  }
+</style>

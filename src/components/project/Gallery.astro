@@ -1,0 +1,240 @@
+---
+/**
+ * A grid of images (photos, figure panels…), each with an optional caption,
+ * plus an optional caption for the whole gallery. Click any image to zoom.
+ *
+ *   <Gallery
+ *     columns={3}
+ *     caption="Setup in the lab."
+ *     images={[
+ *       { src: '/assets/img/projects/my-project/a.jpg', caption: '(a) scanner' },
+ *       { src: '/assets/img/projects/my-project/b.jpg', caption: '(b) phantom' },
+ *       { src: '/assets/img/projects/my-project/c.jpg', caption: '(c) pump' },
+ *     ]}
+ *   />
+ *
+ * Different sizes side by side: `sizes` sets each column's share of the width,
+ * an image's own `width` shrinks it inside its column, `align` lines them up:
+ *   <Gallery
+ *     sizes={[2, 1]}            ← first column twice as wide as the second
+ *     align="center"
+ *     images={[
+ *       { src: '/assets/img/.../logo.png', width: '80%' },
+ *       { src: '/assets/img/.../badge.png' },
+ *     ]}
+ *   />
+ *
+ * Same height, grouped in the middle (logos, badges…): give a `height`
+ *   <Gallery height="140px" gap="4rem" images={[{ src: '...' }, { src: '...' }]} />
+ *
+ * Dark figures on the dark theme (same options as <Figure>), for all images or per image:
+ *   <Gallery dark="paper" images={[...]} />
+ *   images={[{ src: 'a.svg', dark: 'invert' }, { src: 'b.svg', srcDark: 'b-dark.svg' }]}
+ *
+ * Videos (.mp4/.webm/.mov) work too: they play silently on a loop, like an animated figure.
+ * With `height`, images and videos get the same height, e.g. a video next to a still image.
+ */
+import { withBase } from '@utils/base';
+
+interface Img {
+  src: string;
+  caption?: string;
+  alt?: string;
+  /** Size of this image inside its column, e.g. '70%' (default 100%). It stays centred. */
+  width?: string;
+  /** Dark-mode treatment for this image (overrides the gallery's `dark`). */
+  dark?: 'paper' | 'invert' | 'none';
+  /** A separate image to show in dark mode instead. */
+  srcDark?: string;
+}
+
+interface Props {
+  images: Img[];
+  /** 2, 3 or 4 images per row on wide screens (2 per row on phones). */
+  columns?: 2 | 3 | 4;
+  /** Crop every image to the same shape, e.g. '4/3', '1/1', '16/9'. Leave out to keep original shapes. */
+  aspect?: string;
+  /** Caption under the whole gallery (HTML allowed). */
+  caption?: string;
+  /** Relative column widths, one number per column, e.g. [2, 1] or [3, 2, 2].
+   *  Replaces `columns` when given. */
+  sizes?: number[];
+  /** Vertical alignment of images of different heights: 'top' (default), 'center', 'bottom'. */
+  align?: 'top' | 'center' | 'bottom';
+  /** Give every image this same height (widths follow their proportions), e.g. '140px'.
+   *  Alone: images are grouped in the middle and wrap freely (logos, badges).
+   *  With `columns` or `sizes`: the grid is kept and each image gets this height. */
+  height?: string;
+  /** Space between images, e.g. '0.75rem' (default), '3rem'. */
+  gap?: string;
+  /** Dark-mode treatment for every image: 'paper' (light panel), 'invert' (flip black/white,
+   *  keep colours — not for photos/colour maps) or 'none' (default). */
+  dark?: 'paper' | 'invert' | 'none';
+}
+
+const {
+  images,
+  columns = 3,
+  aspect,
+  caption,
+  sizes,
+  align = 'top',
+  height,
+  gap = '0.75rem',
+  dark = 'none',
+} = Astro.props;
+const template = sizes?.length
+  ? sizes.map((n) => `minmax(0, ${n}fr)`).join(' ')
+  : `repeat(${columns}, minmax(0, 1fr))`;
+const alignItems = { top: 'start', center: 'center', bottom: 'end' }[align];
+// `height` + explicit `columns`/`sizes` → keep the grid; `height` alone → free-wrapping row
+const keepGrid = !!height && (Astro.props.columns !== undefined || !!sizes?.length);
+const resolve = (s: string) => (s.includes('://') ? s : withBase(s));
+---
+
+<figure class="pgal">
+  <div
+    class:list={['pgal-grid', { 'pgal-custom': !!sizes?.length, 'pgal-row': !!height && !keepGrid, 'pgal-hgrid': keepGrid }]}
+    style={`--pgal-template: ${template}; --pgal-align: ${alignItems}; --pgal-gap: ${gap};${height ? ` --pgal-h: ${height};` : ''}`}
+  >
+    {
+      images.map((img) => (
+        <div class="pgal-item">
+          {(() => {
+            const mode = img.dark ?? dark;
+            const style =
+              [aspect && `aspect-ratio: ${aspect}; object-fit: cover;`, img.width && `width: ${img.width};`]
+                .filter(Boolean)
+                .join(' ') || undefined;
+            const isVideo = /\.(mp4|webm|mov)$/i.test(img.src);
+            if (isVideo)
+              return (
+                <video
+                  src={resolve(img.src)}
+                  autoplay
+                  muted
+                  loop
+                  playsinline
+                  preload="metadata"
+                  aria-label={img.alt ?? img.caption ?? ''}
+                  style={style}
+                  class:list={[
+                    'pgal-media',
+                    { 'pgal-dark-paper': mode === 'paper', 'pgal-dark-invert': mode === 'invert' },
+                  ]}
+                />
+              );
+            return (
+              <>
+                <img
+                  src={resolve(img.src)}
+                  alt={img.alt ?? img.caption ?? ''}
+                  loading="lazy"
+                  style={style}
+                  class:list={[
+                    'pgal-media',
+                    {
+                      'pgal-dark-paper': mode === 'paper',
+                      'pgal-dark-invert': mode === 'invert',
+                      'pgal-light-only': !!img.srcDark,
+                    },
+                  ]}
+                />
+                {img.srcDark && (
+                  <img
+                    src={resolve(img.srcDark)}
+                    alt={img.alt ?? img.caption ?? ''}
+                    loading="lazy"
+                    style={style}
+                    class="pgal-media pgal-dark-only"
+                  />
+                )}
+              </>
+            );
+          })()}
+          {img.caption && <div class="pgal-sub" set:html={img.caption} />}
+        </div>
+      ))
+    }
+  </div>
+  {caption && <figcaption class="caption" set:html={caption} />}
+</figure>
+
+<style>
+  .pgal {
+    margin: 1.75rem 0;
+  }
+  .pgal-grid {
+    display: grid;
+    grid-template-columns: var(--pgal-template);
+    align-items: var(--pgal-align);
+    gap: var(--pgal-gap);
+  }
+  /* `height` mode: equal heights, natural widths, centred as a group */
+  .pgal-row {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    align-items: center;
+  }
+  .pgal-row .pgal-item .pgal-media {
+    /* shrinks on narrow screens so the row still fits */
+    height: min(var(--pgal-h), 28vw);
+    width: auto;
+    max-width: 100%;
+  }
+  /* `height` + `columns`: fixed grid, every image the same height, centred in its cell.
+     On narrow screens the image may get narrower than its proportions; contain keeps it undistorted. */
+  .pgal-hgrid {
+    align-items: center;
+  }
+  .pgal-hgrid .pgal-item .pgal-media {
+    height: var(--pgal-h);
+    width: auto;
+    max-width: 100%;
+    object-fit: contain;
+  }
+  .pgal-item .pgal-media {
+    display: block;
+    width: 100%;
+    height: auto;
+    margin: 0 auto;
+    border-radius: 4px;
+  }
+  /* ─── Dark mode treatments (on the <img> itself so they also apply when zoomed) */
+  :global(html[data-theme='dark']) .pgal-dark-paper {
+    background: #f6f8fa;
+    padding: 0.6rem;
+    border-radius: 8px;
+  }
+  :global(html[data-theme='dark']) .pgal-dark-invert {
+    filter: invert(0.92) hue-rotate(180deg);
+  }
+  .pgal-item .pgal-media.pgal-dark-only {
+    display: none;
+  }
+  :global(html[data-theme='dark']) .pgal-item .pgal-media.pgal-light-only {
+    display: none;
+  }
+  :global(html[data-theme='dark']) .pgal-item .pgal-media.pgal-dark-only {
+    display: block;
+  }
+
+  .pgal-sub {
+    font-size: 0.8rem;
+    text-align: center;
+    margin-top: 0.35rem;
+    color: var(--global-text-color-light);
+  }
+  /* phones: plain grids drop to 2 per row; custom `sizes` keep their proportions */
+  @media (max-width: 640px) {
+    .pgal-grid:not(.pgal-custom) {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+    /* fixed heights would leave tall empty boxes in narrow columns */
+    .pgal-hgrid .pgal-item .pgal-media {
+      height: auto;
+      width: 100%;
+    }
+  }
+</style>

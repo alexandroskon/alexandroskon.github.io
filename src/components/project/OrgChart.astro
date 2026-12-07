@@ -1,0 +1,362 @@
+---
+/**
+ * A tiered organisation / team chart, drawn with HTML + CSS (no images, no
+ * JavaScript). Colours come from the site theme, so it follows light/dark mode.
+ *
+ *   <OrgChart
+ *     caption="Team structure."
+ *     highlight="Kontogiannis A."
+ *     levels={[
+ *       [{ role: 'Supervisor', people: ['Juniper M. P.'] }],
+ *       [{ role: 'PhD student', people: ['A'] }, { role: 'PhD student', people: ['B'] }],
+ *     ]}
+ *   />
+ *
+ * Each item of `levels` is one row (top → bottom); each row holds 1–4 boxes.
+ * Rows are joined with connector lines automatically.
+ *
+ * Frame some rows with a labelled pink box (rows counted from 1, top to bottom):
+ *   groups={[{ from: 2, to: 4, label: 'Core group' }]}
+ */
+
+interface Node {
+  /** Small heading in the box (e.g. 'Team Director'). */
+  role: string;
+  /** Names listed in the box. */
+  people?: string[];
+}
+
+interface Group {
+  /** First row inside the frame (1 = top row). */
+  from: number;
+  /** Last row inside the frame. */
+  to: number;
+  /** Label on the frame's top edge, at the left. */
+  label?: string;
+  /** Frame colour (default: the theme's pink). */
+  color?: string;
+}
+
+interface Props {
+  levels: Node[][];
+  /** Labelled frames around ranges of rows. */
+  groups?: Group[];
+  /** Name(s) to emphasise in the theme's pink (e.g. your own). */
+  highlight?: string | string[];
+  caption?: string;
+}
+
+const { levels, groups = [], highlight = [], caption } = Astro.props;
+const marked = new Set(Array.isArray(highlight) ? highlight : [highlight]);
+
+/** Horizontal centre (in %) of box k in a row of n boxes. */
+const pos = (k: number, n: number) => ((2 * k + 1) / (2 * n)) * 100;
+const pct = (x: number) => `${x}%`;
+
+/**
+ * How to join row i-1 (n boxes) to row i (m boxes):
+ *  - 1 → 1 : a straight line
+ *  - 1 → m : a line down, then a rounded "bracket" opening downwards
+ *  - n → 1 : a rounded bracket opening upwards, then a line down
+ *  - n → m : vertical lines from every box above and below, joined by a bar
+ */
+const links = levels.slice(1).map((row, j) => {
+  const n = levels[j].length;
+  const m = row.length;
+  return { n, m };
+});
+
+/** Lay out the chart as a list of rows/connectors, wrapping framed ranges. */
+type Part = { kind: 'row' | 'link'; i: number; tall?: boolean };
+type Block = Part | { kind: 'group'; g: Group; parts: Part[] };
+const blocks: Block[] = [];
+const groupEnds = new Set(groups.map((g) => Math.min(g.to, levels.length) - 1));
+for (let i = 0; i < levels.length; i++) {
+  const g = groups.find((x) => x.from - 1 === i);
+  // lines entering or leaving a frame get extra room so they don't crowd its edge
+  if (i > 0) blocks.push({ kind: 'link', i, tall: !!g || groupEnds.has(i - 1) });
+  if (g) {
+    const last = Math.min(g.to, levels.length) - 1;
+    const parts: Part[] = [];
+    for (let r = i; r <= last; r++) {
+      if (r > i) parts.push({ kind: 'link', i: r });
+      parts.push({ kind: 'row', i: r });
+    }
+    blocks.push({ kind: 'group', g, parts });
+    i = last;
+  } else {
+    blocks.push({ kind: 'row', i });
+  }
+}
+---
+
+<figure class="org">
+  <div class="org-scroll">
+    <div class:list={['org-chart', { 'org-has-groups': groups.length > 0 }]}>
+      {
+        (() => {
+          const renderLink = (i: number, tall = false) => {
+            const row = levels[i];
+            return (
+              <div class:list={['org-link', { 'org-link-tall': tall }]} aria-hidden="true">
+                {(() => {
+                  const { n, m } = links[i - 1];
+                  if (n === 1 && m === 1) return <span class="seg full" style="left:50%" />;
+                  if (n === 1)
+                    return (
+                      <>
+                        <span class="seg top" style="left:50%" />
+                        <span
+                          class="bracket down"
+                          style={`left:${pct(pos(0, m))};right:${pct(pos(0, m))}`}
+                        />
+                        {row.slice(1, -1).map((_, k) => (
+                          <span class="seg bottom" style={`left:${pct(pos(k + 1, m))}`} />
+                        ))}
+                      </>
+                    );
+                  if (m === 1)
+                    return (
+                      <>
+                        <span class="bracket up" style={`left:${pct(pos(0, n))};right:${pct(pos(0, n))}`} />
+                        {levels[i - 1].slice(1, -1).map((_, k) => (
+                          <span class="seg top" style={`left:${pct(pos(k + 1, n))}`} />
+                        ))}
+                        <span class="seg bottom" style="left:50%" />
+                      </>
+                    );
+                  return (
+                    <>
+                      <span class="bar" style={`left:${pct(pos(0, Math.max(n, m)))};right:${pct(pos(0, Math.max(n, m)))}`} />
+                      {levels[i - 1].map((_, k) => (
+                        <span class="seg top" style={`left:${pct(pos(k, n))}`} />
+                      ))}
+                      {row.map((_, k) => (
+                        <span class="seg bottom" style={`left:${pct(pos(k, m))}`} />
+                      ))}
+                    </>
+                  );
+                })()}
+              </div>
+            );
+          };
+          const renderRow = (i: number) => {
+            const row = levels[i];
+            return (
+            <div class="org-row" style={`--n:${row.length}`}>
+              {row.map((node) => (
+                <div class="org-node">
+                  <span class="org-role">{node.role}</span>
+                  {node.people && node.people.length > 0 && (
+                    <div class="org-people">
+                      {node.people.map((p) => (
+                        <div class:list={['org-person', { 'org-me': marked.has(p) }]}>{p}</div>
+                      ))}
+                    </div>
+                  )}
+                </div>
+              ))}
+            </div>
+            );
+          };
+          const renderPart = (p: Part) => (p.kind === 'row' ? renderRow(p.i) : renderLink(p.i, p.tall));
+          return blocks.map((blk) =>
+            blk.kind === 'group' ? (
+              <div class="org-group" style={blk.g.color ? `--org-group:${blk.g.color}` : undefined}>
+                {blk.g.label && <span class="org-group-label">{blk.g.label}</span>}
+                {blk.parts.map(renderPart)}
+              </div>
+            ) : (
+              renderPart(blk)
+            ),
+          );
+        })()
+      }
+    </div>
+  </div>
+  {caption && <figcaption class="caption" set:html={caption} />}
+</figure>
+
+<style>
+  .org {
+    --org-accent: var(--global-theme-color);
+    --org-pink: var(--theme-pink, #e0569f);
+    --org-line: color-mix(in srgb, var(--org-accent) 45%, var(--global-divider-color));
+    --org-radius: 14px;
+    --org-elbow: 12px;
+    margin: 2rem 0;
+  }
+  /* On narrow screens the chart scrolls sideways instead of squashing */
+  .org-scroll {
+    overflow-x: auto;
+    padding: 0.25rem 0.25rem 0.5rem;
+  }
+  .org-chart {
+    min-width: 620px;
+  }
+
+  /* ─── Boxes ─────────────────────────────────────────────────────────── */
+  .org-row {
+    display: grid;
+    grid-template-columns: repeat(var(--n), minmax(0, 1fr));
+    align-items: stretch;
+  }
+  .org-node {
+    justify-self: center;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 0.45rem;
+    width: calc(100% - 1.5rem);
+    max-width: 15rem;
+    padding: 0.8rem 0.9rem 0.85rem;
+    text-align: center;
+    background: var(--global-card-bg-color);
+    border: 1px solid color-mix(in srgb, var(--org-accent) 22%, var(--global-divider-color));
+    border-radius: var(--org-radius);
+    box-shadow:
+      0 1px 2px rgba(0, 0, 0, 0.06),
+      0 4px 14px -6px color-mix(in srgb, var(--org-accent) 35%, transparent);
+    transition:
+      transform 0.15s ease,
+      box-shadow 0.15s ease,
+      border-color 0.15s ease;
+  }
+  .org-node:hover {
+    transform: translateY(-2px);
+    border-color: color-mix(in srgb, var(--org-accent) 60%, transparent);
+    box-shadow:
+      0 2px 4px rgba(0, 0, 0, 0.08),
+      0 10px 24px -8px color-mix(in srgb, var(--org-accent) 50%, transparent);
+  }
+  .org-role {
+    display: inline-block;
+    padding: 0.2rem 0.65rem;
+    border-radius: 999px;
+    font-size: 0.66rem;
+    font-weight: 700;
+    letter-spacing: 0.06em;
+    line-height: 1.35;
+    text-transform: uppercase;
+    color: var(--org-accent);
+    background: color-mix(in srgb, var(--org-accent) 13%, transparent);
+  }
+  .org-person {
+    font-size: 0.875rem;
+    line-height: 1.5;
+    color: var(--global-text-color);
+  }
+  .org-me {
+    font-weight: 700;
+    color: var(--org-pink);
+  }
+
+  /* ─── Connectors ────────────────────────────────────────────────────── */
+  .org-link {
+    position: relative;
+    height: 2.5rem;
+  }
+  .org-link-tall {
+    height: 4rem;
+  }
+  .org-link > span {
+    position: absolute;
+    box-sizing: border-box;
+  }
+  /* straight vertical pieces */
+  .seg {
+    width: 2px;
+    margin-left: -1px;
+    background: var(--org-line);
+    border-radius: 2px;
+  }
+  .seg.full {
+    top: 0;
+    bottom: 0;
+  }
+  .seg.top {
+    top: 0;
+    height: 50%;
+  }
+  .seg.bottom {
+    bottom: 0;
+    height: 50%;
+  }
+  /* horizontal bar (same columns above and below) */
+  .bar {
+    top: 50%;
+    height: 2px;
+    margin-top: -1px;
+    background: var(--org-line);
+    border-radius: 2px;
+  }
+  /* rounded brackets: the horizontal run with curved ends */
+  .bracket {
+    height: 50%;
+    border: 2px solid var(--org-line);
+  }
+  .bracket.down {
+    border-bottom: 0;
+    border-radius: var(--org-elbow) var(--org-elbow) 0 0;
+    margin-left: -1px;
+    margin-right: -1px;
+    top: calc(50% - 1px);
+  }
+  .bracket.up {
+    top: 0;
+    border-top: 0;
+    border-radius: 0 0 var(--org-elbow) var(--org-elbow);
+    margin-left: -1px;
+    margin-right: -1px;
+    height: calc(50% + 1px);
+  }
+
+  /* ─── Labelled frames around rows ───────────────────────────────────── */
+  .org-has-groups {
+    padding: 0 1.1rem;
+  }
+  .org-group {
+    --org-group: var(--org-pink);
+    position: relative;
+    isolation: isolate;
+  }
+  /* the frame is drawn around the rows without moving them, so lines stay aligned */
+  .org-group::before {
+    content: '';
+    position: absolute;
+    inset: -0.7rem -0.9rem;
+    border: 2px solid var(--org-group);
+    border-radius: calc(var(--org-radius) + 6px);
+    background: color-mix(in srgb, var(--org-group) 5%, transparent);
+    pointer-events: none;
+    z-index: -1;
+  }
+  .org-group-label {
+    position: absolute;
+    /* sits on the frame's top edge, towards the left (like a tab) */
+    top: -0.7rem;
+    left: 0.6rem;
+    transform: translateY(-50%);
+    white-space: nowrap;
+    padding: 0.15rem 0.7rem;
+    border-radius: 999px;
+    font-size: 0.72rem;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    line-height: 1.4;
+    text-transform: uppercase;
+    color: var(--org-group);
+    background: var(--global-bg-color);
+    border: 2px solid var(--org-group);
+    z-index: 1;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .org-node {
+      transition: none;
+    }
+    .org-node:hover {
+      transform: none;
+    }
+  }
+</style>

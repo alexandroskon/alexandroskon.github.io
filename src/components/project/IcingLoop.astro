@@ -1,0 +1,239 @@
+---
+/**
+ * IcingLoop — the IGLOO2D computational loop (Trontin et al. 2017, Fig. 7),
+ * drawn in the same style as OrgChart (rounded cards, pills, theme colours).
+ *
+ * Usage in an .mdx page:
+ *   import IcingLoop from '@components/project/IcingLoop.astro';
+ *   <IcingLoop highlight="aero" caption="The IGLOO2D computational loop." />
+ *
+ * highlight: one or more of 'mesh' | 'aero' | 'traj' | 'acc' | 'cc' — outlined in pink.
+ * The chart scrolls sideways on narrow screens instead of shrinking.
+ */
+type Id = 'mesh' | 'aero' | 'traj' | 'acc' | 'cc';
+interface Props {
+  highlight?: Id | Id[];
+  caption?: string;
+}
+const { highlight = [], caption } = Astro.props;
+const marked = new Set(Array.isArray(highlight) ? highlight : [highlight]);
+
+const W = 150; // box width
+const H = 88; // box height
+const Y = 30; // top of the main row
+const nodes: { id: Id; x: number; y: number; h: number; role?: string; lines: string[] }[] = [
+  { id: 'mesh', x: 20, y: Y, h: H, role: 'MESH2D', lines: ['grid generation'] },
+  { id: 'aero', x: 250, y: Y, h: H, role: 'AERO2D', lines: ['aerodynamic flow', '+ boundary layer'] },
+  { id: 'traj', x: 490, y: Y, h: H, role: 'TRAJ2D', lines: ['droplet trajectory', 'solver'] },
+  { id: 'acc', x: 730, y: Y, h: H, role: 'ACCRET2D', lines: ['accretion solver'] },
+  { id: 'cc', x: 490, y: 200, h: 62, lines: ['Chilton–Colburn', 'analogy'] },
+];
+
+/** Polyline with rounded corners (quadratic elbows of radius r). */
+function path(pts: [number, number][], r = 10) {
+  let d = `M${pts[0][0]},${pts[0][1]}`;
+  for (let i = 1; i < pts.length - 1; i++) {
+    const [px, py] = pts[i - 1];
+    const [cx, cy] = pts[i];
+    const [nx, ny] = pts[i + 1];
+    const l1 = Math.hypot(cx - px, cy - py);
+    const l2 = Math.hypot(nx - cx, ny - cy);
+    const k = Math.min(r, l1 / 2, l2 / 2);
+    const ax = cx - ((cx - px) / l1) * k;
+    const ay = cy - ((cy - py) / l1) * k;
+    const bx = cx + ((nx - cx) / l2) * k;
+    const by = cy + ((ny - cy) / l2) * k;
+    d += ` L${ax},${ay} Q${cx},${cy} ${bx},${by}`;
+  }
+  const [lx, ly] = pts[pts.length - 1];
+  return d + ` L${lx},${ly}`;
+}
+
+const mid = Y + H / 2; // 74
+const bottom = Y + H; // 118
+const arrows = [
+  path([[170, mid], [250, mid]]), // mesh → aero
+  path([[400, mid], [490, mid]]), // aero → traj
+  path([[640, mid], [730, mid]]), // traj → acc
+  path([[325, bottom], [325, 160], [770, 160], [770, bottom]]), // aero → acc (edge data)
+  path([[440, 160], [440, 231], [490, 231]]), // branch → Chilton–Colburn
+  path([[640 + 20, 231], [840, 231], [840, bottom]]), // Chilton–Colburn → acc
+  path([[880, 56], [925, 56]]), // → T_w
+  path([[880, 84], [925, 84]]), // → f_l
+  path([[880, 106], [965, 106], [965, 300], [95, 300], [95, bottom]], 14), // feedback loop
+];
+---
+
+<figure class="fl">
+  <div class="fl-scroll">
+    <svg class="fl-svg" viewBox="0 0 1000 318" role="img" aria-label="IGLOO2D computational loop">
+      <defs>
+        <marker id="fl-arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+          <path class="fl-head" d="M1,1 L9,5 L1,9 Z" />
+        </marker>
+      </defs>
+
+      {arrows.map((d) => <path class="fl-line" d={d} marker-end="url(#fl-arrow)" />)}
+
+      {/* data on the arrows */}
+      <g class="fl-lbl">
+        <text x="445" y="63" text-anchor="middle">u, p, T, Y<tspan class="sub" dy="4">v</tspan></text>
+        <text x="685" y="63" text-anchor="middle">β, T<tspan class="sub" dy="4">p</tspan><tspan dy="-4">, E</tspan><tspan class="sub" dy="4">kp</tspan></text>
+        <text x="605" y="150" text-anchor="middle">
+          u<tspan class="sub" dy="4">e</tspan><tspan dy="-4">, p</tspan><tspan class="sub" dy="4">e</tspan><tspan dy="-4">, T</tspan><tspan class="sub" dy="4">e</tspan><tspan dy="-4">, Y</tspan><tspan class="sub" dy="4">ve</tspan><tspan dy="-4">, </tspan><tspan class:list={['fl-ht', { on: marked.has('aero') }]}>h</tspan><tspan class:list={['sub', 'fl-ht', { on: marked.has('aero') }]} dy="4">t</tspan>
+        </text>
+        <text x="750" y="222" text-anchor="middle">h<tspan class="sub" dy="4">m</tspan></text>
+        <text x="933" y="60">T<tspan class="sub" dy="4">w</tspan></text>
+        <text x="933" y="88">f<tspan class="sub" dy="4">l</tspan></text>
+        <text x="955" y="205" text-anchor="end">ṁ<tspan class="sub" dy="4">acc</tspan></text>
+      </g>
+
+      {/* legend for the pink highlight (only when something is highlighted) */}
+      {marked.size > 0 && (
+        <g class="fl-legend">
+          <circle cx="140" cy="210" r="6" />
+          <text x="154" y="215">my contribution</text>
+        </g>
+      )}
+
+      {/* label on the feedback line */}
+      <g class="fl-loop">
+        <rect x="415" y="289" width="210" height="22" rx="11" />
+        <text x="520" y="304" text-anchor="middle">NEW ICED PROFILE</text>
+      </g>
+
+      {nodes.map((n) => {
+        const pillW = n.role ? n.role.length * 7.4 + 20 : 0;
+        const textY = n.role ? n.y + 56 : n.y + n.h / 2 - (n.lines.length - 1) * 9 + 5;
+        return (
+          <g class:list={['fl-node', { 'fl-me': marked.has(n.id) }]}>
+            <rect class="fl-box" x={n.x} y={n.y} width={W + (n.id === 'cc' ? 20 : 0)} height={n.h} rx="14" />
+            {n.role && (
+              <g class="fl-role">
+                <rect x={n.x + W / 2 - pillW / 2} y={n.y + 12} width={pillW} height="20" rx="10" />
+                <text x={n.x + W / 2} y={n.y + 26} text-anchor="middle">{n.role}</text>
+              </g>
+            )}
+            {n.lines.map((line, i) => (
+              <text class="fl-text" x={n.x + (W + (n.id === 'cc' ? 20 : 0)) / 2} y={textY + i * 18} text-anchor="middle">
+                {line}
+              </text>
+            ))}
+          </g>
+        );
+      })}
+    </svg>
+  </div>
+  {caption && <figcaption class="caption" set:html={caption} />}
+</figure>
+
+<style>
+  .fl {
+    --fl-accent: var(--global-theme-color);
+    --fl-pink: var(--theme-pink, #e0569f);
+    --fl-line: color-mix(in srgb, var(--fl-accent) 45%, var(--global-divider-color));
+    margin: 2rem 0;
+  }
+  .fl-scroll {
+    overflow-x: auto;
+    padding: 0.25rem 0;
+  }
+  .fl-svg {
+    display: block;
+    width: 100%;
+    min-width: 680px;
+    height: auto;
+    overflow: visible;
+    font-family: inherit;
+  }
+
+  /* connectors */
+  .fl-line {
+    fill: none;
+    stroke: var(--fl-line);
+    stroke-width: 2;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+  }
+  .fl-head {
+    fill: var(--fl-line);
+  }
+  .fl-lbl text {
+    font-size: 14px;
+    font-style: italic;
+    fill: var(--global-text-color);
+  }
+  .fl-lbl .sub {
+    font-size: 10px;
+  }
+
+  /* boxes — same look as OrgChart cards */
+  .fl-box {
+    fill: var(--global-card-bg-color);
+    stroke: color-mix(in srgb, var(--fl-accent) 22%, var(--global-divider-color));
+    stroke-width: 1;
+    filter: drop-shadow(0 4px 8px color-mix(in srgb, var(--fl-accent) 22%, transparent));
+    transition: stroke 0.15s ease;
+  }
+  .fl-node:hover .fl-box {
+    stroke: color-mix(in srgb, var(--fl-accent) 60%, transparent);
+  }
+  .fl-role rect {
+    fill: color-mix(in srgb, var(--fl-accent) 13%, transparent);
+  }
+  .fl-role text {
+    font-size: 10.5px;
+    font-weight: 700;
+    letter-spacing: 0.06em;
+    fill: var(--fl-accent);
+  }
+  .fl-text {
+    font-size: 14px;
+    fill: var(--global-text-color);
+  }
+
+  .fl-ht.on {
+    fill: var(--fl-pink);
+    font-weight: 700;
+  }
+  .fl-legend circle {
+    fill: var(--fl-pink);
+  }
+  .fl-legend text {
+    font-size: 14px;
+    font-weight: 600;
+    fill: var(--fl-pink);
+  }
+
+  /* highlighted box (your part) */
+  .fl-me .fl-box {
+    stroke: var(--fl-pink);
+    stroke-width: 2;
+    filter: drop-shadow(0 4px 10px color-mix(in srgb, var(--fl-pink) 35%, transparent));
+  }
+  .fl-me .fl-role rect {
+    fill: color-mix(in srgb, var(--fl-pink) 15%, transparent);
+  }
+  .fl-me .fl-role text {
+    fill: var(--fl-pink);
+  }
+
+  /* pill on the feedback line, in the same colours as the lines */
+  .fl-loop rect {
+    fill: var(--global-bg-color);
+    stroke: var(--fl-line);
+    stroke-width: 2;
+  }
+  .fl-loop text {
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    fill: var(--global-text-color);
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .fl-box {
+      transition: none;
+    }
+  }
+</style>

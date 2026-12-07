@@ -1,0 +1,280 @@
+---
+/**
+ * StlViewer — an interactive 3D view of an .stl model (drag to rotate, scroll/pinch to zoom,
+ * right-drag or two-finger drag to pan, double-click to reset).
+ *
+ *   import StlViewer from '@components/project/StlViewer.astro';
+ *
+ *   <StlViewer src="/assets/img/projects/my-project/model.stl" caption="3D-printed aortic arch." />
+ *
+ * Options:
+ *   height="420px"       height of the window (default 420px)
+ *   color="#e0569f"      model colour (default: the theme accent colour)
+ *   rotate={[-90, 0, 0]} initial rotation in degrees about x, y, z (e.g. for z-up CAD models)
+ *   roll={90}            turn the starting view in the screen plane, degrees anticlockwise
+ *   view={[0, 0, 1]}     direction the camera looks from (default: oblique [0.9, 0.5, 1.4])
+ *   zoom={1.5}           start closer (>1) or further away (<1); default 1
+ *   opacity={0.45}       see-through, glossy material (1 = solid, default)
+ *
+ * Finding a good starting view: open the page with #stl-view at the end of the URL
+ * (e.g. …/projects/my-project/#stl-view), rotate the model as you like, and copy the
+ * `view={[…]}` shown in the corner into the page.
+ *   autoRotate           slowly spin the model until the visitor touches it
+ *
+ * three.js (~150 kB gzipped) is only downloaded when the viewer scrolls into view.
+ * Put the .stl file in public/… like any other image. Binary STL is much smaller than ASCII.
+ */
+interface Props {
+  src: string;
+  caption?: string;
+  height?: string;
+  color?: string;
+  rotate?: [number, number, number];
+  roll?: number;
+  view?: [number, number, number];
+  zoom?: number;
+  opacity?: number;
+  autoRotate?: boolean;
+}
+import { withBase } from '@utils/base';
+
+const {
+  src,
+  caption,
+  height = '420px',
+  color,
+  rotate = [0, 0, 0],
+  roll = 0,
+  view = [0.9, 0.5, 1.4],
+  zoom = 1,
+  opacity = 1,
+  autoRotate = false,
+} = Astro.props;
+const url = src.includes('://') ? src : withBase(src);
+---
+
+<figure class="stlv">
+  <div
+    class="stlv-box"
+    style={`--stlv-h: ${height}`}
+    data-src={url}
+    data-color={color ?? ''}
+    data-rotate={rotate.join(',')}
+    data-roll={roll}
+    data-view={view.join(',')}
+    data-zoom={zoom}
+    data-opacity={opacity}
+    data-autorotate={autoRotate ? '1' : ''}
+  >
+    <p class="stlv-msg">Loading 3D model…</p>
+    <span class="stlv-hint" aria-hidden="true">drag to rotate · scroll to zoom</span>
+  </div>
+  {caption && <figcaption class="caption" set:html={caption} />}
+</figure>
+
+<style>
+  .stlv {
+    margin: 2rem 0;
+  }
+  .stlv-box {
+    position: relative;
+    height: var(--stlv-h);
+    border: 1px solid var(--global-divider-color);
+    border-radius: 12px;
+    overflow: hidden;
+    background: radial-gradient(
+      circle at 50% 40%,
+      color-mix(in srgb, var(--global-theme-color) 8%, transparent),
+      transparent 70%
+    );
+    touch-action: none;
+  }
+  .stlv-box :global(canvas) {
+    display: block;
+    width: 100%;
+    height: 100%;
+    cursor: grab;
+  }
+  .stlv-box :global(canvas:active) {
+    cursor: grabbing;
+  }
+  .stlv-msg {
+    position: absolute;
+    inset: 0;
+    display: grid;
+    place-items: center;
+    margin: 0;
+    font-size: 0.9rem;
+    color: var(--global-text-color-light);
+  }
+  .stlv-hint {
+    position: absolute;
+    right: 0.75rem;
+    bottom: 0.5rem;
+    font-size: 0.75rem;
+    color: var(--global-text-color-light);
+    opacity: 0.8;
+    pointer-events: none;
+  }
+</style>
+
+<script>
+  async function mount(box: HTMLElement) {
+    const msg = box.querySelector<HTMLElement>('.stlv-msg');
+    try {
+      const THREE = await import('three');
+      const { STLLoader } = await import('three/examples/jsm/loaders/STLLoader.js');
+      const { OrbitControls } = await import('three/examples/jsm/controls/OrbitControls.js');
+      const { mergeVertices } = await import('three/examples/jsm/utils/BufferGeometryUtils.js');
+      const { RoomEnvironment } = await import('three/examples/jsm/environments/RoomEnvironment.js');
+
+      const css = getComputedStyle(document.documentElement);
+      const color = box.dataset.color || css.getPropertyValue('--global-theme-color').trim() || '#2698ba';
+
+      // STL stores separate flat triangles: merge shared corners so the shading is smooth
+      const raw = await new STLLoader().loadAsync(box.dataset.src!);
+      raw.deleteAttribute('normal');
+      const geometry = mergeVertices(raw);
+      geometry.computeVertexNormals();
+      const [rx, ry, rz] = (box.dataset.rotate || '0,0,0').split(',').map((d) => (Number(d) * Math.PI) / 180);
+      geometry.rotateX(rx);
+      geometry.rotateY(ry);
+      geometry.rotateZ(rz);
+      geometry.center();
+      geometry.computeBoundingSphere();
+      const r = geometry.boundingSphere!.radius || 1;
+
+      const scene = new THREE.Scene();
+      const opacity = Math.min(1, Math.max(0.05, Number(box.dataset.opacity) || 1));
+      if (opacity >= 1) {
+        scene.add(
+          new THREE.Mesh(
+            geometry,
+            new THREE.MeshStandardMaterial({ color: new THREE.Color(color), roughness: 0.45, metalness: 0.1 }),
+          ),
+        );
+      } else {
+        // Glassy look: draw the inside (back faces) first, then the outside on top,
+        // so overlapping see-through surfaces are layered in the right order.
+        const glass = (side: THREE.Side, op: number) =>
+          new THREE.MeshPhysicalMaterial({
+            color: new THREE.Color(color),
+            roughness: 0.15,
+            metalness: 0,
+            clearcoat: 1,
+            clearcoatRoughness: 0.1,
+            envMapIntensity: 1.2,
+            transparent: true,
+            opacity: op,
+            depthWrite: false,
+            side,
+          });
+        const inner = new THREE.Mesh(geometry, glass(THREE.BackSide, opacity * 0.8));
+        const outer = new THREE.Mesh(geometry, glass(THREE.FrontSide, opacity));
+        inner.renderOrder = 0;
+        outer.renderOrder = 1;
+        scene.add(inner, outer);
+      }
+      scene.add(new THREE.HemisphereLight(0xffffff, 0x444444, 1.6));
+      const key = new THREE.DirectionalLight(0xffffff, 1.8);
+      scene.add(key);
+
+      const camera = new THREE.PerspectiveCamera(35, 1, r / 100, r * 100);
+      const [vx, vy, vz] = (box.dataset.view || '0.9,0.5,1.4').split(',').map(Number);
+      const dir = new THREE.Vector3(vx, vy, vz).normalize();
+      const zoom = Number(box.dataset.zoom) || 1;
+      const home = dir.clone().multiplyScalar((r * 3.8) / zoom);
+      camera.position.copy(home);
+      // `roll`: turn the screen "up" direction about the line of sight (positive = anticlockwise on screen).
+      // The orbit controls then rotate about this tilted up axis, so dragging feels natural.
+      let up = new THREE.Vector3(0, 1, 0);
+      if (Math.abs(up.dot(dir)) > 0.99) up = new THREE.Vector3(0, 0, -1); // looking straight down y
+      up.sub(dir.clone().multiplyScalar(up.dot(dir))).normalize();
+      up.applyAxisAngle(dir, (-Number(box.dataset.roll) * Math.PI) / 180);
+      camera.up.copy(up);
+      camera.lookAt(0, 0, 0);
+
+      const renderer = new THREE.WebGLRenderer({ antialias: true, alpha: true });
+      renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
+      if (opacity < 1) {
+        // soft studio reflections give the see-through material its glassy highlights
+        const pmrem = new THREE.PMREMGenerator(renderer);
+        scene.environment = pmrem.fromScene(new RoomEnvironment(), 0.04).texture;
+      }
+      box.prepend(renderer.domElement);
+      msg?.remove();
+
+      const controls = new OrbitControls(camera, renderer.domElement);
+      controls.enableDamping = true;
+      controls.autoRotate = !!box.dataset.autorotate;
+      controls.autoRotateSpeed = 1.2;
+      controls.minDistance = r * 0.5;
+      controls.maxDistance = r * 10;
+      controls.addEventListener('start', () => (controls.autoRotate = false));
+      renderer.domElement.addEventListener('dblclick', () => {
+        camera.position.copy(home);
+        controls.target.set(0, 0, 0);
+      });
+
+      // Helper: add #stl-view to the URL to read off the current camera direction
+      if (location.hash === '#stl-view') {
+        const tag = document.createElement('code');
+        tag.style.cssText =
+          'position:absolute;left:.5rem;top:.5rem;padding:.2rem .45rem;font-size:.75rem;' +
+          'background:var(--global-bg-color);border:1px solid var(--global-divider-color);border-radius:6px;';
+        box.append(tag);
+        controls.addEventListener('change', () => {
+          const d = camera.position.clone().sub(controls.target).normalize();
+          const z = (r * 3.8) / camera.position.distanceTo(controls.target);
+          tag.textContent = `view={[${d.x.toFixed(2)}, ${d.y.toFixed(2)}, ${d.z.toFixed(2)}]} zoom={${z.toFixed(2)}}`;
+        });
+        controls.dispatchEvent({ type: 'change' });
+      }
+
+      const resize = () => {
+        const w = box.clientWidth;
+        const h = box.clientHeight;
+        renderer.setSize(w, h, false);
+        camera.aspect = w / h;
+        camera.updateProjectionMatrix();
+      };
+      new ResizeObserver(resize).observe(box);
+      resize();
+
+      // Only animate while visible
+      let visible = true;
+      new IntersectionObserver(([e]) => (visible = e.isIntersecting)).observe(box);
+      renderer.setAnimationLoop(() => {
+        if (!visible) return;
+        controls.update();
+        key.position.copy(camera.position); // light follows the viewer
+        renderer.render(scene, camera);
+      });
+    } catch (err) {
+      console.error('StlViewer:', err);
+      if (msg) msg.textContent = 'Could not load the 3D model.';
+    }
+  }
+
+  // Load three.js and the model only when the viewer is about to come into view
+  function initStl() {
+    const io = new IntersectionObserver(
+      (entries) => {
+        for (const e of entries) {
+          if (!e.isIntersecting) continue;
+          io.unobserve(e.target);
+          mount(e.target as HTMLElement);
+        }
+      },
+      { rootMargin: '200px' },
+    );
+    document.querySelectorAll<HTMLElement>('.stlv-box').forEach((b) => {
+      if (b.dataset.ready) return; // already set up
+      b.dataset.ready = '1';
+      io.observe(b);
+    });
+  }
+  // Run on first load and again after each page change (the site swaps pages without reloading)
+  initStl();
+  document.addEventListener('astro:page-load', initStl);
+</script>

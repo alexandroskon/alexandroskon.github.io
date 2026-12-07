@@ -1,0 +1,77 @@
+---
+import BibSearch from '@components/publications/BibSearch.tsx';
+import { site } from '@config/site';
+import Page from '@layouts/Page.astro';
+import { withBase } from '@utils/base';
+import { getAuthors, getTitle, getVenue, parseBibtex } from '@utils/bibtex';
+
+import bibRaw from '../../data/papers.bib?raw';
+
+const entries = parseBibtex(bibRaw);
+const pub = site.publications;
+const pdfDir = withBase(pub.pdfDir);
+---
+
+<Page title="Publications" description={`Publications by ${site.author.name}`}>
+  <!-- Highwire Press citation meta tags — used by Google Scholar for indexing -->
+  <Fragment slot="head">
+    {
+      entries.map((entry) => (
+        <>
+          <meta name="citation_title" content={getTitle(entry)} />
+          {getAuthors(entry)
+            .split(', ')
+            .map((author) => (
+              <meta name="citation_author" content={author} />
+            ))}
+          {entry.fields.year && (
+            <meta name="citation_publication_date" content={entry.fields.year} />
+          )}
+          {getVenue(entry) && <meta name="citation_journal_title" content={getVenue(entry)} />}
+          {entry.fields.volume && <meta name="citation_volume" content={entry.fields.volume} />}
+          {entry.fields.pdf && (
+            <meta
+              name="citation_pdf_url"
+              content={
+                entry.fields.pdf.startsWith('http')
+                  ? entry.fields.pdf
+                  : new URL(`${pdfDir}${entry.fields.pdf}`, site.url).toString()
+              }
+            />
+          )}
+          {entry.fields.doi && <meta name="citation_doi" content={entry.fields.doi} />}
+        </>
+      ))
+    }
+  </Fragment>
+
+  <div class="post">
+    <header class="post-header">
+      <h1 class="post-title">publications</h1>
+      {pub.description && <p class="post-description">{pub.description}</p>}
+    </header>
+
+    <article>
+      <BibSearch
+        client:load
+        entries={entries}
+        sections={[...pub.sections]}
+        maxAuthorLimit={pub.maxAuthorLimit}
+        showThumbnails={pub.thumbnails}
+        authorLastName={pub.authorLastName}
+        previewDir={withBase(pub.previewDir)}
+        pdfDir={pdfDir}
+        labels={pub.labels}
+        detailBase={site.base}
+        badges={pub.badges}
+      />
+    </article>
+  </div>
+</Page>
+
+{
+  pub.badges.altmetric && (
+    <script is:inline src="https://d1bxh8uas1mnw7.cloudfront.net/assets/embed.js" />
+  )
+}
+{pub.badges.dimensions && <script is:inline async src="https://badge.dimensions.ai/badge.js" />}

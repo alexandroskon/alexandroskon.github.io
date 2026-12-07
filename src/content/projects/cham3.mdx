@@ -1,0 +1,193 @@
+---
+title: "Cham3 | Cut-Cell FEM"
+description: |
+ adjoint-consistent Navier-Stokes
+ for inverse problems
+img: /assets/img/projects/cham3/cham3_cover.svg
+img_on_page: false
+importance: 80
+status: completed
+builds_on: [ns-inv-flow-mri]
+short_title: "Cham3 Framework"
+category: differentiable computational fluid dynamics
+---
+
+import Callout from '@components/project/Callout.astro';
+import Figure from '@components/project/Figure.astro';
+import Gallery from '@components/project/Gallery.astro';
+import Facts from '@components/project/Facts.astro';
+
+
+
+<Callout title="Publications">
+- **Alexandros Kontogiannis**, Scott V. Elgersma, Andrew J. Sederman, and Matthew P. Juniper,
+  [Bayesian inverse Navier–Stokes problems: joint flow field reconstruction and parameter learning](https://doi.org/10.1088/1361-6420/ad9cb7),
+  *Inverse Problems* 41, 015008, 2025.
+- **Alexandros Kontogiannis**,
+  [Inverse problems in fluid dynamics for magnetic resonance velocimetry](https://www.repository.cam.ac.uk/handle/1810/365315),
+  PhD thesis, University of Cambridge, 2023.
+</Callout>
+
+<Callout type="tip" title="Powering cham3leon">
+This FEM solver is the numerical core of `cham3leon`, the
+[Bayesian inverse Navier-Stokes framework](/projects/ns-inv-flow-mri/). I built both from scratch during my PhD.
+The solver handles the forward and adjoint N-S problems at every iteration on a fixed grid. The
+geometry, which is implicitly defined by a viscous signed distance field, is learned from the data without re-meshing.
+</Callout>
+
+<Callout title="Method">
+The stabilised cut-cell finite element method follows
+[Massing, Schott & Wall (2018)](https://doi.org/10.1016/j.cma.2017.09.003), *A stabilized Nitsche cut finite element
+method for the Oseen problem*, Computer Methods in Applied Mechanics and Engineering 328, 262-300.
+We extend it with ∇-div stabilisation, which improves the conditioning of the pressure Schur complement.
+</Callout>
+
+<Gallery
+  sizes={[4, 0.75]}
+  gap="4rem"
+  align="center"
+  images={[
+    { src: '/assets/img/projects/cham3/cut_voxels_aorta.jpg', caption: '(a) Cut cells on an aortic arch wall' },
+    { src: '/assets/img/projects/cham3/cut_voxels_vert.svg', caption: '(b) Cut-cell types', dark: 'invert' },
+  ]}
+  caption="Cut cells on the boundary of an aortic arch. Under the assumption of a geometry-resolving mesh,
+  only a few cut-cell types appear: polyhedra P<sub>4</sub> to P<sub>7b</sub>, formed by cube-plane intersections."
+/>
+
+
+<div style={{ height: '1rem' }} />
+## Cut-Cell Finite Element Solver
+
+Instead of building a mesh that fits the vessel, we solve on a **fixed Cartesian grid** of cubic cells (voxels) of size $h$
+that covers the whole region of interest $I_m$. The vessel $\Omega$ is defined implicitly, as the region where the signed
+distance field $\varphi_\pm$ is negative, so the grid never changes while the geometry is being learned. Each cell is either
+*intact* (fully inside or outside the vessel) or *cut* by the wall $\Gamma$. On cut cells, integrals are taken only over the
+fluid part, $K \cap \Omega$.
+
+<Callout title="Weak form with Nitsche boundary conditions">
+
+For velocity and pressure test functions $(\boldsymbol{v}, q)$, the weak form of the Navier-Stokes problem is
+
+$$
+\mathcal{M}(\boldsymbol{u},p,\boldsymbol{v},q;\boldsymbol{x}) \coloneqq
+\underbrace{a(\boldsymbol{v},\boldsymbol{u}) + b(p,\boldsymbol{v})}_{\text{momentum}}
+\;-\; \underbrace{b(q,\boldsymbol{u})}_{\text{mass}}
+\;-\; \underbrace{j_u(\boldsymbol{v}) - j_p(q)}_{\text{inlet/outlet data}} = 0 .
+$$
+
+The velocity-velocity form $a = a_\nabla + a_\Delta + a_N$ collects the convective, viscous and Nitsche terms,
+
+$$
+\begin{aligned}
+a_\nabla(\boldsymbol{v},\boldsymbol{u}) &= \langle \boldsymbol{v},\, \boldsymbol{u}\cdot\nabla\boldsymbol{u} \rangle_\Omega
+- \langle \boldsymbol{v},\, (\boldsymbol{u}\cdot\boldsymbol{\nu})\,\boldsymbol{u} \rangle_{\Gamma_{in}}, \\
+a_\Delta(\boldsymbol{v},\boldsymbol{u}) &= \langle 2\nu_e\,\boldsymbol{\varepsilon}(\boldsymbol{v}),\, \boldsymbol{\varepsilon}(\boldsymbol{u}) \rangle_\Omega
+- \langle 2\nu_e\,\boldsymbol{v},\, \boldsymbol{\nu}\cdot\boldsymbol{\varepsilon}(\boldsymbol{u}) \rangle_{\Gamma_e}
+- \langle 2\nu_e\,\boldsymbol{\nu}\cdot\boldsymbol{\varepsilon}(\boldsymbol{v}),\, \boldsymbol{u} \rangle_{\Gamma_e}, \\
+a_N(\boldsymbol{v},\boldsymbol{u}) &= \langle \eta_\Delta\,\boldsymbol{v},\, \boldsymbol{u} \rangle_{\Gamma_e}
++ \langle \eta_\nabla\,\boldsymbol{v},\, (\boldsymbol{u}\cdot\boldsymbol{\nu})\,\boldsymbol{\nu} \rangle_{\Gamma_e},
+\end{aligned}
+$$
+
+and the velocity-pressure form enforces mass conservation,
+
+$$
+b(q,\boldsymbol{u}) = -\langle q,\, \nabla\cdot\boldsymbol{u} \rangle_\Omega + \langle q\,\boldsymbol{\nu},\, \boldsymbol{u} \rangle_{\Gamma_e} .
+$$
+</Callout>
+
+Here $\Gamma_e = \Gamma \cup \Gamma_i$ is the wall plus the inlet, $\Gamma_{in} = \{\boldsymbol{x} \in \Gamma_e : \boldsymbol{u}\cdot\boldsymbol{\nu} < 0\}$
+is its inflow part, and $\eta_\Delta, \eta_\nabla$ are penalty parameters. The linear forms $j_u, j_p$ carry the inlet velocity
+$\boldsymbol{g}_i$ and the outlet stress $\boldsymbol{g}_o$. The no-slip and inlet conditions are imposed **weakly** with Nitsche's
+method rather than built into the function space. That is what allows the wall position and the inlet velocity to be treated
+as unknowns, and the extra boundary terms vanish whenever the boundary conditions are satisfied.
+
+<Callout title="Discretisation and stabilisation">
+Velocity and pressure both use continuous trilinear ($Q_1$) elements on every cell,
+
+$$
+\mathcal{M}_h = \{ u \in C^0(I_m) : u|_K \in Q_1 \ \text{for all } K \in \mathcal{T}_h \},
+\qquad (\boldsymbol{u}_h, p_h) \in \mathcal{M}_h \times \mathcal{M}_h .
+$$
+
+Equal-order elements are unstable on their own, so the discrete weak form adds three stabilisation terms:
+
+$$
+\mathcal{M}_h \coloneqq \mathcal{M}(\boldsymbol{u}_h,p_h,\boldsymbol{v}_h,q_h;\boldsymbol{x})
++ s^{\nabla\text{div}}_{u_h}(\boldsymbol{v}_h,\boldsymbol{u}_h)
++ s^{\text{CIP}}_{u_h}(\boldsymbol{v}_h,\boldsymbol{u}_h)
++ s^{\text{CIP}}_{p_h}(q_h,p_h) = 0,
+$$
+
+$$
+\begin{aligned}
+s^{\nabla\text{div}}_{u_h} &= \sum_{K} c_{\nabla\text{div},K}\, \langle \nabla\cdot\boldsymbol{v}_h,\, \nabla\cdot\boldsymbol{u}_h \rangle_{K\cap\Omega}, \\
+s^{\text{CIP}}_{u_h} &= \sum_{F} c_{u,F}\, \langle [\![\nabla\boldsymbol{v}_h]\!],\, [\![\nabla\boldsymbol{u}_h]\!] \rangle_F, \qquad
+s^{\text{CIP}}_{p_h} = \sum_{F} c_{p,F}\, \langle [\![\nabla q_h]\!],\, [\![\nabla p_h]\!] \rangle_F ,
+\end{aligned}
+$$
+
+where $F$ runs over interior cell faces and $[\![\cdot]\!]$ is the jump across a face. The continuous interior penalty (CIP)
+terms stabilise pressure and convection. On faces near the wall they also act as a *ghost penalty*, which keeps cut cells
+with only a sliver of fluid well behaved. The penalty and stabilisation coefficients scale with the local viscosity and
+velocity, e.g. $\eta_\Delta = \gamma_N h^{-1} \lVert \nu_e \rVert_{L^\infty(K)}$, so the solver stays robust at higher
+Reynolds numbers. All the added terms are symmetric and vanish as $h \to 0$, so the discrete solution converges to the
+continuous one.
+</Callout>
+
+<Figure
+  src="/assets/img/projects/cham3/porous_media_flow.jpg"
+  caption="Using cham3leon (cham3) to simulate the flow through a porous medium model (packed bed)."
+  width="70%"
+/>
+
+**Under the hood**
+- **Nonlinear solve:** a few Picard iterations to get close, then Newton iterations with a line search.
+- **Cut-cell integration:** the divergence theorem turns integrals over a cut cell into surface integrals of monomials,
+  computed once per cut cell and stored.
+- **Linear algebra:** the pressure is found exactly through the Schur complement, solved with FGMRES/GMRES and
+  additive Schwarz or algebraic multigrid preconditioners, in Python with PETSc and MPI.
+
+### Adjoint Problem
+
+To update all the unknowns at once, we need the gradient of the cost $\mathscr{J}$ with respect to every parameter.
+The adjoint Navier-Stokes problem gives all of these gradients for the cost of **one extra linear solve**, whatever
+the number of unknowns. The adjoint velocity and pressure $(\boldsymbol{v}, q)$ solve
+
+$$
+\left\{
+\begin{alignedat}{2}
+-\boldsymbol{u}\cdot\big(2\,\boldsymbol{\varepsilon}(\boldsymbol{v})\big) - \nabla\cdot\big(2\nu_e\,\boldsymbol{\varepsilon}(\boldsymbol{v})\big) + \nabla q &= -\mathrm{D}_{\boldsymbol{u}}\,\mathcal{U} &\quad& \text{in } \Omega, \\
+\nabla\cdot\boldsymbol{v} &= 0 && \text{in } \Omega, \\
+\boldsymbol{v} &= \boldsymbol{0} && \text{on } \Gamma \cup \Gamma_i, \\
+(\boldsymbol{u}\cdot\boldsymbol{\nu})\,\boldsymbol{v} + (\boldsymbol{u}\cdot\boldsymbol{v})\,\boldsymbol{\nu} + 2\nu_e\,\boldsymbol{\varepsilon}(\boldsymbol{v})\cdot\boldsymbol{\nu} - q\,\boldsymbol{\nu} &= \boldsymbol{0} && \text{on } \Gamma_o,
+\end{alignedat}
+\right.
+$$
+
+forced by the data-model discrepancy $\mathrm{D}_{\boldsymbol{u}}\,\mathcal{U} = -\mathcal{S}^*\mathcal{C}_{\boldsymbol{u}^\star}^{-1}\big(\boldsymbol{u}^\star - \mathcal{S}\boldsymbol{u}\big)$,
+where $\mathcal{S}$ projects the model velocity onto the data voxels. If the model matched the data everywhere, the
+adjoint would be zero. 
+
+<Callout title="From the flow and adjoint fields, the gradients follow directly:">
+$$
+\begin{aligned}
+\text{inlet velocity:}\quad & \mathrm{D}_{\boldsymbol{g}_i}\mathcal{M} = \mathcal{T}^*_{\Gamma_i}\big(2\nu_e\,\boldsymbol{\nu}\cdot\boldsymbol{\varepsilon}(\boldsymbol{v}) + q\,\boldsymbol{\nu}\big), \\
+\text{outlet stress:}\quad & \mathrm{D}_{\boldsymbol{g}_o}\mathcal{M} = \mathcal{T}^*_{\Gamma_o}\,\boldsymbol{v}, \\
+\text{viscosity:}\quad & \mathrm{D}_{\nu_e}\mathcal{M} = 2\textstyle\int_\Omega \boldsymbol{\varepsilon}(\boldsymbol{v}) : \boldsymbol{\varepsilon}(\boldsymbol{u}), \\
+\text{wall position:}\quad & \zeta = \partial_{\boldsymbol{\nu}}\boldsymbol{u}\cdot\big(-2\nu_e\,\boldsymbol{\nu}\cdot\boldsymbol{\varepsilon}(\boldsymbol{v}) - q\,\boldsymbol{\nu}\big) \quad \text{on } \Gamma,
+\end{aligned}
+$$
+</Callout>
+
+where $\mathcal{T}^*$ extends boundary data into the domain. The shape gradient $\zeta$ tells the wall which way to move,
+and it is spread into the signed distance field $\varphi_\pm$ by a convection-diffusion problem.
+
+<Callout type="tip" title="Adjoint consistency">
+Because the Nitsche terms and all stabilisation terms are symmetric and consistent, *discretising the continuous adjoint*
+gives the same operator as *taking the adjoint of the discrete problem*. The gradients computed on the grid are therefore
+consistent with the discrete problem being solved, which keeps the optimisation robust.
+</Callout>
+
+> Supported by UKRI (EPSRC) National Fellowships in Fluid Dynamics (NFFDy), Grant
+EP/X028232/1.

@@ -1,0 +1,177 @@
+---
+# ─────────────────────────────────────────────────────────────────────────────
+# PROJECT PAGE TEMPLATE
+# Copy this file, rename it (the file name becomes the URL:
+# my-project.mdx → /projects/my-project/), then edit or delete the blocks below.
+# Preview this template at http://localhost:4321/projects/project-template/
+# ─────────────────────────────────────────────────────────────────────────────
+title: Project template
+description: One-line summary shown on the project card.
+# Card + top-of-page image (in public/). Leave out for no image.
+img: /assets/img/publication_preview/joint_rec_jfm2.png
+# Lower number = shown first on the projects page.
+importance: 99
+# Heading the card is grouped under on the projects page.
+category: research
+# Optional links shown at the top of the page:
+# github: your-username/your-repo
+# url: https://example.com
+# Papers from src/data/papers.bib listed as references at the bottom:
+related_publications: [Kontogiannis2022, Kontogiannis2022b]
+# Keeps THIS template out of the projects list. Delete this line in your copies.
+hidden: true
+---
+
+{/* The building blocks. Keep these imports at the top of every project page that uses them. */}
+import Figure from '@components/project/Figure.astro';
+import Gallery from '@components/project/Gallery.astro';
+import SideBySide from '@components/project/SideBySide.astro';
+import Callout from '@components/project/Callout.astro';
+import Facts from '@components/project/Facts.astro';
+import Video from '@components/project/Video.astro';
+import PdfEmbed from '@components/project/PdfEmbed.astro';
+
+An opening paragraph that says what the project is about and why it matters, in two or three sentences.
+Plain Markdown works everywhere: **bold**, *italic*, [links](https://www.eng.cam.ac.uk), and `highlighted keywords`.
+
+<Facts items={[
+  { value: '4D', label: 'flow-MRI data' },
+  { value: '3', label: 'PhD students' },
+  { value: '2023–26', label: 'EPSRC fellowship' },
+  { value: '5', label: 'papers' },
+]} />
+
+## Overview
+
+Write normal paragraphs here. Leave a blank line between paragraphs.
+
+- Bullet lists work as usual
+- with as many items as you need
+  - and nested items
+
+1. Numbered lists too
+2. for steps or stages
+
+<Callout title="Key idea">
+A highlighted text box for the one thing a reader should take away. It can hold **Markdown**, lists and [links](https://example.com).
+</Callout>
+
+## Figures
+
+A full-width figure with a caption (click it to zoom):
+
+<Figure
+  src="/assets/img/publication_preview/bayesian_inv_ns_problems.png"
+  caption="<b>Figure 1.</b> Joint reconstruction of the flow field and the unknown parameters."
+/>
+
+A narrower figure with a thin border, useful for plots on a white background:
+
+<Figure
+  src="/assets/img/publication_preview/pics_concept4.png"
+  caption="<b>Figure 2.</b> Concept of physics-informed compressed sensing."
+  width="70%"
+  border
+/>
+
+You can also use a plain Markdown image (no caption): ![A short description](/assets/img/publication_preview/nlvlm.png)
+
+## Text next to an image
+
+<SideBySide
+  src="/assets/img/publication_preview/3d_jet_reco_turb.png"
+  caption="Mean velocity field of a turbulent jet."
+>
+The text goes on one side and the image on the other; on a phone they stack.
+
+Use it to describe a setup, a method step or a result, with the picture right beside the explanation.
+
+- Lists work here too
+- and so do **bold** and [links](https://example.com)
+</SideBySide>
+
+<SideBySide
+  src="/assets/img/publication_preview/graphical_abstract.png"
+  caption="Image on the left, at half the width."
+  imageSide="left"
+  imageWidth="50%"
+>
+The same block with the image on the **left** and taking half of the width (`imageSide="left"`, `imageWidth="50%"`).
+</SideBySide>
+
+## Photo gallery
+
+A grid of photos or panels. `columns` sets how many per row; `aspect` crops them all to the same shape.
+
+<Gallery
+  columns={3}
+  aspect="4/3"
+  caption="<b>Figure 3.</b> A gallery with a caption for each image and one for the whole set."
+  images={[
+    { src: '/assets/img/publication_preview/joint_rec_jfm2.png', caption: '(a) reconstruction' },
+    { src: '/assets/img/publication_preview/3d_jet_reco.jpeg', caption: '(b) 3D jet' },
+    { src: '/assets/img/publication_preview/kontogiannis_fedsm2021b.png', caption: '(c) inference' },
+  ]}
+/>
+
+## More text boxes
+
+<Callout type="tip" title="Tip">
+Green box, for practical advice or a "how to use this" note.
+</Callout>
+
+<Callout type="warning" title="Work in progress">
+Amber box, for caveats, preliminary results or "under construction".
+</Callout>
+
+<Callout type="important">
+Red box, for something readers must not miss. The title is optional.
+</Callout>
+
+> A quote or a highlighted sentence. Start the line with `>`.
+
+## Tables
+
+| Case     | Resolution | Noise (SNR) | Error |
+| -------- | ---------- | ----------- | ----- |
+| Phantom  | 1 mm       | 10          | 2.1%  |
+| In vivo  | 2 mm       | 5           | 4.8%  |
+
+## Videos
+
+{/*
+  Remove the curly braces and comment markers around one of these to use it:
+
+  <Video youtube="VIDEO_ID" caption="Talk at APS DFD 2023." />
+  <Video src="/assets/video/my-project/flow.mp4" caption="Reconstructed flow (loops like an animated figure)." />
+*/}
+
+A YouTube video: `<Video youtube="VIDEO_ID" caption="..." />` (the ID is the part after `v=` in the YouTube URL).
+A video file from `public/`: `<Video src="/assets/video/my-project/flow.mp4" caption="..." />`, which plays silently on a loop like an animated figure. Add `controls` to get play/pause buttons instead.
+
+## PDFs
+
+**A PDF document** (slides, a poster, a report) can be shown in a scrollable viewer, with a link to open or download it:
+
+<PdfEmbed
+  src="/assets/pdf/CFDSC2018_Kontogiannis.pdf"
+  caption="CFDSC 2018 paper."
+  height="500px"
+/>
+
+**A PDF figure** (a plot from matplotlib/MATLAB, a TikZ diagram…) can't go in an image slot directly. Convert it once to SVG,
+which stays perfectly sharp at any zoom, and use it like any image:
+
+```bash
+sudo apt install poppler-utils          # one time (Ubuntu)
+pdftocairo -svg figure.pdf figure.svg   # convert
+```
+
+`<Figure src="/assets/img/projects/my-project/figure.svg" caption="..." />`
+
+Use `pdftocairo -png -r 200 -singlefile figure.pdf figure` instead if you prefer a PNG.
+
+## Where to put your images
+
+Put each project's images in their own folder, for example `public/assets/img/projects/my-project/`,
+and refer to them as `/assets/img/projects/my-project/figure1.png`.

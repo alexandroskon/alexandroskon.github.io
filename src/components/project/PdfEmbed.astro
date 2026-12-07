@@ -1,0 +1,64 @@
+---
+/**
+ * An embedded PDF viewer (slides, posters, reports) with an "open / download" link.
+ *
+ *   <PdfEmbed src="/assets/pdf/my-poster.pdf" caption="Poster at ISMRM 2026." />
+ *   <PdfEmbed src="/assets/pdf/my-slides.pdf" height="500px" page={3} />
+ *
+ * Desktop browsers show the PDF inside the page. Some phone browsers can't,
+ * so visitors there just get the link to open the PDF.
+ * For a single PDF *figure*, convert it to SVG instead and use <Figure>
+ * (see the README in this folder / the project template).
+ */
+import { withBase } from '@utils/base';
+
+interface Props {
+  /** Path to the PDF in public/, e.g. /assets/pdf/my-poster.pdf (or a full URL). */
+  src: string;
+  caption?: string;
+  /** Viewer height, e.g. '600px' (default), '80vh'. */
+  height?: string;
+  /** Page to open at. */
+  page?: number;
+  /** Text of the link under the viewer. */
+  linkText?: string;
+}
+
+const { src, caption, height = '600px', page, linkText = 'Open PDF' } = Astro.props;
+const href = src.includes('://') ? src : withBase(src);
+const viewerHref = `${href}#${page ? `page=${page}&` : ''}view=FitH`;
+---
+
+<figure class="ppdf">
+  <object data={viewerHref} type="application/pdf" style={`height: ${height}`} aria-label={caption ?? 'PDF'}>
+    <p class="ppdf-fallback">
+      This browser can't show the PDF here — <a href={href} target="_blank" rel="noopener">open it</a>.
+    </p>
+  </object>
+  <figcaption class="caption">
+    {caption && <span set:html={caption} />}
+    {caption && ' · '}
+    <a href={href} target="_blank" rel="noopener">{linkText} ↗</a>
+  </figcaption>
+</figure>
+
+<style>
+  .ppdf {
+    margin: 1.75rem 0;
+  }
+  .ppdf object {
+    display: block;
+    width: 100%;
+    border: 1px solid var(--global-divider-color);
+    border-radius: 4px;
+    background: var(--global-card-bg-color);
+  }
+  .ppdf-fallback {
+    padding: 2rem 1rem;
+    text-align: center;
+    color: var(--global-text-color-light);
+  }
+  .ppdf :global(.caption) {
+    margin-bottom: 0;
+  }
+</style>

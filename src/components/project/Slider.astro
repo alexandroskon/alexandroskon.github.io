@@ -1,0 +1,270 @@
+---
+/**
+ * An image slider (carousel): swipe on phones, arrows / dots / ← → keys on desktop.
+ *
+ * At the top of a project page, list the images in the front matter:
+ *   slides:
+ *     - src: /assets/img/projects/my-project/photo1.jpg
+ *       caption: The rig in the lab.
+ *     - src: /assets/img/projects/my-project/photo2.jpg
+ *
+ * Or anywhere in the page body:
+ *   <Slider images={[
+ *     { src: '/assets/img/projects/my-project/a.png', caption: 'Step 1' },
+ *     { src: '/assets/img/projects/my-project/b.png', caption: 'Step 2' },
+ *   ]} />
+ */
+import { withBase } from '@utils/base';
+
+interface Slide {
+  src: string;
+  caption?: string;
+  alt?: string;
+}
+
+interface Props {
+  images: Slide[];
+  /** Shape of the slider, e.g. '16/9' (default), '4/3', '3/2', '1/1'. */
+  aspect?: string;
+  /** 'cover' fills the frame (crops edges, good for photos);
+   *  'contain' shows the whole image (good for figures). */
+  fit?: 'cover' | 'contain';
+  /** Advance automatically every N seconds (0 = off). Pauses on hover. */
+  autoplay?: number;
+  /** Load the first image immediately (true for the top-of-page slider). */
+  eager?: boolean;
+}
+
+const { images, aspect = '16/9', fit = 'cover', autoplay = 0, eager = false } = Astro.props;
+const resolve = (s: string) => (s.includes('://') ? s : withBase(s));
+const many = images.length > 1;
+// numeric ratio for CSS maths, e.g. '16/9' → '(16 / 9)'
+const ratio = `(${aspect.replace('/', ' / ')})`;
+---
+
+<div
+  class="slider"
+  data-slider
+  data-autoplay={autoplay > 0 ? String(autoplay) : undefined}
+  tabindex={many ? 0 : undefined}
+  role="region"
+  aria-roledescription="carousel"
+  aria-label="Image slider"
+  style={`--slider-aspect: ${aspect}; --slider-ratio: ${ratio}; --slider-fit: ${fit}`}
+>
+  <div class="slider-track" data-track>
+    {
+      images.map((img, i) => (
+        <figure class="slider-slide" aria-label={`${i + 1} of ${images.length}`}>
+          <div class="slider-frame">
+            <img
+              src={resolve(img.src)}
+              alt={img.alt ?? img.caption?.replace(/<[^>]+>/g, '') ?? ''}
+              loading={eager && i === 0 ? 'eager' : 'lazy'}
+              draggable="false"
+            />
+          </div>
+          {img.caption && <figcaption class="caption" set:html={img.caption} />}
+        </figure>
+      ))
+    }
+  </div>
+
+  {
+    many && (
+      <>
+        <button class="slider-btn slider-prev" type="button" data-prev aria-label="Previous image">
+          <svg viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M15 6l-6 6 6 6" />
+          </svg>
+        </button>
+        <button class="slider-btn slider-next" type="button" data-next aria-label="Next image">
+          <svg viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M9 6l6 6-6 6" />
+          </svg>
+        </button>
+        <div class="slider-dots" data-dots>
+          {images.map((_, i) => (
+            <button
+              type="button"
+              class:list={['slider-dot', { active: i === 0 }]}
+              data-dot={i}
+              aria-label={`Go to image ${i + 1}`}
+            />
+          ))}
+        </div>
+      </>
+    )
+  }
+</div>
+
+<script>
+  function initSliders() {
+    document.querySelectorAll<HTMLElement>('[data-slider]:not([data-ready])').forEach((root) => {
+      root.dataset.ready = 'true';
+      const track = root.querySelector<HTMLElement>('[data-track]')!;
+      const slides = Array.from(track.children) as HTMLElement[];
+      const dots = Array.from(root.querySelectorAll<HTMLButtonElement>('[data-dot]'));
+      if (slides.length < 2) return;
+
+      const current = () => Math.round(track.scrollLeft / track.clientWidth);
+      const go = (i: number) => {
+        const n = (i + slides.length) % slides.length; // wrap around at the ends
+        track.scrollTo({ left: n * track.clientWidth, behavior: 'smooth' });
+      };
+
+      root.querySelector('[data-prev]')?.addEventListener('click', () => go(current() - 1));
+      root.querySelector('[data-next]')?.addEventListener('click', () => go(current() + 1));
+      dots.forEach((d) => d.addEventListener('click', () => go(Number(d.dataset.dot))));
+      root.addEventListener('keydown', (e) => {
+        if (e.key === 'ArrowLeft') (e.preventDefault(), go(current() - 1));
+        if (e.key === 'ArrowRight') (e.preventDefault(), go(current() + 1));
+      });
+
+      // keep the dots in sync while swiping / scrolling
+      let raf = 0;
+      track.addEventListener('scroll', () => {
+        cancelAnimationFrame(raf);
+        raf = requestAnimationFrame(() => {
+          const i = current();
+          dots.forEach((d, k) => d.classList.toggle('active', k === i));
+        });
+      });
+
+      // optional autoplay (off for visitors who prefer reduced motion)
+      const secs = Number(root.dataset.autoplay ?? 0);
+      if (secs > 0 && !window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+        let timer = window.setInterval(() => go(current() + 1), secs * 1000);
+        const stop = () => window.clearInterval(timer);
+        const start = () => {
+          stop();
+          timer = window.setInterval(() => go(current() + 1), secs * 1000);
+        };
+        root.addEventListener('mouseenter', stop);
+        root.addEventListener('mouseleave', start);
+        root.addEventListener('focusin', stop);
+        document.addEventListener('astro:before-swap', stop, { once: true });
+      }
+    });
+  }
+
+  initSliders();
+  document.addEventListener('astro:page-load', initSliders);
+</script>
+
+<style>
+  .slider {
+    position: relative;
+    margin: 1.5rem 0 2rem;
+    outline: none;
+    container-type: inline-size;
+  }
+  .slider:focus-visible .slider-frame {
+    box-shadow: 0 0 0 2px var(--global-theme-color);
+  }
+  .slider-track {
+    display: flex;
+    overflow-x: auto;
+    scroll-snap-type: x mandatory;
+    scrollbar-width: none;
+    -webkit-overflow-scrolling: touch;
+  }
+  .slider-track::-webkit-scrollbar {
+    display: none;
+  }
+  .slider-slide {
+    flex: 0 0 100%;
+    margin: 0;
+    scroll-snap-align: center;
+  }
+  .slider-frame {
+    aspect-ratio: var(--slider-aspect);
+    overflow: hidden;
+    border-radius: 12px;
+    border: 1px solid var(--global-divider-color);
+    background: var(--global-card-bg-color);
+  }
+  .slider-frame img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: var(--slider-fit);
+    user-select: none;
+  }
+  .slider-slide :global(.caption) {
+    margin: 0.6rem 0 0;
+  }
+
+  /* arrows */
+  .slider-btn {
+    position: absolute;
+    /* vertically centred on the image (its height = width / aspect ratio) */
+    top: calc(50cqw / var(--slider-ratio) - 1.25rem);
+    display: grid;
+    place-items: center;
+    width: 2.5rem;
+    height: 2.5rem;
+    border: 0;
+    border-radius: 999px;
+    cursor: pointer;
+    color: #fff;
+    background: rgba(0, 0, 0, 0.45);
+    backdrop-filter: blur(4px);
+    opacity: 0;
+    transition:
+      opacity 0.2s ease,
+      background 0.2s ease;
+  }
+  .slider:hover .slider-btn,
+  .slider:focus-within .slider-btn {
+    opacity: 1;
+  }
+  .slider-btn:hover {
+    background: var(--global-theme-color);
+  }
+  .slider-btn svg {
+    width: 1.25rem;
+    height: 1.25rem;
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 2.5;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+  }
+  .slider-prev {
+    left: 0.75rem;
+  }
+  .slider-next {
+    right: 0.75rem;
+  }
+  /* touch screens: always show the arrows (no hover) */
+  @media (hover: none) {
+    .slider-btn {
+      opacity: 0.85;
+    }
+  }
+
+  /* dots */
+  .slider-dots {
+    display: flex;
+    justify-content: center;
+    gap: 0.45rem;
+    margin-top: 0.6rem;
+  }
+  .slider-dot {
+    width: 0.55rem;
+    height: 0.55rem;
+    padding: 0;
+    border: 0;
+    border-radius: 999px;
+    cursor: pointer;
+    background: var(--global-divider-color);
+    transition:
+      width 0.2s ease,
+      background 0.2s ease;
+  }
+  .slider-dot.active {
+    width: 1.4rem;
+    background: var(--global-theme-color);
+  }
+</style>

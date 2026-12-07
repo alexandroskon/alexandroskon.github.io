@@ -1,0 +1,183 @@
+# Bio page (/cv/). Each item under `sections` becomes one card, in this order.
+#
+# Section types:
+#   info  — a two-column table: items are { name, value }
+#   list  — a plain bullet list: items are strings
+#   (none) — the default: items are entries with any of
+#            dates, title, subtitle, details (a list of bullet points)
+#
+# HTML is allowed in every text field, e.g. <i>…</i> or <a href="…">…</a>.
+
+sections:
+  - title: general information
+    type: info
+    items:
+      - name: full name
+        value: Alexandros Kontogiannis
+      - name: position
+        value: Assistant Research Professor of Physics-based Machine Learning at the Department of Engineering, University of Cambridge.
+      - name: address
+        value: CUED, Trumpington Street, Cambridge, CB2 1PZ, UK
+      - name: languages
+        value: English, French, Greek
+
+  - title: education & research
+    items:
+      - dates: 2026 – Present
+        title: Assistant Research Professor of Physics-based Machine Learning
+        subtitle: University of Cambridge, United Kingdom
+        details:
+          - <i>Physics-based machine learning for fluid dynamics and 4D flow MRI</i>
+
+      - dates: 2023 – 2026
+        title: <a href="https://www.eng.cam.ac.uk/news/phd-student-awarded-national-fellowship-fluid-dynamics">UKRI (EPSRC) national research fellow in fluid dynamics</a>
+        subtitle: University of Cambridge, United Kingdom
+        details:
+          - <i>Learning digital twins of flows from noisy and sparse flow MRI data</i>
+
+      - dates: 2019 – 2023
+        title: PhD
+        subtitle: University of Cambridge, United Kingdom
+        details:
+          - <i>Inverse problems in fluid dynamics for magnetic resonance velocimetry</i>
+          - 'modules: probabilistic machine learning, flow instability'
+
+      - dates: 2017 – 2019
+        title: Graduate researcher
+        subtitle: Polytechnique Montréal, Canada
+        details:
+          - Aerodynamic design optimization in atmospheric icing conditions
+
+      - dates: 2017
+        title: Research assistant
+        subtitle: ONERA, Multiphysics department for energy (DMPE), Toulouse, France
+        details:
+          - Modelling of ice accretion on aircraft wings and development of new integral boundary layer models and wall functions for ice-roughened surfaces
+
+      - dates: 2011 – 2017
+        title: Diploma
+        subtitle: University of Patras, Greece
+        details:
+          - <i><a href="https://hal.science/tel-02067067v1">Viscous-inviscid fluid-structure interaction method for the analysis of multielement morphing airfoils</a></i>
+          - 'specialisation: fluid dynamics (theory & numerics), aerodynamics, aeroacoustics, finite element methods, numerical analysis'
+
+  - title: awards and grants
+    items:
+      - dates: 2026
+        details:
+          - EPSRC impact acceleration accounts (IAA) funded fellowship (Impulse 2026)
+      - dates: 2024
+        details:
+          - Stanford CTR Summer Program 2024 - Bayesian inference of mean velocity fields and turbulence models from flow MRI
+      - dates: 2023
+        details:
+          - <a href="https://www.eng.cam.ac.uk/news/phd-student-awarded-national-fellowship-fluid-dynamics">EPSRC national research fellowship in fluid dynamics</a>
+      - dates: 2021
+        details:
+          - ASME Fluids Engineering Division Graduate Student Scholar Award
+      - dates: 2018
+        details:
+          - Technical Chamber of Greece (TEE) Award for Top Graduate Students
+      - dates: 2017
+        details:
+          - Award of Academic Excellence by the Limmat Foundation of Zurich
+          - A. Mentzelopoulos Scholarship for Post-Graduate studies in U.S.A and Canada
+          - Graduated 3rd with highest honors from Mechanical Engineering and Aeronautics Department of University of Patras, Greece
+      - dates: 2016
+        details:
+          - 3rd Place in ActInSpace CNES/ESA/AIRBUS Competition
+      - dates: 2015
+        details:
+          - 2nd Place for Design in Design-Build-Fly Aeronautical Competition
+      - dates: 2012
+        details:
+          - Greek State Scholarship Foundation Award for High Student Performance (top 1%)
+
+  - title: invited talks
+    items:
+      - dates: Jun 2026
+        title: University of Leeds
+        details:
+          - <i>Machine Learning directly into Computational Fluid Dynamics models</i>
+      - dates: Jun 2025
+        title: Seminar in Numerical Analysis at UCL, London
+        details:
+          - <i>Bayesian inverse Navier–Stokes problems</i>
+      - dates: Nov 2023
+        title: APS DFD 2023 - Fluid Dynamics in Clinical Imaging (Minisymposium)
+        details:
+          - <i>Learning Bayesian digital twins of flows from PC-MRI data</i>
+      - dates: Feb 2023
+        title: Institute for Energy and Environmental Flows at University of Cambridge
+        details:
+          - <i>Inverse problems in fluid dynamics for enhanced velocimetry</i>
+      - dates: 2022
+        title: ASME FEDSM 2022 at Toronto
+        details:
+          - <i>Inverse problems and digital twins for PC-MRI</i>
+
+  - title: student supervision
+    items:
+      - dates: 2024 – 2028
+        title: Ph.D students at University of Cambridge, United Kingdom
+        details:
+          - Claire Namuroy. <i>RANS inversion for turbulent flow MRI data</i>
+          - Thomas Cheetham. <i>Navier-Stokes inversion of time-periodic flow MRI data</i>
+          - Davit Gyulamiryan. <i>Physics-informed compressed sensing for flow MRI</i>
+      - dates: 2024 – 2026
+        title: MSc. students at University of Cambridge, United Kingdom
+        details:
+          - Fangru Lin. <i>GPU-accelerated FEM solvers for fluid dynamics</i>
+          - Davit Gyulamiryan. <i>New numerical methods for Navier-Stokes inversion</i>
+          - Daniel Rivlin. <i>Algorithms for 2D (slice) reconstruction of flow MRI and US data</i>
+          - Sanadi Ilandaridewa. <i>Flow reconstruction and parameter inference algorithms in medical imaging</i>
+
+  - title: teaching
+    items:
+      - dates: 2022 – 2026
+        title: University of Cambridge, United Kingdom
+        details:
+          - 'Eng. Tripos Part IIA, 3G2: Mathematical Physiology: Circulatory System (Tutorial)'
+          - 'Eng. Tripos Part IIA, 3A1: Fluid Mechanics I (Tutorial)'
+          - 'Eng. Tripos Part IIA Project, SA1: Aircraft Wing Analysis (Lab demonstrator)'
+      - dates: 2014 – 2015
+        title: ATLAS Aero Group, University of Patras, Greece
+        details:
+          - Lecture series in low-speed aerodynamics for RPV design
+
+  - title: academic community service
+    items:
+      - title: journal article reviews
+        details:
+          - Journal of Fluid Mechanics (Cambridge University Press)
+          - Science Advances (AAAS)
+          - SIAM Journal on Imaging Sciences
+          - Wind Energy (Wiley)
+      - title: conference session chair
+        details:
+          - Novel Techniques in Fluid Mechanics & Data Processing/Algorithms in Fluid Measurements at ASME FEDSM 2022
+
+  - title: academic interests
+    items:
+      - title: fluid dynamics
+        details:
+          - non-Newtonian fluid flows and shear-thinning turbulence
+          - cardiovascular and porous media flows
+          - aerodynamics, boundary layer theory, and viscous-inviscid interaction methods
+      - title: applied mathematics
+        details:
+          - inverse problems, Bayesian inference and variational regularisation
+          - Navier-Stokes problems, PDE theory, harmonic analysis
+          - mathematical image processing
+          - numerical analysis, finite element methods
+      - title: magnetic resonance velocimetry
+        details:
+          - reconstruction and super-resolution
+          - mathematical methods and design of optimal sampling patterns
+
+  - title: affiliations
+    type: list
+    items:
+      - European Society for Magnetic Resonance in Medicine and Biology (ESMRMB)
+      - American Physical Society (APS)
+      - Society for Industrial and Applied Mathematics (SIAM)

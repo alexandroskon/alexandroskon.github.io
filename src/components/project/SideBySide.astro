@@ -1,0 +1,89 @@
+---
+/**
+ * Text next to an image. Stacks vertically on phones.
+ *
+ *   <SideBySide src="/assets/img/projects/my-project/setup.jpg" caption="The experimental rig.">
+ *     Any **Markdown** text goes here — paragraphs, lists, links…
+ *   </SideBySide>
+ *
+ *   <SideBySide src="..." imageSide="left" imageWidth="40%"> … </SideBySide>
+ *   <SideBySide src="..." imageWidth="30%" gap="3rem" align="center"> … </SideBySide>
+ */
+import { withBase } from '@utils/base';
+
+interface Props {
+  src: string;
+  caption?: string;
+  alt?: string;
+  /** Which side the image goes on. */
+  imageSide?: 'left' | 'right';
+  /** Share of the width taken by the image, e.g. '40%' (default), '30%', '50%'. The text gets the rest. */
+  imageWidth?: string;
+  /** Space between the image and the text, e.g. '1.75rem' (default), '1rem', '3rem'. */
+  gap?: string;
+  /** Vertical alignment of image and text: 'top' (default), 'center' or 'bottom'. */
+  align?: 'top' | 'center' | 'bottom';
+}
+
+const {
+  src,
+  caption,
+  alt,
+  imageSide = 'right',
+  imageWidth = '40%',
+  gap = '1.75rem',
+  align = 'top',
+} = Astro.props;
+const alignItems = { top: 'flex-start', center: 'center', bottom: 'flex-end' }[align];
+const href = src.includes('://') ? src : withBase(src);
+---
+
+<div class:list={['psbs', { 'psbs-left': imageSide === 'left' }]} style={`--psbs-img: ${imageWidth}; --psbs-gap: ${gap}; --psbs-align: ${alignItems}`}>
+  <div class="psbs-text"><slot /></div>
+  <figure class="psbs-fig">
+    <img src={href} alt={alt ?? caption?.replace(/<[^>]+>/g, '') ?? ''} loading="lazy" />
+    {caption && <figcaption class="caption" set:html={caption} />}
+  </figure>
+</div>
+
+<style>
+  .psbs {
+    display: flex;
+    gap: var(--psbs-gap);
+    align-items: var(--psbs-align);
+    margin: 1.75rem 0;
+  }
+  .psbs-left {
+    flex-direction: row-reverse;
+  }
+  .psbs-text {
+    flex: 1;
+    min-width: 0;
+  }
+  .psbs-text > :global(:first-child) {
+    margin-top: 0;
+  }
+  .psbs-fig {
+    flex: 0 0 var(--psbs-img);
+    margin: 0;
+  }
+  .psbs-fig img {
+    display: block;
+    width: 100%;
+    height: auto;
+    border-radius: 4px;
+  }
+  .psbs-fig :global(.caption) {
+    margin-bottom: 0;
+  }
+  @media (max-width: 640px) {
+    .psbs,
+    .psbs-left {
+      flex-direction: column;
+    }
+    .psbs-fig {
+      flex-basis: auto;
+      width: 100%;
+    }
+  }
+</style>

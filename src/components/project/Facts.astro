@@ -1,0 +1,59 @@
+---
+/**
+ * A row of small boxes with a big value and a label — for key numbers or facts.
+ *
+ *   <Facts items={[
+ *     { value: '4D', label: 'flow-MRI data' },
+ *     { value: '£250k', label: 'EPSRC funding' },
+ *     { value: '2023–26', label: 'duration' },
+ *   ]} />
+ */
+interface Props {
+  items: Array<{ value: string; label: string }>;
+}
+
+const { items } = Astro.props;
+---
+
+<div class="pfacts" style={`--pfacts-cols: ${Math.min(items.length, 4)}`}>
+  {
+    items.map((it) => (
+      <div class="pfacts-box">
+        <div class="pfacts-value" set:html={it.value} />
+        <div class="pfacts-label" set:html={it.label} />
+      </div>
+    ))
+  }
+</div>
+
+<style>
+  .pfacts {
+    display: grid;
+    grid-template-columns: repeat(var(--pfacts-cols), minmax(0, 1fr));
+    gap: 0.75rem;
+    margin: 1.75rem 0;
+  }
+  .pfacts-box {
+    border: 1px solid var(--global-divider-color);
+    border-radius: 4px;
+    padding: 0.9rem 0.75rem;
+    text-align: center;
+    background: var(--global-card-bg-color);
+  }
+  .pfacts-value {
+    font-size: 1.6rem;
+    font-weight: 700;
+    line-height: 1.2;
+    color: var(--global-theme-color);
+  }
+  .pfacts-label {
+    margin-top: 0.25rem;
+    font-size: 0.8rem;
+    color: var(--global-text-color-light);
+  }
+  @media (max-width: 640px) {
+    .pfacts {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+  }
+</style>

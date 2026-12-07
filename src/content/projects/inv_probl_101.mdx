@@ -1,0 +1,96 @@
+---
+title: Bayesian Inversion 101
+description:  | 
+ searching for the 'best' digital twin
+ - an illustrated example
+img: /assets/img/projects/inv_probl_101/cover.svg
+img_on_page: false
+importance: 30
+category: inverse problems in fluid mechanics
+---
+
+import Callout from '@components/project/Callout.astro';
+import Video from '@components/project/Video.astro';
+import Figure from '@components/project/Figure.astro';
+
+<div style={{ height: '1rem' }} />
+## What is a digital twin?
+
+<div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(20rem, 1fr))', gap: '0 1rem' }}>
+<div style={{ display: 'grid' }}>
+
+<Callout title="Physical process">
+A series of changes that can be observed or measured, and modelled mathematically in a continuous and
+differentiable setting.
+</Callout>
+
+</div>
+<div style={{ display: 'grid' }}>
+
+<Callout type="tip" title="Digital twin">
+A qualitatively correct ${\color{#39c5cf}\text{model}}$ that has been made **quantitatively** correct by learning
+from ${\color{#e0569f}\text{data}}$:
+
+$$
+{\color{#e0569f}\text{data}} \;\simeq\; {\color{#39c5cf}\text{Model}}\big[\,\text{learned model input}\,\big]
+$$
+</Callout>
+
+</div>
+</div>
+
+A good digital twin is
+
+- **descriptive**: mimics, to some extend, the physical process,
+- **explanatory:** it explains a lot from a little,
+- **extrapolatable:** it can predict conditions it has never seen.
+
+{/* - **interpretable and transparent:** every learned input has a physical meaning, */}
+
+<div style={{ height: '1rem' }} />
+## Non-uniqueness
+
+> Noisy, sparse ${\color{#e0569f}\text{data}}$ can be explained by **many different** ${\color{#39c5cf}\text{models}}$.
+
+<Video
+  src="/assets/img/projects/inv_probl_101/model_output.mp4"
+  caption=""
+  autoplay
+  muted
+  loop
+/>
+
+
+## Assuming a Physics Model
+
+>  We can `hardwire a model family` that describes the physics <br/> 
+(e.g. the Navier-Stokes equations for fluid flows).
+
+<Figure
+  src="/assets/img/projects/inv_probl_101/space_with_constr90.jpg"
+  caption=""
+/>
+
+## Assuming Reasonable Model Parameters
+> We choose prior probabilities for the unknown model parameters <br/> 
+(e.g. viscosity cannot be negative).
+
+<Video
+  src="/assets/img/projects/inv_probl_101/model_input.mp4"
+  caption=""
+  autoplay
+  muted
+  loop
+/>
+
+## Tuning the Model
+> We render the model `quantitatively` correct by finding, through optimisation,
+the model parameters that best fit the data.
+
+<Video
+  src="/assets/img/projects/inv_probl_101/search.mp4"
+  caption=""
+  autoplay
+  muted
+  loop
+/>

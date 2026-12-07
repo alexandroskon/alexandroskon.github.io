@@ -1,0 +1,585 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!-- Created with Inkscape (http://www.inkscape.org/) -->
+
+<svg
+   version="1.1"
+   id="svg1"
+   width="1122.6667"
+   height="793.33331"
+   viewBox="0 0 1122.6667 793.33331"
+   xmlns="http://www.w3.org/2000/svg"
+   xmlns:svg="http://www.w3.org/2000/svg">
+  <defs
+     id="defs1" />
+  <g
+     id="g1">
+    <g
+       id="g113">
+      <path
+         d="M 2283.33,341.668 V 3041.67 M 2090.83,341.668 V 3041.67 M 1897.92,341.668 V 3041.67 M 1705,341.668 V 3041.67 M 1512.08,341.668 V 3041.67 M 1319.17,341.668 V 3041.67 M 1126.25,341.668 V 3041.67 M 933.332,341.668 V 3041.67 M 740.832,341.668 V 3041.67 M 2283.33,341.668 H 740.832 m 1542.498,192.5 H 740.832 M 2283.33,727.082 H 740.832 M 2283.33,920 H 740.832 M 2283.33,1112.92 H 740.832 M 2283.33,1305.83 H 740.832 M 2283.33,1498.75 H 740.832 M 2283.33,1691.67 H 740.832 m 1542.498,192.5 H 740.832 M 2283.33,2077.08 H 740.832 M 2283.33,2270 H 740.832 M 2283.33,2462.92 H 740.832 M 2283.33,2655.83 H 740.832 M 2283.33,2848.75 H 740.832 M 2283.33,3041.67 H 740.832"
+         style="fill:none;stroke:#000000;stroke-width:1.04167;stroke-linecap:butt;stroke-linejoin:round;stroke-miterlimit:10;stroke-dasharray:4.16667, 12.5, 4.16667, 12.5, 4.16667, 12.5, 4.16667, 12.5;stroke-dashoffset:0;stroke-opacity:1"
+         transform="matrix(0,0.32,0.32,0,0,0)"
+         id="path1" />
+      <path
+         d="M 2283.33,341.668 V 3041.67 m 5.42,-2700.002 h -10.42 m 47.92,-64.168 v 16.668 m -12.5,10.832 -2.5,1.668 -1.67,3.332 v 5.832 l 1.67,3.336 3.33,1.664 h 2.92 l 3.33,-1.664 1.67,-3.336 1.67,3.336 3.75,1.664 h 6.66 l 3.34,-1.664 1.66,-3.336 v -6.664 l -1.66,-3.336 -2.5,-1.664 m -12.92,11.664 v -6.664 m 12.08,21.664 h -20 l -3.33,1.668 -1.67,3.332 v 6.668 l 1.67,3.332 3.33,1.668 h 20 l 3.34,-1.668 1.66,-3.332 v -6.668 l -1.66,-3.332 -3.34,-1.668 m 1.67,30.836 V 365 h 3.33 v -3.332 h -3.33 m -1.67,22.5 h -20 l -3.33,1.664 -1.67,3.336 v 6.664 l 1.67,3.336 3.33,1.664 h 20 l 3.34,-1.664 1.66,-3.336 v -6.664 l -1.66,-3.336 -3.34,-1.664 m -45.83,342.914 h -10.42 m 47.92,-64.164 v 16.664 m -11.67,10 -3.33,1.668 -1.67,3.332 v 6.668 l 1.67,3.332 3.33,1.668 h 4.17 l 3.33,-1.668 9.17,-13.332 3.33,-1.668 h 5 v 16.668 m -30,26.25 v -15.832 h 12.92 v 11.664 l 1.67,3.336 3.33,1.664 h 7.08 l 3.34,-1.664 1.66,-3.336 v -6.664 l -1.66,-3.336 -3.34,-1.664 m 1.67,30.832 v 3.332 h 3.33 V 747.5 h -3.33 m -1.67,22.5 h -20 l -3.33,1.668 -1.67,3.332 v 6.668 l 1.67,3.332 3.33,1.668 h 20 l 3.34,-1.668 1.66,-3.332 V 775 l -1.66,-3.332 -3.34,-1.668 m -45.83,342.92 h -10.42 m 47.92,-64.17 v 16.67 m -11.67,10 -3.33,1.66 -1.67,3.34 v 6.66 l 1.67,3.34 3.33,1.66 h 4.17 l 3.33,-1.66 9.17,-13.34 3.33,-1.66 h 5 v 16.66 m -5,10 h -20 l -3.33,1.67 -1.67,3.33 v 6.67 l 1.67,3.33 3.33,1.67 h 20 l 3.34,-1.67 1.66,-3.33 v -6.67 l -1.66,-3.33 -3.34,-1.67 m 1.67,30.84 v 3.33 h 3.33 v -3.33 h -3.33 m -1.67,22.91 h -20 l -3.33,1.67 -1.67,3.33 v 6.67 l 1.67,3.33 3.33,1.67 h 20 l 3.34,-1.67 1.66,-3.33 v -6.67 l -1.66,-3.33 -3.34,-1.67 m -45.83,342.92 h -10.42 m 47.92,-64.17 v 16.67 m -12.5,14.17 -4.17,4.16 h 30 m 0,-4.16 v 8.33 m -30,30 v -15.83 h 12.92 v 11.66 l 1.67,3.34 3.33,1.66 h 7.08 l 3.34,-1.66 1.66,-3.34 v -6.66 l -1.66,-3.34 -3.34,-1.66 m 1.67,30.83 v 3.33 h 3.33 v -3.33 h -3.33 m -1.67,22.5 h -20 l -3.33,1.67 -1.67,3.33 v 6.67 l 1.67,3.33 3.33,1.67 h 20 l 3.34,-1.67 1.66,-3.33 v -6.67 l -1.66,-3.33 -3.34,-1.67 m -45.83,342.92 h -10.42 m 47.92,-64.17 v 16.67 m -12.5,14.58 -4.17,4.17 h 30 m 0,-4.17 v 8.33 m -5,14.17 h -20 l -3.33,1.67 -1.67,3.33 v 6.67 l 1.67,3.33 3.33,1.67 h 20 l 3.34,-1.67 1.66,-3.33 v -6.67 l -1.66,-3.33 -3.34,-1.67 m 1.67,30.83 v 3.34 h 3.33 v -3.34 h -3.33 m -1.67,22.5 h -20 l -3.33,1.67 -1.67,3.33 v 6.67 l 1.67,3.33 3.33,1.67 h 20 l 3.34,-1.67 1.66,-3.33 v -6.67 l -1.66,-3.33 -3.34,-1.67 M 2288.75,2270 h -10.42 m 47.92,-50.83 v 16.66 m -16.67,25.84 v -15.84 h 12.92 v 11.67 l 1.67,3.33 3.33,1.67 h 7.08 l 3.34,-1.67 1.66,-3.33 v -6.67 l -1.66,-3.33 -3.34,-1.67 m 1.67,31.25 v 3.34 h 3.33 v -3.34 h -3.33 m -1.67,22.5 h -20 l -3.33,1.67 -1.67,3.33 v 6.67 l 1.67,3.33 3.33,1.67 h 20 l 3.34,-1.67 1.66,-3.33 v -6.67 l -1.66,-3.33 -3.34,-1.67 m -45.83,356.25 h -10.42 m 56.25,-37.5 h -20 l -3.33,1.67 -1.67,3.33 v 6.67 l 1.67,3.33 3.33,1.67 h 20 l 3.34,-1.67 1.66,-3.33 v -6.67 l -1.66,-3.33 -3.34,-1.67 m 1.67,30.84 v 3.33 h 3.33 v -3.33 h -3.33 m -1.67,22.5 h -20 l -3.33,1.66 -1.67,3.34 v 6.66 l 1.67,3.34 3.33,1.66 h 20 l 3.34,-1.66 1.66,-3.34 v -6.66 l -1.66,-3.34 -3.34,-1.66 m -45.83,370 h -10.42 m 31.25,-21.67 v -15.83 h 12.92 v 11.66 l 1.67,3.34 3.33,1.66 h 7.08 l 3.34,-1.66 1.66,-3.34 v -6.66 l -1.66,-3.34 -3.34,-1.66 m 1.67,30.83 v 3.33 h 3.33 V 3035 h -3.33 m -1.67,22.5 h -20 l -3.33,1.67 -1.67,3.33 v 6.67 l 1.67,3.33 3.33,1.67 h 20 l 3.34,-1.67 1.66,-3.33 v -6.67 l -1.66,-3.33 -3.34,-1.67 M 2283.33,341.668 H 740.832 M 2283.33,336.25 v 10.418 m 0,-155 v 16.664 m -12.5,14.168 -4.16,4.168 h 30.41 m 0,-4.168 v 8.332 m -5,14.586 h -20.41 l -3.34,1.664 -1.66,3.336 v 6.664 l 1.66,3.336 3.34,1.664 h 20.41 l 3.34,-1.664 1.66,-3.336 v -6.664 l -1.66,-3.336 -3.34,-1.664 m 1.67,30.832 v 3.332 h 3.33 v -3.332 h -3.33 m -1.67,22.5 h -20.41 l -3.34,1.668 -1.66,3.332 v 6.668 l 1.66,3.332 3.34,1.668 h 20.41 l 3.34,-1.668 1.66,-3.332 v -6.668 l -1.66,-3.332 -3.34,-1.668 m -394.16,37.5 v 10.418 m 0,-128.336 V 235 m -16.67,26.25 v -15.832 h 12.92 v 11.664 l 1.66,3.336 3.34,1.664 h 7.08 l 3.33,-1.664 1.67,-3.336 v -6.664 l -1.67,-3.336 -3.33,-1.664 m 1.67,30.832 v 3.332 h 3.33 v -3.332 h -3.33 m -1.67,22.5 h -20 l -3.33,1.668 -1.67,3.332 v 6.668 l 1.67,3.332 3.33,1.668 h 20 l 3.33,-1.668 1.67,-3.332 v -6.668 l -1.67,-3.332 -3.33,-1.668 m -394.17,37.5 v 10.418 m 8.34,-101.25 h -20 l -3.34,1.664 -1.66,3.336 v 6.664 l 1.66,3.336 3.34,1.664 h 20 l 3.33,-1.664 1.67,-3.336 v -6.664 l -1.67,-3.336 -3.33,-1.664 m 1.66,30.832 v 3.332 h 3.34 v -3.332 h -3.34 m -1.66,22.5 h -20 l -3.34,1.668 -1.66,3.332 v 6.668 l 1.66,3.332 3.34,1.668 h 20 l 3.33,-1.668 1.67,-3.332 v -6.668 l -1.67,-3.332 -3.33,-1.668 m -394.17,37.5 v 10.418 m -16.67,-85.418 v -15.832 h 12.92 v 11.664 l 1.67,3.336 3.33,1.664 h 7.08 l 3.34,-1.664 1.66,-3.336 v -6.664 l -1.66,-3.336 -3.34,-1.664 m 1.67,30.832 v 3.332 h 3.33 v -3.332 h -3.33 m -1.67,22.5 h -20 l -3.33,1.668 -1.67,3.332 v 6.668 l 1.67,3.332 3.33,1.668 h 20 l 3.34,-1.668 1.66,-3.332 v -6.668 l -1.66,-3.332 -3.34,-1.668 m -393.748,37.5 v 10.418 m -12.5,-124.168 -4.164,4.168 h 30 m 0,-4.168 v 8.332 m -5,14.586 h -20 l -3.336,1.664 -1.664,3.336 v 6.664 l 1.664,3.336 3.336,1.664 h 20 l 3.332,-1.664 1.668,-3.336 v -6.664 l -1.668,-3.336 -3.332,-1.664 m 1.664,30.832 v 3.332 h 3.336 v -3.332 h -3.336 m -1.664,22.5 h -20 l -3.336,1.668 -1.664,3.332 v 6.668 l 1.664,3.332 3.336,1.668 h 20 l 3.332,-1.668 1.668,-3.332 v -6.668 l -1.668,-3.332 -3.332,-1.668 M 2239.17,3041.67 H 785 m 1454.17,-5.42 v 10.42 m 0,21.66 V 3085 m -12.5,14.17 -4.17,4.16 h 30 m 0,-4.16 v 8.33 m -3.33,18.33 v 3.34 h 3.33 v -3.34 h -3.33 m -26.67,38.34 v -15.84 h 12.92 V 3160 l 1.66,3.33 3.34,1.67 h 7.08 l 3.33,-1.67 1.67,-3.33 v -6.67 l -1.67,-3.33 -3.33,-1.67 m -250.83,-112.08 v 10.42 m 0,21.66 V 3085 m -12.5,14.17 -4.17,4.16 h 30 m 0,-4.16 v 8.33 m -3.33,18.33 v 3.34 h 3.33 v -3.34 h -3.33 m -1.67,22.5 h -20 l -3.33,1.67 -1.67,3.33 v 6.67 l 1.67,3.33 3.33,1.67 h 20 l 3.33,-1.67 1.67,-3.33 v -6.67 l -1.67,-3.33 -3.33,-1.67 m -250.42,-112.08 v 10.42 m 0,21.66 V 3085 m 8.34,10 h -20 l -3.34,1.67 -1.66,3.33 v 6.67 l 1.66,3.33 3.34,1.67 h 20 l 3.33,-1.67 1.67,-3.33 V 3100 l -1.67,-3.33 -3.33,-1.67 m 1.66,30.83 v 3.34 h 3.34 v -3.34 h -3.34 m -26.66,38.34 v -15.84 h 12.91 V 3160 l 1.67,3.33 3.33,1.67 h 7.09 l 3.33,-1.67 1.67,-3.33"
+         style="fill:none;stroke:#000000;stroke-width:2.08333;stroke-linecap:butt;stroke-linejoin:round;stroke-miterlimit:10;stroke-dasharray:none;stroke-opacity:1"
+         transform="matrix(0,0.32,0.32,0,0,0)"
+         id="path2" />
+      <path
+         d="m 1767.92,3160 v -6.67 l -1.67,-3.33 -3.33,-1.67 m -250.84,-112.08 v 10.42 m 8.34,21.66 h -20 l -3.34,1.67 -1.66,3.33 v 6.67 l 1.66,3.33 3.34,1.67 h 20 l 3.33,-1.67 1.67,-3.33 v -6.67 l -1.67,-3.33 -3.33,-1.67 m 1.66,30.84 v 3.33 h 3.34 v -3.33 h -3.34 m -1.66,22.5 h -20 l -3.34,1.66 -1.66,3.34 v 6.66 l 1.66,3.34 3.34,1.66 h 20 l 3.33,-1.66 1.67,-3.34 v -6.66 l -1.67,-3.34 -3.33,-1.66 m -250.84,-85.42 v 10.42 m 8.34,21.66 h -20 l -3.34,1.67 -1.66,3.33 v 6.67 l 1.66,3.33 3.34,1.67 h 20 l 3.33,-1.67 2.08,-3.33 v -6.67 l -2.08,-3.33 -3.33,-1.67 m 1.66,30.84 v 3.33 h 3.75 v -3.33 h -3.75 m -26.66,38.33 v -15.83 h 12.91 v 11.66 l 1.67,3.34 3.33,1.66 h 7.09 l 3.33,-1.66 2.08,-3.34 v -6.66 l -2.08,-3.34 -3.33,-1.66 m -250.42,-85.42 v 10.42 m -12.5,25.83 -4.17,4.17 h 30 m 0,-4.17 v 8.33 m -3.33,18.34 v 3.33 h 3.33 v -3.33 h -3.33 m -1.67,22.5 h -20 l -3.33,1.66 -1.67,3.34 v 6.66 l 1.67,3.34 3.33,1.66 h 20 l 3.34,-1.66 1.66,-3.34 v -6.66 l -1.66,-3.34 -3.34,-1.66 M 785,3036.25 v 10.42 m -12.5,25.83 -4.168,4.17 h 30 m 0,-4.17 v 8.33 M 795,3099.17 v 3.33 h 3.332 v -3.33 H 795 m -26.668,38.33 v -15.83 h 12.918 v 11.66 l 1.668,3.34 3.332,1.66 h 7.082 l 3.336,-1.66 1.664,-3.34 v -6.66 l -1.664,-3.34 -3.336,-1.66"
+         style="fill:none;stroke:#000000;stroke-width:2.08333;stroke-linecap:butt;stroke-linejoin:round;stroke-miterlimit:10;stroke-dasharray:none;stroke-opacity:1"
+         transform="matrix(0,0.32,0.32,0,0,0)"
+         id="path3" />
+      <path
+         d="M 1512.08,341.668 V 3041.67 m 771.25,-385.84 H 740.832"
+         style="fill:none;stroke:#000000;stroke-width:2.08333;stroke-linecap:butt;stroke-linejoin:round;stroke-miterlimit:10;stroke-dasharray:4.16667, 4.16667, 4.16667, 4.16667, 4.16667, 4.16667, 4.16667, 4.16667;stroke-dashoffset:0;stroke-opacity:1"
+         transform="matrix(0,0.32,0.32,0,0,0)"
+         id="path4" />
+      <path
+         d="m 2345.83,2471.67 v -14.59 l 1.25,-6.25 6.25,-5.41 6.67,-2.5 h 8.33 l 5.42,2.91 2.08,7.5 -1.25,7.09 -6.25,6.25 -8.33,1.25 -6.25,-0.84 -6.25,-3.75 -1.25,-7.5 m -1.67,349.59 -5,5 h 36.25 m 0,-5 v 10 m 3.75,15 -43.75,24.16 m 20,30 -2.5,-1.25 -1.66,-3.75 v -10 l 1.66,-3.33 3.34,-1.67 h 1.66 l 2.92,1.67 2.08,3.33 v 10 l 2.09,3.75 2.91,1.25 h 2.5 l 3.34,-1.25 1.66,-3.75 v -10 l -1.66,-3.33 -2.5,-1.67 M 923.332,227.918 l 5,-4.168 7.086,-2.5 8.332,-1.25 6.668,1.25 3.332,2.918 v 3.75 l -2.5,3.75 2.5,3.332 v 3.75 l -2.5,4.168 -7.082,3.75 -6.668,1.25 h -7.082 l -7.086,-2.5 m 27.918,-13.75 -12.5,2.5 m 369.58,-22.5 -5,5 h 35.84 m 0,-5 v 10 m 4.16,15 -44.16,24.164 m 20,30 -2.5,-1.25 -1.25,-3.75 v -10 l 1.25,-3.332 3.75,-1.668 h 1.25 l 2.91,1.668 2.09,3.332 v 10 l 2.08,3.75 2.92,1.25 h 2.5 l 3.75,-1.25 1.25,-3.75 v -10 l -1.25,-3.332 -2.5,-1.668 m -439.17,2857.498 5,-4.16 6.668,-2.5 8.332,-1.25 7.082,1.25 2.918,2.91 v 3.75 l -2.5,4.17 2.5,2.92 v 3.75 l -2.5,4.58 -6.668,3.75 -7.082,1.25 h -7.082 l -6.668,-2.5 m 27.5,-13.75 -12.5,2.5 m -12.082,106.25 -2.5,2.5 -1.668,3.75 v 21.25 m 0,-16.67 31.25,-6.25 m -31.25,15.42 13.75,-1.67 h 8.75 l 8.75,1.67 m 5,-102.08 -55,30 m 12.5,12.5 -5,2.5 -2.5,5 v 10.41 l 2.5,5 5,2.5 H 895 l 5,-2.5 13.75,-20.41 5,-2.5 h 7.5 v 25.41 m 224.17,-127.08 -3.75,-2.08 -2.09,-3.75 v -8.34 l 2.09,-3.75 3.75,-2.08 h 12.08 l 4.17,2.08 2.08,3.75 v 8.34 l -2.08,3.75 -4.17,2.08 m -17.92,12.08 h 13.34 l 4.16,2.09 2.09,3.75 v 8.33 l -2.09,3.75 -4.16,2.08 m -13.34,0 h 24.17 l 3.75,-2.08 2.08,-3.75 v -8.33 l -2.08,-3.75 -3.75,-2.09 m -18.33,52.09 -3.75,-2.09 -2.09,-3.75 V 3150 l 2.09,-3.75 3.75,-2.08 h 12.08 l 4.17,2.08 2.08,3.75 v 8.33 l -2.08,3.75 -4.17,2.09 m 6.25,15.41 v 13.34 m 0,-6.67 h -36.25 v -4.58 m 31.25,46.66 2.92,-2.08 2.08,-4.17 v -7.91 l -2.08,-3.75 -4.17,-2.09 h -12.08 l -3.75,2.09 -2.09,3.75 v 7.91 l 2.09,4.17 3.75,2.08 h 5.83 v -20 m -7.5,52.09 -2.5,-1.67 -1.67,-3.33 v -10 l 1.67,-3.75 3.33,-1.25 h 1.67 l 2.92,1.25 2.08,3.75 v 10 l 1.67,3.33 3.33,1.67 h 2.5 l 3.33,-1.67 1.67,-3.33 v -10 l -1.67,-3.75 -2.5,-1.25 m 7.92,30 -44.17,24.16 m 20.42,30 -2.5,-1.66 -1.67,-3.34 v -10 l 1.67,-3.75 3.33,-1.25 h 1.67 l 2.92,1.25 2.08,3.75 v 10 l 1.67,3.34 3.33,1.66 h 2.5 l 3.33,-1.66 1.67,-3.34 v -10 l -1.67,-3.75 -2.5,-1.25"
+         style="fill:none;stroke:#000000;stroke-width:3.125;stroke-linecap:butt;stroke-linejoin:round;stroke-miterlimit:10;stroke-dasharray:none;stroke-opacity:1"
+         transform="matrix(0,0.32,0.32,0,0,0)"
+         id="path5" />
+      <path
+         d="m 1512.08,1218.75 h -5.41 v 2.5 l 2.91,2.92 h 5 l 2.92,-2.92 v -5.42 l -2.92,-2.5 h -5 l -2.91,2.5 v 2.92"
+         style="fill:none;stroke:#ff0000;stroke-width:5.20833;stroke-linecap:butt;stroke-linejoin:round;stroke-miterlimit:10;stroke-dasharray:none;stroke-opacity:1"
+         transform="matrix(0,0.32,0.32,0,0,0)"
+         id="path6" />
+      <path
+         d="m 1484.58,1229.17 -3.33,3.33 H 1505 m 0,-3.33 v 6.66"
+         style="fill:none;stroke:#ff0000;stroke-width:2.08333;stroke-linecap:butt;stroke-linejoin:round;stroke-miterlimit:10;stroke-dasharray:none;stroke-opacity:1"
+         transform="matrix(0,0.32,0.32,0,0,0)"
+         id="path7" />
+      <path
+         d="m 1090,2188.75 h -5.42 v 2.5 l 2.5,2.92 h 5.42 l 2.5,-2.92 v -5 l -2.5,-2.92 h -5.42 l -2.5,2.92 v 2.5"
+         style="fill:none;stroke:#ff0000;stroke-width:5.20833;stroke-linecap:butt;stroke-linejoin:round;stroke-miterlimit:10;stroke-dasharray:none;stroke-opacity:1"
+         transform="matrix(0,0.32,0.32,0,0,0)"
+         id="path8" />
+      <path
+         d="m 1062.08,2199.17 -3.33,3.33 h 24.17 m 0,-3.33 v 6.66"
+         style="fill:none;stroke:#ff0000;stroke-width:2.08333;stroke-linecap:butt;stroke-linejoin:round;stroke-miterlimit:10;stroke-dasharray:none;stroke-opacity:1"
+         transform="matrix(0,0.32,0.32,0,0,0)"
+         id="path9" />
+      <path
+         d="m 1934.58,2188.75 h -5.41 v 2.5 l 2.5,2.92 h 5.41 l 2.5,-2.92 v -5 l -2.5,-2.92 h -5.41 l -2.5,2.92 v 2.5"
+         style="fill:none;stroke:#ff0000;stroke-width:5.20833;stroke-linecap:butt;stroke-linejoin:round;stroke-miterlimit:10;stroke-dasharray:none;stroke-opacity:1"
+         transform="matrix(0,0.32,0.32,0,0,0)"
+         id="path10" />
+      <path
+         d="m 1906.67,2199.17 -3.34,3.33 h 24.17 m 0,-3.33 v 6.66"
+         style="fill:none;stroke:#ff0000;stroke-width:2.08333;stroke-linecap:butt;stroke-linejoin:round;stroke-miterlimit:10;stroke-dasharray:none;stroke-opacity:1"
+         transform="matrix(0,0.32,0.32,0,0,0)"
+         id="path11" />
+      <path
+         d="m 1193.33,2518.33 h -5 v 2.92 l 2.5,2.5 h 5.42 l 2.5,-2.5 v -5.42 l -2.5,-2.5 h -5.42 l -2.5,2.5 v 2.5"
+         style="fill:none;stroke:#ff0000;stroke-width:5.20833;stroke-linecap:butt;stroke-linejoin:round;stroke-miterlimit:10;stroke-dasharray:none;stroke-opacity:1"
+         transform="matrix(0,0.32,0.32,0,0,0)"
+         id="path12" />
+      <path
+         d="m 1165.83,2528.75 -3.33,3.33 h 24.17 m 0,-3.33 v 6.67"
+         style="fill:none;stroke:#ff0000;stroke-width:2.08333;stroke-linecap:butt;stroke-linejoin:round;stroke-miterlimit:10;stroke-dasharray:none;stroke-opacity:1"
+         transform="matrix(0,0.32,0.32,0,0,0)"
+         id="path13" />
+      <path
+         d="m 1830.83,2518.33 h -5.41 v 2.92 l 2.5,2.5 h 5.41 l 2.92,-2.5 v -5.42 l -2.92,-2.5 h -5.41 l -2.5,2.5 v 2.5"
+         style="fill:none;stroke:#ff0000;stroke-width:5.20833;stroke-linecap:butt;stroke-linejoin:round;stroke-miterlimit:10;stroke-dasharray:none;stroke-opacity:1"
+         transform="matrix(0,0.32,0.32,0,0,0)"
+         id="path14" />
+      <path
+         d="m 1802.92,2528.75 -3.34,3.33 h 24.17 m 0,-3.33 v 6.67"
+         style="fill:none;stroke:#ff0000;stroke-width:2.08333;stroke-linecap:butt;stroke-linejoin:round;stroke-miterlimit:10;stroke-dasharray:none;stroke-opacity:1"
+         transform="matrix(0,0.32,0.32,0,0,0)"
+         id="path15" />
+      <path
+         d="m 1451.25,2651.25 h -5 v 2.92 l 2.5,2.5 h 5.42 l 2.5,-2.5 v -5.42 l -2.5,-2.92 h -5.42 l -2.5,2.92 v 2.5"
+         style="fill:none;stroke:#ff0000;stroke-width:5.20833;stroke-linecap:butt;stroke-linejoin:round;stroke-miterlimit:10;stroke-dasharray:none;stroke-opacity:1"
+         transform="matrix(0,0.32,0.32,0,0,0)"
+         id="path16" />
+      <path
+         d="m 1423.75,2661.67 -3.33,3.33 h 24.16 m 0,-3.33 v 6.66"
+         style="fill:none;stroke:#ff0000;stroke-width:2.08333;stroke-linecap:butt;stroke-linejoin:round;stroke-miterlimit:10;stroke-dasharray:none;stroke-opacity:1"
+         transform="matrix(0,0.32,0.32,0,0,0)"
+         id="path17" />
+      <path
+         d="m 1572.92,2651.25 h -5.42 v 2.92 l 2.5,2.5 h 5.42 l 2.91,-2.5 v -5.42 l -2.91,-2.92 H 1570 l -2.5,2.92 v 2.5"
+         style="fill:none;stroke:#ff0000;stroke-width:5.20833;stroke-linecap:butt;stroke-linejoin:round;stroke-miterlimit:10;stroke-dasharray:none;stroke-opacity:1"
+         transform="matrix(0,0.32,0.32,0,0,0)"
+         id="path18" />
+      <path
+         d="m 1545,2661.67 -3.33,3.33 h 24.16 m 0,-3.33 v 6.66"
+         style="fill:none;stroke:#ff0000;stroke-width:2.08333;stroke-linecap:butt;stroke-linejoin:round;stroke-miterlimit:10;stroke-dasharray:none;stroke-opacity:1"
+         transform="matrix(0,0.32,0.32,0,0,0)"
+         id="path19" />
+      <path
+         d="m 1512.08,2660.83 h -5.41 v 2.5 l 2.91,2.92 h 5 l 2.92,-2.92 v -5 l -2.92,-2.91 h -5 l -2.91,2.91 v 2.5"
+         style="fill:none;stroke:#ff0000;stroke-width:5.20833;stroke-linecap:butt;stroke-linejoin:round;stroke-miterlimit:10;stroke-dasharray:none;stroke-opacity:1"
+         transform="matrix(0,0.32,0.32,0,0,0)"
+         id="path20" />
+      <path
+         d="m 1484.58,2671.25 -3.33,3.33 H 1505 m 0,-3.33 v 6.67"
+         style="fill:none;stroke:#ff0000;stroke-width:2.08333;stroke-linecap:butt;stroke-linejoin:round;stroke-miterlimit:10;stroke-dasharray:none;stroke-opacity:1"
+         transform="matrix(0,0.32,0.32,0,0,0)"
+         id="path21" />
+      <path
+         d="m 1512.08,1185 h -5.41 v 2.5 l 2.91,2.92 h 5 l 2.92,-2.92 v -5.42 l -2.92,-2.5 h -5 l -2.91,2.5 v 2.92"
+         style="fill:none;stroke:#ffa500;stroke-width:5.20833;stroke-linecap:butt;stroke-linejoin:round;stroke-miterlimit:10;stroke-dasharray:none;stroke-opacity:1"
+         transform="matrix(0,0.32,0.32,0,0,0)"
+         id="path22" />
+      <path
+         d="m 1485,1191.67 -2.5,1.66 -1.25,2.5 v 5.42 l 1.25,2.5 2.5,1.67 h 3.33 l 2.92,-1.67 7.08,-10.42 2.92,-1.66 h 3.75 v 13.75"
+         style="fill:none;stroke:#ffa500;stroke-width:2.08333;stroke-linecap:butt;stroke-linejoin:round;stroke-miterlimit:10;stroke-dasharray:none;stroke-opacity:1"
+         transform="matrix(0,0.32,0.32,0,0,0)"
+         id="path23" />
+      <path
+         d="m 1080.83,2177.92 h -5.41 v 2.91 l 2.5,2.5 h 5.41 l 2.92,-2.5 v -5.41 l -2.92,-2.5 h -5.41 l -2.5,2.5 v 2.5"
+         style="fill:none;stroke:#ffa500;stroke-width:5.20833;stroke-linecap:butt;stroke-linejoin:round;stroke-miterlimit:10;stroke-dasharray:none;stroke-opacity:1"
+         transform="matrix(0,0.32,0.32,0,0,0)"
+         id="path24" />
+      <path
+         d="m 1053.75,2185 -2.5,1.25 -1.67,2.92 v 5.41 l 1.67,2.5 2.5,1.25 h 3.33 l 2.5,-1.25 7.5,-10.83 2.5,-1.25 h 4.17 v 13.33"
+         style="fill:none;stroke:#ffa500;stroke-width:2.08333;stroke-linecap:butt;stroke-linejoin:round;stroke-miterlimit:10;stroke-dasharray:none;stroke-opacity:1"
+         transform="matrix(0,0.32,0.32,0,0,0)"
+         id="path25" />
+      <path
+         d="m 1943.33,2177.92 h -5 v 2.91 l 2.5,2.5 h 5.42 l 2.5,-2.5 v -5.41 l -2.5,-2.5 h -5.42 l -2.5,2.5 v 2.5"
+         style="fill:none;stroke:#ffa500;stroke-width:5.20833;stroke-linecap:butt;stroke-linejoin:round;stroke-miterlimit:10;stroke-dasharray:none;stroke-opacity:1"
+         transform="matrix(0,0.32,0.32,0,0,0)"
+         id="path26" />
+      <path
+         d="m 1916.67,2185 -2.92,1.25 -1.25,2.92 v 5.41 l 1.25,2.5 2.92,1.25 h 3.33 l 2.5,-1.25 7.5,-10.83 2.5,-1.25 h 4.17 v 13.33"
+         style="fill:none;stroke:#ffa500;stroke-width:2.08333;stroke-linecap:butt;stroke-linejoin:round;stroke-miterlimit:10;stroke-dasharray:none;stroke-opacity:1"
+         transform="matrix(0,0.32,0.32,0,0,0)"
+         id="path27" />
+      <path
+         d="m 1187.92,2515 h -5 v 2.92 l 2.5,2.5 h 5.41 l 2.5,-2.5 v -5.42 l -2.5,-2.92 h -5.41 l -2.5,2.92 v 2.5"
+         style="fill:none;stroke:#ffa500;stroke-width:5.20833;stroke-linecap:butt;stroke-linejoin:round;stroke-miterlimit:10;stroke-dasharray:none;stroke-opacity:1"
+         transform="matrix(0,0.32,0.32,0,0,0)"
+         id="path28" />
+      <path
+         d="m 1161.25,2522.08 -2.92,1.25 -1.25,2.92 v 5 l 1.25,2.92 2.92,1.25 h 3.33 l 2.5,-1.25 7.5,-10.84 2.5,-1.25 h 4.17 v 13.34"
+         style="fill:none;stroke:#ffa500;stroke-width:2.08333;stroke-linecap:butt;stroke-linejoin:round;stroke-miterlimit:10;stroke-dasharray:none;stroke-opacity:1"
+         transform="matrix(0,0.32,0.32,0,0,0)"
+         id="path29" />
+      <path
+         d="m 1836.25,2515 h -5.42 v 2.92 l 2.5,2.5 h 5.42 l 2.92,-2.5 v -5.42 l -2.92,-2.92 h -5.42 l -2.5,2.92 v 2.5"
+         style="fill:none;stroke:#ffa500;stroke-width:5.20833;stroke-linecap:butt;stroke-linejoin:round;stroke-miterlimit:10;stroke-dasharray:none;stroke-opacity:1"
+         transform="matrix(0,0.32,0.32,0,0,0)"
+         id="path30" />
+      <path
+         d="m 1809.17,2522.08 -2.5,1.25 -1.67,2.92 v 5 l 1.67,2.92 2.5,1.25 h 3.33 l 2.5,-1.25 7.5,-10.84 2.5,-1.25 h 4.17 v 13.34"
+         style="fill:none;stroke:#ffa500;stroke-width:2.08333;stroke-linecap:butt;stroke-linejoin:round;stroke-miterlimit:10;stroke-dasharray:none;stroke-opacity:1"
+         transform="matrix(0,0.32,0.32,0,0,0)"
+         id="path31" />
+      <path
+         d="m 1448.75,2653.75 h -5 v 2.92 l 2.5,2.5 h 5.42 l 2.5,-2.5 v -5.42 l -2.5,-2.92 h -5.42 l -2.5,2.92 v 2.5"
+         style="fill:none;stroke:#ffa500;stroke-width:5.20833;stroke-linecap:butt;stroke-linejoin:round;stroke-miterlimit:10;stroke-dasharray:none;stroke-opacity:1"
+         transform="matrix(0,0.32,0.32,0,0,0)"
+         id="path32" />
+      <path
+         d="m 1422.08,2660.83 -2.91,1.25 -1.25,2.92 v 5 l 1.25,2.92 2.91,1.25 h 3.34 l 2.5,-1.25 7.5,-10.84 2.5,-1.25 h 4.16 v 13.34"
+         style="fill:none;stroke:#ffa500;stroke-width:2.08333;stroke-linecap:butt;stroke-linejoin:round;stroke-miterlimit:10;stroke-dasharray:none;stroke-opacity:1"
+         transform="matrix(0,0.32,0.32,0,0,0)"
+         id="path33" />
+      <path
+         d="M 1575.42,2653.75 H 1570 v 2.92 l 2.5,2.5 h 5.42 l 2.91,-2.5 v -5.42 l -2.91,-2.92 h -5.42 l -2.5,2.92 v 2.5"
+         style="fill:none;stroke:#ffa500;stroke-width:5.20833;stroke-linecap:butt;stroke-linejoin:round;stroke-miterlimit:10;stroke-dasharray:none;stroke-opacity:1"
+         transform="matrix(0,0.32,0.32,0,0,0)"
+         id="path34" />
+      <path
+         d="m 1548.33,2660.83 -2.5,1.25 -1.66,2.92 v 5 l 1.66,2.92 2.5,1.25 h 3.34 l 2.5,-1.25 7.5,-10.84 2.91,-1.25 h 3.75 v 13.34"
+         style="fill:none;stroke:#ffa500;stroke-width:2.08333;stroke-linecap:butt;stroke-linejoin:round;stroke-miterlimit:10;stroke-dasharray:none;stroke-opacity:1"
+         transform="matrix(0,0.32,0.32,0,0,0)"
+         id="path35" />
+      <path
+         d="m 1512.08,2655.42 h -5.41 v 2.5 l 2.91,2.91 h 5 l 2.92,-2.91 v -5 l -2.92,-2.92 h -5 l -2.91,2.92 v 2.5"
+         style="fill:none;stroke:#ffa500;stroke-width:5.20833;stroke-linecap:butt;stroke-linejoin:round;stroke-miterlimit:10;stroke-dasharray:none;stroke-opacity:1"
+         transform="matrix(0,0.32,0.32,0,0,0)"
+         id="path36" />
+      <path
+         d="m 1485,2662.5 -2.5,1.25 -1.25,2.5 v 5.42 l 1.25,2.91 2.5,1.25 h 3.33 l 2.92,-1.25 7.08,-10.83 2.92,-1.25 h 3.75 v 13.33"
+         style="fill:none;stroke:#ffa500;stroke-width:2.08333;stroke-linecap:butt;stroke-linejoin:round;stroke-miterlimit:10;stroke-dasharray:none;stroke-opacity:1"
+         transform="matrix(0,0.32,0.32,0,0,0)"
+         id="path37" />
+      <path
+         d="m 1512.08,1124.17 h -5.41 v 2.5 l 2.91,2.91 h 5 l 2.92,-2.91 v -5.42 l -2.92,-2.5 h -5 l -2.91,2.5 v 2.92"
+         style="fill:none;stroke:#ffff00;stroke-width:5.20833;stroke-linecap:butt;stroke-linejoin:round;stroke-miterlimit:10;stroke-dasharray:none;stroke-opacity:1"
+         transform="matrix(0,0.32,0.32,0,0,0)"
+         id="path38" />
+      <path
+         d="m 1484.58,1131.67 -2.08,1.25 -1.25,2.91 v 4.59 l 1.25,2.5 2.5,1.66 h 2.5 l 2.5,-1.66 1.67,-2.5 1.25,2.5 2.91,1.66 h 5.42 l 2.5,-1.66 1.25,-2.5 V 1135 l -1.25,-2.5 -2.08,-1.67 m -10,9.59 V 1135"
+         style="fill:none;stroke:#ffff00;stroke-width:2.08333;stroke-linecap:butt;stroke-linejoin:round;stroke-miterlimit:10;stroke-dasharray:none;stroke-opacity:1"
+         transform="matrix(0,0.32,0.32,0,0,0)"
+         id="path39" />
+      <path
+         d="m 1064.17,2158.75 h -5.42 v 2.5 l 2.5,2.92 h 5.42 l 2.91,-2.92 v -5.42 l -2.91,-2.5 h -5.42 l -2.5,2.5 v 2.92"
+         style="fill:none;stroke:#ffff00;stroke-width:5.20833;stroke-linecap:butt;stroke-linejoin:round;stroke-miterlimit:10;stroke-dasharray:none;stroke-opacity:1"
+         transform="matrix(0,0.32,0.32,0,0,0)"
+         id="path40" />
+      <path
+         d="m 1036.25,2166.25 -1.67,1.25 -1.66,2.92 v 4.58 l 1.66,2.5 2.5,1.67 h 2.5 l 2.5,-1.67 1.25,-2.5 1.25,2.5 3.34,1.67 h 5 l 2.91,-1.67 1.25,-2.5 v -5.42 l -1.25,-2.5 -2.08,-1.66 m -10.42,9.58 v -5.42"
+         style="fill:none;stroke:#ffff00;stroke-width:2.08333;stroke-linecap:butt;stroke-linejoin:round;stroke-miterlimit:10;stroke-dasharray:none;stroke-opacity:1"
+         transform="matrix(0,0.32,0.32,0,0,0)"
+         id="path41" />
+      <path
+         d="m 1960,2158.75 h -5 v 2.5 l 2.5,2.92 h 5.42 l 2.5,-2.92 v -5.42 l -2.5,-2.5 h -5.42 l -2.5,2.5 v 2.92"
+         style="fill:none;stroke:#ffff00;stroke-width:5.20833;stroke-linecap:butt;stroke-linejoin:round;stroke-miterlimit:10;stroke-dasharray:none;stroke-opacity:1"
+         transform="matrix(0,0.32,0.32,0,0,0)"
+         id="path42" />
+      <path
+         d="m 1932.5,2166.25 -2.08,1.25 -1.25,2.92 v 4.58 l 1.25,2.5 2.91,1.67 h 2.09 l 2.91,-1.67 1.25,-2.5 1.25,2.5 2.92,1.67 h 5.42 l 2.91,-1.67 1.25,-2.5 v -5.42 l -1.25,-2.5 -2.08,-1.66 m -10.42,9.58 v -5.42"
+         style="fill:none;stroke:#ffff00;stroke-width:2.08333;stroke-linecap:butt;stroke-linejoin:round;stroke-miterlimit:10;stroke-dasharray:none;stroke-opacity:1"
+         transform="matrix(0,0.32,0.32,0,0,0)"
+         id="path43" />
+      <path
+         d="m 1177.92,2509.17 h -5.42 v 2.91 l 2.92,2.5 h 5.41 l 2.5,-2.5 v -5.41 l -2.5,-2.92 h -5.41 l -2.92,2.92 v 2.5"
+         style="fill:none;stroke:#ffff00;stroke-width:5.20833;stroke-linecap:butt;stroke-linejoin:round;stroke-miterlimit:10;stroke-dasharray:none;stroke-opacity:1"
+         transform="matrix(0,0.32,0.32,0,0,0)"
+         id="path44" />
+      <path
+         d="m 1150.42,2517.08 -2.09,1.25 -1.25,2.5 v 4.59 l 1.25,2.91 2.5,1.25 h 2.5 l 2.5,-1.25 1.67,-2.91 1.25,2.91 2.92,1.25 h 5.41 l 2.5,-1.25 1.25,-2.91 v -5 l -1.25,-2.92 -2.08,-1.25 m -10,9.17 v -5"
+         style="fill:none;stroke:#ffff00;stroke-width:2.08333;stroke-linecap:butt;stroke-linejoin:round;stroke-miterlimit:10;stroke-dasharray:none;stroke-opacity:1"
+         transform="matrix(0,0.32,0.32,0,0,0)"
+         id="path45" />
+      <path
+         d="m 1846.25,2509.17 h -5.42 v 2.91 l 2.92,2.5 h 5 l 2.92,-2.5 v -5.41 l -2.92,-2.92 h -5 l -2.92,2.92 v 2.5"
+         style="fill:none;stroke:#ffff00;stroke-width:5.20833;stroke-linecap:butt;stroke-linejoin:round;stroke-miterlimit:10;stroke-dasharray:none;stroke-opacity:1"
+         transform="matrix(0,0.32,0.32,0,0,0)"
+         id="path46" />
+      <path
+         d="m 1818.75,2517.08 -2.08,1.25 -1.25,2.5 v 4.59 l 1.25,2.91 2.5,1.25 h 2.5 l 2.5,-1.25 1.25,-2.91 1.66,2.91 2.92,1.25 h 5.42 l 2.5,-1.25 1.25,-2.91 v -5 l -1.25,-2.92 -2.09,-1.25 m -10.41,9.17 v -5"
+         style="fill:none;stroke:#ffff00;stroke-width:2.08333;stroke-linecap:butt;stroke-linejoin:round;stroke-miterlimit:10;stroke-dasharray:none;stroke-opacity:1"
+         transform="matrix(0,0.32,0.32,0,0,0)"
+         id="path47" />
+      <path
+         d="m 1444.58,2656.67 h -5.41 v 2.91 l 2.5,2.5 h 5.41 l 2.5,-2.5 v -5.41 l -2.5,-2.92 h -5.41 l -2.5,2.92 v 2.5"
+         style="fill:none;stroke:#ffff00;stroke-width:5.20833;stroke-linecap:butt;stroke-linejoin:round;stroke-miterlimit:10;stroke-dasharray:none;stroke-opacity:1"
+         transform="matrix(0,0.32,0.32,0,0,0)"
+         id="path48" />
+      <path
+         d="m 1416.67,2664.17 -2.09,1.66 -1.25,2.5 v 4.59 l 1.25,2.91 2.92,1.25 h 2.08 l 2.92,-1.25 1.25,-2.91 1.25,2.91 2.92,1.25 h 5.41 l 2.92,-1.25 1.25,-2.91 v -5.42 l -1.25,-2.5 -2.08,-1.25 m -10.42,9.17 v -5.42"
+         style="fill:none;stroke:#ffff00;stroke-width:2.08333;stroke-linecap:butt;stroke-linejoin:round;stroke-miterlimit:10;stroke-dasharray:none;stroke-opacity:1"
+         transform="matrix(0,0.32,0.32,0,0,0)"
+         id="path49" />
+      <path
+         d="m 1580,2656.67 h -5.42 v 2.91 l 2.5,2.5 h 5.42 l 2.5,-2.5 v -5.41 l -2.5,-2.92 h -5.42 l -2.5,2.92 v 2.5"
+         style="fill:none;stroke:#ffff00;stroke-width:5.20833;stroke-linecap:butt;stroke-linejoin:round;stroke-miterlimit:10;stroke-dasharray:none;stroke-opacity:1"
+         transform="matrix(0,0.32,0.32,0,0,0)"
+         id="path50" />
+      <path
+         d="m 1552.08,2664.17 -2.08,1.66 -1.25,2.5 v 4.59 l 1.25,2.91 2.92,1.25 h 2.08 l 2.92,-1.25 1.25,-2.91 1.25,2.91 2.91,1.25 h 5.42 l 2.92,-1.25 1.25,-2.91 v -5.42 l -1.25,-2.5 -2.09,-1.25 m -10.41,9.17 v -5.42"
+         style="fill:none;stroke:#ffff00;stroke-width:2.08333;stroke-linecap:butt;stroke-linejoin:round;stroke-miterlimit:10;stroke-dasharray:none;stroke-opacity:1"
+         transform="matrix(0,0.32,0.32,0,0,0)"
+         id="path51" />
+      <path
+         d="m 1512.08,2649.17 h -5.41 v 2.5 l 2.91,2.5 h 5 l 2.92,-2.5 v -5.42 l -2.92,-2.5 h -5 l -2.91,2.5 v 2.92"
+         style="fill:none;stroke:#ffff00;stroke-width:5.20833;stroke-linecap:butt;stroke-linejoin:round;stroke-miterlimit:10;stroke-dasharray:none;stroke-opacity:1"
+         transform="matrix(0,0.32,0.32,0,0,0)"
+         id="path52" />
+      <path
+         d="m 1484.58,2656.67 -2.08,1.25 -1.25,2.91 v 4.59 l 1.25,2.5 2.5,1.25 h 2.5 l 2.5,-1.25 1.67,-2.5 1.25,2.5 2.91,1.25 h 5.42 l 2.5,-1.25 1.25,-2.5 V 2660 l -1.25,-2.5 -2.08,-1.67 m -10,9.59 V 2660"
+         style="fill:none;stroke:#ffff00;stroke-width:2.08333;stroke-linecap:butt;stroke-linejoin:round;stroke-miterlimit:10;stroke-dasharray:none;stroke-opacity:1"
+         transform="matrix(0,0.32,0.32,0,0,0)"
+         id="path53" />
+      <path
+         d="m 1512.08,1027.92 h -5.41 v 2.5 l 2.91,2.5 h 5 l 2.92,-2.5 V 1025 l -2.92,-2.5 h -5 l -2.91,2.5 v 2.92"
+         style="fill:none;stroke:#00ff00;stroke-width:5.20833;stroke-linecap:butt;stroke-linejoin:round;stroke-miterlimit:10;stroke-dasharray:none;stroke-opacity:1"
+         transform="matrix(0,0.32,0.32,0,0,0)"
+         id="path54" />
+      <path
+         d="M 1481.25,1046.25 H 1505 m 0,-3.33 v 6.66 m -7.92,0 v -15 h -15.83"
+         style="fill:none;stroke:#00ff00;stroke-width:2.08333;stroke-linecap:butt;stroke-linejoin:round;stroke-miterlimit:10;stroke-dasharray:none;stroke-opacity:1"
+         transform="matrix(0,0.32,0.32,0,0,0)"
+         id="path55" />
+      <path
+         d="m 1037.08,2127.5 h -5.41 v 2.5 l 2.5,2.92 h 5.41 l 2.92,-2.92 v -5.42 l -2.92,-2.5 h -5.41 l -2.5,2.5 v 2.92"
+         style="fill:none;stroke:#00ff00;stroke-width:5.20833;stroke-linecap:butt;stroke-linejoin:round;stroke-miterlimit:10;stroke-dasharray:none;stroke-opacity:1"
+         transform="matrix(0,0.32,0.32,0,0,0)"
+         id="path56" />
+      <path
+         d="M 1005.83,2145.83 H 1030 m 0,-3.33 v 6.67 m -7.92,0 v -15 h -16.25"
+         style="fill:none;stroke:#00ff00;stroke-width:2.08333;stroke-linecap:butt;stroke-linejoin:round;stroke-miterlimit:10;stroke-dasharray:none;stroke-opacity:1"
+         transform="matrix(0,0.32,0.32,0,0,0)"
+         id="path57" />
+      <path
+         d="m 1987.08,2127.5 h -5.41 v 2.5 l 2.91,2.92 h 5.42 l 2.5,-2.92 v -5.42 l -2.5,-2.5 h -5.42 l -2.91,2.5 v 2.92"
+         style="fill:none;stroke:#00ff00;stroke-width:5.20833;stroke-linecap:butt;stroke-linejoin:round;stroke-miterlimit:10;stroke-dasharray:none;stroke-opacity:1"
+         transform="matrix(0,0.32,0.32,0,0,0)"
+         id="path58" />
+      <path
+         d="m 1956.25,2145.83 h 24.17 m 0,-3.33 v 6.67 m -8.34,0 v -15 h -15.83"
+         style="fill:none;stroke:#00ff00;stroke-width:2.08333;stroke-linecap:butt;stroke-linejoin:round;stroke-miterlimit:10;stroke-dasharray:none;stroke-opacity:1"
+         transform="matrix(0,0.32,0.32,0,0,0)"
+         id="path59" />
+      <path
+         d="m 1161.25,2500.42 h -5.42 v 2.5 l 2.92,2.91 h 5 l 2.92,-2.91 v -5 l -2.92,-2.92 h -5 l -2.92,2.92 v 2.5"
+         style="fill:none;stroke:#00ff00;stroke-width:5.20833;stroke-linecap:butt;stroke-linejoin:round;stroke-miterlimit:10;stroke-dasharray:none;stroke-opacity:1"
+         transform="matrix(0,0.32,0.32,0,0,0)"
+         id="path60" />
+      <path
+         d="m 1130.42,2518.75 h 23.75 m 0,-3.33 v 6.66 m -7.92,0 v -14.58 h -15.83"
+         style="fill:none;stroke:#00ff00;stroke-width:2.08333;stroke-linecap:butt;stroke-linejoin:round;stroke-miterlimit:10;stroke-dasharray:none;stroke-opacity:1"
+         transform="matrix(0,0.32,0.32,0,0,0)"
+         id="path61" />
+      <path
+         d="m 1862.92,2500.42 h -5.42 v 2.5 l 2.92,2.91 h 5.41 l 2.5,-2.91 v -5 l -2.5,-2.92 h -5.41 l -2.92,2.92 v 2.5"
+         style="fill:none;stroke:#00ff00;stroke-width:5.20833;stroke-linecap:butt;stroke-linejoin:round;stroke-miterlimit:10;stroke-dasharray:none;stroke-opacity:1"
+         transform="matrix(0,0.32,0.32,0,0,0)"
+         id="path62" />
+      <path
+         d="m 1832.08,2518.75 h 24.17 m 0,-3.33 v 6.66 m -8.33,0 v -14.58 h -15.84"
+         style="fill:none;stroke:#00ff00;stroke-width:2.08333;stroke-linecap:butt;stroke-linejoin:round;stroke-miterlimit:10;stroke-dasharray:none;stroke-opacity:1"
+         transform="matrix(0,0.32,0.32,0,0,0)"
+         id="path63" />
+      <path
+         d="m 1437.92,2658.75 h -5 v 2.92 l 2.5,2.5 h 5.41 l 2.5,-2.5 v -5.42 l -2.5,-2.5 h -5.41 l -2.5,2.5 v 2.5"
+         style="fill:none;stroke:#00ff00;stroke-width:5.20833;stroke-linecap:butt;stroke-linejoin:round;stroke-miterlimit:10;stroke-dasharray:none;stroke-opacity:1"
+         transform="matrix(0,0.32,0.32,0,0,0)"
+         id="path64" />
+      <path
+         d="m 1407.08,2677.08 h 24.17 m 0,-3.33 v 6.67 m -7.92,0 v -14.59 h -16.25"
+         style="fill:none;stroke:#00ff00;stroke-width:2.08333;stroke-linecap:butt;stroke-linejoin:round;stroke-miterlimit:10;stroke-dasharray:none;stroke-opacity:1"
+         transform="matrix(0,0.32,0.32,0,0,0)"
+         id="path65" />
+      <path
+         d="m 1586.25,2658.75 h -5.42 v 2.92 l 2.5,2.5 h 5.42 l 2.92,-2.5 v -5.42 l -2.92,-2.5 h -5.42 l -2.5,2.5 v 2.5"
+         style="fill:none;stroke:#00ff00;stroke-width:5.20833;stroke-linecap:butt;stroke-linejoin:round;stroke-miterlimit:10;stroke-dasharray:none;stroke-opacity:1"
+         transform="matrix(0,0.32,0.32,0,0,0)"
+         id="path66" />
+      <path
+         d="m 1555,2677.08 h 24.17 m 0,-3.33 v 6.67 m -7.92,0 v -14.59 H 1555"
+         style="fill:none;stroke:#00ff00;stroke-width:2.08333;stroke-linecap:butt;stroke-linejoin:round;stroke-miterlimit:10;stroke-dasharray:none;stroke-opacity:1"
+         transform="matrix(0,0.32,0.32,0,0,0)"
+         id="path67" />
+      <path
+         d="m 1512.08,2644.17 h -5.41 v 2.5 l 2.91,2.5 h 5 l 2.92,-2.5 v -5.42 l -2.92,-2.5 h -5 l -2.91,2.5 v 2.92"
+         style="fill:none;stroke:#00ff00;stroke-width:5.20833;stroke-linecap:butt;stroke-linejoin:round;stroke-miterlimit:10;stroke-dasharray:none;stroke-opacity:1"
+         transform="matrix(0,0.32,0.32,0,0,0)"
+         id="path68" />
+      <path
+         d="M 1481.25,2662.08 H 1505 m 0,-3.33 v 6.67 m -7.92,0 v -14.59 h -15.83"
+         style="fill:none;stroke:#00ff00;stroke-width:2.08333;stroke-linecap:butt;stroke-linejoin:round;stroke-miterlimit:10;stroke-dasharray:none;stroke-opacity:1"
+         transform="matrix(0,0.32,0.32,0,0,0)"
+         id="path69" />
+      <path
+         d="m 1512.08,879.168 h -5.41 v 2.5 l 2.91,2.914 h 5 l 2.92,-2.914 v -5.418 l -2.92,-2.5 h -5 l -2.91,2.5 v 2.918"
+         style="fill:none;stroke:#00ffff;stroke-width:5.20833;stroke-linecap:butt;stroke-linejoin:round;stroke-miterlimit:10;stroke-dasharray:none;stroke-opacity:1"
+         transform="matrix(0,0.32,0.32,0,0,0)"
+         id="path70" />
+      <path
+         d="m 1481.25,898.75 v -12.918 h 10.42 v 9.586 l 1.25,2.5 2.5,1.664 h 5.83 l 2.5,-1.664 1.25,-2.5 V 890 l -1.25,-2.5 -2.5,-1.668"
+         style="fill:none;stroke:#00ffff;stroke-width:2.08333;stroke-linecap:butt;stroke-linejoin:round;stroke-miterlimit:10;stroke-dasharray:none;stroke-opacity:1"
+         transform="matrix(0,0.32,0.32,0,0,0)"
+         id="path71" />
+      <path
+         d="m 994.582,2078.75 h -5.414 v 2.5 l 2.5,2.5 h 5.414 l 2.918,-2.5 v -5.42 l -2.918,-2.5 h -5.414 l -2.5,2.5 v 2.92"
+         style="fill:none;stroke:#00ffff;stroke-width:5.20833;stroke-linecap:butt;stroke-linejoin:round;stroke-miterlimit:10;stroke-dasharray:none;stroke-opacity:1"
+         transform="matrix(0,0.32,0.32,0,0,0)"
+         id="path72" />
+      <path
+         d="m 963.332,2098.33 v -12.91 h 10.418 v 9.58 l 1.668,2.5 2.5,1.25 h 5.832 l 2.5,-1.25 1.25,-2.5 v -5.42 l -1.25,-2.91 -2.5,-1.25"
+         style="fill:none;stroke:#00ffff;stroke-width:2.08333;stroke-linecap:butt;stroke-linejoin:round;stroke-miterlimit:10;stroke-dasharray:none;stroke-opacity:1"
+         transform="matrix(0,0.32,0.32,0,0,0)"
+         id="path73" />
+      <path
+         d="m 2029.58,2078.75 h -5.41 v 2.5 l 2.91,2.5 h 5.42 l 2.5,-2.5 v -5.42 l -2.5,-2.5 h -5.42 l -2.91,2.5 v 2.92"
+         style="fill:none;stroke:#00ffff;stroke-width:5.20833;stroke-linecap:butt;stroke-linejoin:round;stroke-miterlimit:10;stroke-dasharray:none;stroke-opacity:1"
+         transform="matrix(0,0.32,0.32,0,0,0)"
+         id="path74" />
+      <path
+         d="m 1998.75,2098.33 v -12.91 h 10.42 v 9.58 l 1.25,2.5 2.5,1.25 h 5.83 l 2.5,-1.25 1.67,-2.5 v -5.42 l -1.67,-2.91 -2.5,-1.25"
+         style="fill:none;stroke:#00ffff;stroke-width:2.08333;stroke-linecap:butt;stroke-linejoin:round;stroke-miterlimit:10;stroke-dasharray:none;stroke-opacity:1"
+         transform="matrix(0,0.32,0.32,0,0,0)"
+         id="path75" />
+      <path
+         d="m 1134.17,2487.08 h -5.42 v 2.92 l 2.92,2.5 h 5 l 2.91,-2.5 v -5.42 l -2.91,-2.5 h -5 l -2.92,2.5 v 2.5"
+         style="fill:none;stroke:#00ffff;stroke-width:5.20833;stroke-linecap:butt;stroke-linejoin:round;stroke-miterlimit:10;stroke-dasharray:none;stroke-opacity:1"
+         transform="matrix(0,0.32,0.32,0,0,0)"
+         id="path76" />
+      <path
+         d="m 1103.33,2507.08 v -12.91 h 10 v 9.16 l 1.67,2.92 2.5,1.25 h 5.83 l 2.5,-1.25 1.25,-2.92 v -5 l -1.25,-2.91 -2.5,-1.25"
+         style="fill:none;stroke:#00ffff;stroke-width:2.08333;stroke-linecap:butt;stroke-linejoin:round;stroke-miterlimit:10;stroke-dasharray:none;stroke-opacity:1"
+         transform="matrix(0,0.32,0.32,0,0,0)"
+         id="path77" />
+      <path
+         d="m 1890,2487.08 h -5.42 v 2.92 l 2.92,2.5 h 5.42 l 2.5,-2.5 v -5.42 l -2.5,-2.5 h -5.42 l -2.92,2.5 v 2.5"
+         style="fill:none;stroke:#00ffff;stroke-width:5.20833;stroke-linecap:butt;stroke-linejoin:round;stroke-miterlimit:10;stroke-dasharray:none;stroke-opacity:1"
+         transform="matrix(0,0.32,0.32,0,0,0)"
+         id="path78" />
+      <path
+         d="m 1859.17,2507.08 v -12.91 h 10.41 v 9.16 l 1.25,2.92 2.5,1.25 h 5.84 l 2.5,-1.25 1.66,-2.92 v -5 l -1.66,-2.91 -2.5,-1.25"
+         style="fill:none;stroke:#00ffff;stroke-width:2.08333;stroke-linecap:butt;stroke-linejoin:round;stroke-miterlimit:10;stroke-dasharray:none;stroke-opacity:1"
+         transform="matrix(0,0.32,0.32,0,0,0)"
+         id="path79" />
+      <path
+         d="m 1430,2660 h -5.42 v 2.5 l 2.92,2.5 h 5.42 l 2.5,-2.5 v -5.42 l -2.5,-2.5 h -5.42 l -2.92,2.5 v 2.92"
+         style="fill:none;stroke:#00ffff;stroke-width:5.20833;stroke-linecap:butt;stroke-linejoin:round;stroke-miterlimit:10;stroke-dasharray:none;stroke-opacity:1"
+         transform="matrix(0,0.32,0.32,0,0,0)"
+         id="path80" />
+      <path
+         d="m 1399.17,2679.58 v -12.91 h 10.41 v 9.58 l 1.25,2.5 2.5,1.25 h 5.84 l 2.5,-1.25 1.66,-2.5 v -5.42 l -1.66,-2.5 -2.5,-1.66"
+         style="fill:none;stroke:#00ffff;stroke-width:2.08333;stroke-linecap:butt;stroke-linejoin:round;stroke-miterlimit:10;stroke-dasharray:none;stroke-opacity:1"
+         transform="matrix(0,0.32,0.32,0,0,0)"
+         id="path81" />
+      <path
+         d="m 1594.17,2660 h -5.42 v 2.5 l 2.5,2.5 h 5.42 l 2.91,-2.5 v -5.42 l -2.91,-2.5 h -5.42 l -2.5,2.5 v 2.92"
+         style="fill:none;stroke:#00ffff;stroke-width:5.20833;stroke-linecap:butt;stroke-linejoin:round;stroke-miterlimit:10;stroke-dasharray:none;stroke-opacity:1"
+         transform="matrix(0,0.32,0.32,0,0,0)"
+         id="path82" />
+      <path
+         d="m 1562.92,2679.58 v -12.91 h 10.41 v 9.58 l 1.67,2.5 2.5,1.25 h 5.83 l 2.5,-1.25 1.25,-2.5 v -5.42 l -1.25,-2.5 -2.5,-1.66"
+         style="fill:none;stroke:#00ffff;stroke-width:2.08333;stroke-linecap:butt;stroke-linejoin:round;stroke-miterlimit:10;stroke-dasharray:none;stroke-opacity:1"
+         transform="matrix(0,0.32,0.32,0,0,0)"
+         id="path83" />
+      <path
+         d="m 1512.08,2641.25 h -5.41 v 2.5 l 2.91,2.92 h 5 l 2.92,-2.92 v -5.42 l -2.92,-2.5 h -5 l -2.91,2.5 v 2.92"
+         style="fill:none;stroke:#00ffff;stroke-width:5.20833;stroke-linecap:butt;stroke-linejoin:round;stroke-miterlimit:10;stroke-dasharray:none;stroke-opacity:1"
+         transform="matrix(0,0.32,0.32,0,0,0)"
+         id="path84" />
+      <path
+         d="m 1481.25,2660.83 v -12.91 h 10.42 v 9.58 l 1.25,2.5 2.5,1.67 h 5.83 l 2.5,-1.67 1.25,-2.5 v -5.42 l -1.25,-2.5 -2.5,-1.66"
+         style="fill:none;stroke:#00ffff;stroke-width:2.08333;stroke-linecap:butt;stroke-linejoin:round;stroke-miterlimit:10;stroke-dasharray:none;stroke-opacity:1"
+         transform="matrix(0,0.32,0.32,0,0,0)"
+         id="path85" />
+      <path
+         d="m 1512.08,641.668 h -5.41 v 2.914 l 2.91,2.5 h 5 l 2.92,-2.5 v -5.414 l -2.92,-2.5 h -5 l -2.91,2.5 v 2.5"
+         style="fill:none;stroke:#1e8cff;stroke-width:5.20833;stroke-linecap:butt;stroke-linejoin:round;stroke-miterlimit:10;stroke-dasharray:none;stroke-opacity:1"
+         transform="matrix(0,0.32,0.32,0,0,0)"
+         id="path86" />
+      <path
+         d="m 1484.58,662.082 -2.08,-1.25 -1.25,-2.5 v -5.414 l 1.25,-2.918 2.5,-1.25 h 16.25 l 2.5,1.25 1.25,2.918 v 5.414 l -1.25,2.5 -2.5,1.25 h -5.83 l -2.5,-1.25 -1.25,-2.5 v -5.414 l 1.25,-2.918 2.5,-1.25"
+         style="fill:none;stroke:#1e8cff;stroke-width:2.08333;stroke-linecap:butt;stroke-linejoin:round;stroke-miterlimit:10;stroke-dasharray:none;stroke-opacity:1"
+         transform="matrix(0,0.32,0.32,0,0,0)"
+         id="path87" />
+      <path
+         d="m 925.832,2000.42 h -5.414 v 2.5 l 2.914,2.5 h 5.418 l 2.5,-2.5 v -5.42 l -2.5,-2.5 h -5.418 l -2.914,2.5 v 2.92"
+         style="fill:none;stroke:#1e8cff;stroke-width:5.20833;stroke-linecap:butt;stroke-linejoin:round;stroke-miterlimit:10;stroke-dasharray:none;stroke-opacity:1"
+         transform="matrix(0,0.32,0.32,0,0,0)"
+         id="path88" />
+      <path
+         d="m 898.332,2020.42 -2.082,-1.25 -1.25,-2.5 v -5.42 l 1.25,-2.92 2.5,-1.25 H 915 l 2.5,1.25 1.25,2.92 v 5.42 l -1.25,2.5 -2.5,1.25 h -5.832 l -2.5,-1.25 -1.25,-2.5 v -5.42 l 1.25,-2.92 2.5,-1.25"
+         style="fill:none;stroke:#1e8cff;stroke-width:2.08333;stroke-linecap:butt;stroke-linejoin:round;stroke-miterlimit:10;stroke-dasharray:none;stroke-opacity:1"
+         transform="matrix(0,0.32,0.32,0,0,0)"
+         id="path89" />
+      <path
+         d="m 2098.33,2000.42 h -5.41 v 2.5 l 2.91,2.5 h 5 l 2.92,-2.5 v -5.42 l -2.92,-2.5 h -5 l -2.91,2.5 v 2.92"
+         style="fill:none;stroke:#1e8cff;stroke-width:5.20833;stroke-linecap:butt;stroke-linejoin:round;stroke-miterlimit:10;stroke-dasharray:none;stroke-opacity:1"
+         transform="matrix(0,0.32,0.32,0,0,0)"
+         id="path90" />
+      <path
+         d="m 2070.83,2020.42 -2.08,-1.25 -1.25,-2.5 v -5.42 l 1.25,-2.92 2.5,-1.25 h 16.25 l 2.5,1.25 1.25,2.92 v 5.42 l -1.25,2.5 -2.5,1.25 h -5.83 l -2.5,-1.25 -1.67,-2.5 v -5.42 l 1.67,-2.92 2.5,-1.25"
+         style="fill:none;stroke:#1e8cff;stroke-width:2.08333;stroke-linecap:butt;stroke-linejoin:round;stroke-miterlimit:10;stroke-dasharray:none;stroke-opacity:1"
+         transform="matrix(0,0.32,0.32,0,0,0)"
+         id="path91" />
+      <path
+         d="m 1088.75,2466.25 h -5.42 v 2.92 l 2.92,2.5 h 5.42 l 2.5,-2.5 v -5.42 l -2.5,-2.92 h -5.42 l -2.92,2.92 v 2.5"
+         style="fill:none;stroke:#1e8cff;stroke-width:5.20833;stroke-linecap:butt;stroke-linejoin:round;stroke-miterlimit:10;stroke-dasharray:none;stroke-opacity:1"
+         transform="matrix(0,0.32,0.32,0,0,0)"
+         id="path92" />
+      <path
+         d="m 1061.25,2486.67 -2.08,-1.25 -1.25,-2.92 v -5 l 1.25,-2.92 2.5,-1.25 h 16.25 l 2.5,1.25 1.66,2.92 v 5 l -1.66,2.92 -2.5,1.25 h -5.84 l -2.5,-1.25 -1.25,-2.92 v -5 l 1.25,-2.92 2.5,-1.25"
+         style="fill:none;stroke:#1e8cff;stroke-width:2.08333;stroke-linecap:butt;stroke-linejoin:round;stroke-miterlimit:10;stroke-dasharray:none;stroke-opacity:1"
+         transform="matrix(0,0.32,0.32,0,0,0)"
+         id="path93" />
+      <path
+         d="M 1935.42,2466.25 H 1930 v 2.92 l 2.5,2.5 h 5.42 l 2.91,-2.5 v -5.42 l -2.91,-2.92 h -5.42 l -2.5,2.92 v 2.5"
+         style="fill:none;stroke:#1e8cff;stroke-width:5.20833;stroke-linecap:butt;stroke-linejoin:round;stroke-miterlimit:10;stroke-dasharray:none;stroke-opacity:1"
+         transform="matrix(0,0.32,0.32,0,0,0)"
+         id="path94" />
+      <path
+         d="m 1907.5,2486.67 -1.67,-1.25 -1.66,-2.92 v -5 l 1.66,-2.92 2.5,-1.25 h 16.25 l 2.5,1.25 1.25,2.92 v 5 l -1.25,2.92 -2.5,1.25 h -5.83 l -2.5,-1.25 -1.67,-2.92 v -5 l 1.67,-2.92 2.5,-1.25"
+         style="fill:none;stroke:#1e8cff;stroke-width:2.08333;stroke-linecap:butt;stroke-linejoin:round;stroke-miterlimit:10;stroke-dasharray:none;stroke-opacity:1"
+         transform="matrix(0,0.32,0.32,0,0,0)"
+         id="path95" />
+      <path
+         d="m 1419.17,2659.58 h -5.42 v 2.5 l 2.92,2.92 h 5.41 l 2.5,-2.92 v -5 l -2.5,-2.91 h -5.41 l -2.92,2.91 v 2.5"
+         style="fill:none;stroke:#1e8cff;stroke-width:5.20833;stroke-linecap:butt;stroke-linejoin:round;stroke-miterlimit:10;stroke-dasharray:none;stroke-opacity:1"
+         transform="matrix(0,0.32,0.32,0,0,0)"
+         id="path96" />
+      <path
+         d="m 1391.67,2680 -2.09,-1.25 -1.25,-2.92 v -5.41 l 1.25,-2.5 2.5,-1.25 h 16.25 l 2.5,1.25 1.25,2.5 v 5.41 l -1.25,2.92 -2.5,1.25 h -5.83 l -2.5,-1.25 -1.25,-2.92 v -5.41 l 1.25,-2.5 2.5,-1.25"
+         style="fill:none;stroke:#1e8cff;stroke-width:2.08333;stroke-linecap:butt;stroke-linejoin:round;stroke-miterlimit:10;stroke-dasharray:none;stroke-opacity:1"
+         transform="matrix(0,0.32,0.32,0,0,0)"
+         id="path97" />
+      <path
+         d="m 1605,2659.58 h -5.42 v 2.5 l 2.92,2.92 h 5 l 2.92,-2.92 v -5 l -2.92,-2.91 h -5 l -2.92,2.91 v 2.5"
+         style="fill:none;stroke:#1e8cff;stroke-width:5.20833;stroke-linecap:butt;stroke-linejoin:round;stroke-miterlimit:10;stroke-dasharray:none;stroke-opacity:1"
+         transform="matrix(0,0.32,0.32,0,0,0)"
+         id="path98" />
+      <path
+         d="m 1577.5,2680 -2.08,-1.25 -1.25,-2.92 v -5.41 l 1.25,-2.5 2.5,-1.25 h 16.25 l 2.5,1.25 1.25,2.5 v 5.41 l -1.25,2.92 -2.5,1.25 h -5.84 l -2.5,-1.25 -1.66,-2.92 v -5.41 l 1.66,-2.5 2.5,-1.25"
+         style="fill:none;stroke:#1e8cff;stroke-width:2.08333;stroke-linecap:butt;stroke-linejoin:round;stroke-miterlimit:10;stroke-dasharray:none;stroke-opacity:1"
+         transform="matrix(0,0.32,0.32,0,0,0)"
+         id="path99" />
+      <path
+         d="m 1512.08,2640.42 h -5.41 v 2.91 l 2.91,2.5 h 5 l 2.92,-2.5 v -5.41 l -2.92,-2.92 h -5 l -2.91,2.92 v 2.5"
+         style="fill:none;stroke:#1e8cff;stroke-width:5.20833;stroke-linecap:butt;stroke-linejoin:round;stroke-miterlimit:10;stroke-dasharray:none;stroke-opacity:1"
+         transform="matrix(0,0.32,0.32,0,0,0)"
+         id="path100" />
+      <path
+         d="m 1484.58,2660.83 -2.08,-1.25 -1.25,-2.91 v -5 l 1.25,-2.92 2.5,-1.25 h 16.25 l 2.5,1.25 1.25,2.92 v 5 l -1.25,2.91 -2.5,1.25 h -5.83 l -2.5,-1.25 -1.25,-2.91 v -5 l 1.25,-2.92 2.5,-1.25 M 647.918,358.332 l -2.5,-1.664 -1.668,-3.336 v -6.664 l 1.668,-3.336 3.332,-1.664 h 20 l 3.332,1.664 1.668,3.336 v 6.664 l -1.668,3.336 -3.332,1.664 h -7.082 l -3.336,-1.664 -1.664,-3.336 v -6.664 l 1.664,-3.336 3.336,-1.664 m 8.75,30.832 h 3.332 v 3.332 h -3.332 V 372.5 m -13.336,0 h 3.336 v 3.332 h -3.336 V 372.5 m -9.164,90 -2.5,1.668 -1.668,3.332 v 5.832 l 1.668,3.336 3.332,1.664 h 2.918 l 3.332,-1.664 1.668,-3.336 1.664,3.336 3.75,1.664 h 6.668 l 3.332,-1.664 1.668,-3.336 v -6.664 l -1.668,-3.336 -2.5,-1.664 m -12.914,11.664 v -6.664 m 13.75,25.832 v 3.332 h 3.332 V 492.5 h -3.332 m -13.75,35.832 v -9.164 L 652.5,515 h -3.75 l -3.332,1.668 -1.668,3.75 v 6.664 l 1.668,3.336 3.332,1.664 h 3.75 l 4.168,-3.75 4.164,3.75 h 7.918 l 3.332,-1.664 1.668,-3.336 v -6.664 l -1.668,-3.75 L 668.75,515 h -7.918 l -4.164,4.168 m -8.75,27.082 -4.168,4.168 h 30 m 0,-4.168 v 8.332 m -25,14.168 -3.332,1.668 -1.668,3.332 v 6.668 l 1.668,3.332 3.332,1.668 h 4.168 l 3.332,-1.668 9.168,-13.332 3.332,-1.668 h 5 v 16.668 m -5,143.75 h -20 l -3.332,1.664 -1.668,3.336 v 6.664 l 1.668,3.336 3.332,1.664 h 20 l 3.332,-1.664 1.668,-3.336 v -6.664 l -1.668,-3.336 -3.332,-1.664 M 670.418,760 v 3.332 h 3.332 V 760 h -3.332 m -1.668,22.5 h -20 l -3.332,1.668 -1.668,3.332 v 6.668 l 1.668,3.332 3.332,1.668 h 20 l 3.332,-1.668 1.668,-3.332 V 787.5 l -1.668,-3.332 -3.332,-1.668 m 0,160.418 h -20 l -3.332,1.664 -1.668,3.336 v 6.664 l 1.668,3.336 3.332,1.664 h 20 l 3.332,-1.664 1.668,-3.336 v -6.664 l -1.668,-3.336 -3.332,-1.664 m 1.668,30.832 v 3.332 h 3.332 v -3.332 h -3.332 m -13.75,35.42 V 1000 l -4.168,-3.75 h -3.75 l -3.332,1.668 -1.668,3.332 v 6.67 l 1.668,3.33 3.332,1.67 h 3.75 l 4.168,-3.75 4.164,3.75 h 7.918 l 3.332,-1.67 1.668,-3.33 v -6.67 l -1.668,-3.332 -3.332,-1.668 h -7.918 l -4.164,3.75 m 12.082,22.92 h -20 l -3.332,1.66 -1.668,3.34 v 6.66 l 1.668,3.34 3.332,1.66 h 20 l 3.332,-1.66 1.668,-3.34 v -6.66 l -1.668,-3.34 -3.332,-1.66 m 0,27.08 h -20 l -3.332,1.67 -1.668,3.33 v 6.67 l 1.668,3.33 3.332,1.67 h 20 l 3.332,-1.67 1.668,-3.33 V 1055 l -1.668,-3.33 -3.332,-1.67 m 0,26.67 h -20 l -3.332,1.66 -1.668,3.34 v 6.66 l 1.668,3.34 3.332,1.66 h 20 l 3.332,-1.66 1.668,-3.34 v -6.66 l -1.668,-3.34 -3.332,-1.66 m -20,106.66 -3.332,1.67 -1.668,3.33 v 6.67 l 1.668,3.33 3.332,1.67 h 4.168 l 3.332,-1.67 9.168,-13.33 3.332,-1.67 h 5 V 1200 m -3.332,14.17 v 3.33 h 3.332 v -3.33 h -3.332 m -26.668,38.75 v -15.84 h 12.918 v 11.67 l 1.664,3.33 3.336,1.67 h 7.082 l 3.332,-1.67 1.668,-3.33 v -6.67 l -1.668,-3.33 -3.332,-1.67 m 0,26.67 h -20 l -3.332,1.67 -1.668,3.33 v 6.67 l 1.668,3.33 3.332,1.67 h 20 l 3.332,-1.67 1.668,-3.33 v -6.67 l -1.668,-3.33 -3.332,-1.67 m 0,26.67 h -20 l -3.332,1.66 -1.668,3.34 v 6.66 l 1.668,3.34 3.332,1.66 h 20 l 3.332,-1.66 1.668,-3.34 v -6.66 l -1.668,-3.34 -3.332,-1.66 m 0.832,43.33 2.5,-1.67 1.668,-3.33 v -6.67 l -1.668,-3.33 -3.332,-1.67 h -10 l -3.332,1.67 -1.668,3.33 v 6.67 l 1.668,3.33 3.332,1.67 h 4.582 v -16.67 m -2.914,26.67 v 16.67 m -11.668,10 -3.332,1.66 -1.668,3.34 v 6.66 l 1.668,3.34 3.332,1.66 h 4.168 l 3.332,-1.66 9.168,-13.34 3.332,-1.66 h 5 v 16.66 m -25.832,53.75 -2.5,-1.66 -1.668,-3.34 v -6.66 l 1.668,-3.34 3.332,-1.66 h 20 l 3.332,1.66 1.668,3.34 v 6.66 l -1.668,3.34 -3.332,1.66 h -7.082 l -3.336,-1.66 -1.664,-3.34 v -6.66 l 1.664,-3.34 3.336,-1.66 m 7.082,26.66 h -20 l -3.332,1.67 -1.668,3.33 v 6.67 l 1.668,3.33 3.332,1.67 h 20 l 3.332,-1.67 1.668,-3.33 v -6.67 l -1.668,-3.33 -3.332,-1.67 m 1.668,30.84 v 3.33 h 3.332 v -3.33 h -3.332 m -1.668,22.5 h -20 l -3.332,1.66 -1.668,3.34 v 6.66 l 1.668,3.34 3.332,1.66 h 20 l 3.332,-1.66 1.668,-3.34 v -6.66 l -1.668,-3.34 -3.332,-1.66 m 0,26.66 h -20 l -3.332,1.67 -1.668,3.33 v 6.67 l 1.668,3.33 3.332,1.67 h 20 l 3.332,-1.67 1.668,-3.33 v -6.67 l -1.668,-3.33 -3.332,-1.67 m -20.832,137.92 -4.168,4.17 h 30 m 0,-4.17 v 8.33 m -25.832,30.84 -2.5,-1.67 -1.668,-3.33 v -6.67 l 1.668,-3.33 3.332,-1.67 h 20 l 3.332,1.67 1.668,3.33 v 6.67 l -1.668,3.33 -3.332,1.67 h -7.082 l -3.336,-1.67 -1.664,-3.33 v -6.67 l 1.664,-3.33 3.336,-1.67 m 8.75,30.83 v 3.34 h 3.332 v -3.34 h -3.332 m -13.75,35.84 v -9.17 l -4.168,-4.17 h -3.75 l -3.332,1.67 -1.668,3.75 v 6.67 l 1.668,3.33 3.332,1.67 h 3.75 l 4.168,-3.75 4.164,3.75 h 7.918 l 3.332,-1.67 1.668,-3.33 V 1750 l -1.668,-3.75 -3.332,-1.67 h -7.918 l -4.164,4.17 m 12.082,22.92 h -20 l -3.332,1.66 -1.668,3.34 v 6.66 l 1.668,3.34 3.332,1.66 h 20 l 3.332,-1.66 1.668,-3.34 v -6.66 l -1.668,-3.34 -3.332,-1.66 m -20.832,137.5 -4.168,4.16 h 30 m 0,-4.16 v 8.33 m -3.332,18.75 v 3.33 h 3.332 v -3.33 h -3.332 m -21.668,22.5 -3.332,1.67 -1.668,3.33 v 6.67 l 1.668,3.33 3.332,1.67 h 4.168 l 3.332,-1.67 9.168,-13.33 3.332,-1.67 h 5 v 16.67 m -25,10 -3.332,1.66 -1.668,3.34 v 6.66 l 1.668,3.34 3.332,1.66 h 4.168 l 3.332,-1.66 9.168,-13.34 3.332,-1.66 h 5 v 16.66 m -30,25.84 v -15.84 h 12.918 v 11.67 l 1.664,3.33 3.336,1.67 h 7.082 l 3.332,-1.67 1.668,-3.33 v -6.67 l -1.668,-3.33 -3.332,-1.67 m -20.832,137.92 -4.168,4.17 h 30 m 0,-4.17 v 8.33 m -25.832,30.84 -2.5,-1.67 -1.668,-3.33 v -6.67 l 1.668,-3.33 3.332,-1.67 h 20 l 3.332,1.67 1.668,3.33 v 6.67 l -1.668,3.33 -3.332,1.67 h -7.082 l -3.336,-1.67 -1.664,-3.33 v -6.67 l 1.664,-3.33 3.336,-1.67 m 8.75,30.83 v 3.34 h 3.332 v -3.34 h -3.332 m -22.5,39.17 -2.5,-1.67 -1.668,-3.33 v -6.67 l 1.668,-3.33 3.332,-1.67 h 20 l 3.332,1.67 1.668,3.33 v 6.67 l -1.668,3.33 -3.332,1.67 h -7.082 l -3.336,-1.67 -1.664,-3.33 v -6.67 l 1.664,-3.33 3.336,-1.67 m -13.75,30.84 -4.168,4.16 h 30 m 0,-4.16 v 8.33 m -25.832,125.42 -4.168,4.16 h 30 m 0,-4.16 v 8.33 m -25.832,30.83 -2.5,-1.66 -1.668,-3.34 v -6.66 l 1.668,-3.34 3.332,-1.66 h 20 l 3.332,1.66 1.668,3.34 v 6.66 l -1.668,3.34 -3.332,1.66 h -7.082 l -3.336,-1.66 -1.664,-3.34 v -6.66 l 1.664,-3.34 3.336,-1.66 m 7.082,26.66 h -20 l -3.332,1.67 -1.668,3.33 v 6.67 l 1.668,3.75 3.332,1.67 h 20 l 3.332,-1.67 1.668,-3.75 v -6.67 l -1.668,-3.33 -3.332,-1.67 m 1.668,31.25 v 3.34 h 3.332"
+         style="fill:none;stroke:#1e8cff;stroke-width:2.08333;stroke-linecap:butt;stroke-linejoin:round;stroke-miterlimit:10;stroke-dasharray:none;stroke-opacity:1"
+         transform="matrix(0,0.32,0.32,0,0,0)"
+         id="path101" />
+      <path
+         d="m 673.75,2474.17 v -3.34 h -3.332 m -1.668,22.5 h -20 l -3.332,1.67 -1.668,3.33 v 6.67 l 1.668,3.33 3.332,1.67 h 20 l 3.332,-1.67 1.668,-3.33 v -6.67 l -1.668,-3.33 -3.332,-1.67 m -8.332,133.34 v 17.08 m -12.5,14.17 -4.168,4.16 h 30 m 0,-4.16 v 8.33 m -25.832,30.83 -2.5,-1.66 -1.668,-3.34 v -6.66 l 1.668,-3.34 3.332,-1.66 h 20 l 3.332,1.66 1.668,3.34 v 6.66 l -1.668,3.34 -3.332,1.66 h -7.082 l -3.336,-1.66 -1.664,-3.34 v -6.66 l 1.664,-3.34 3.336,-1.66 m -17.918,42.5 v -15.84 h 12.918 v 11.67 l 1.664,3.33 3.336,1.67 h 7.082 l 3.332,-1.67 1.668,-3.33 v -6.67 l -1.668,-3.33 -3.332,-1.67 m 1.668,30.84 v 3.33 h 3.332 v -3.33 h -3.332 m -1.668,22.5 h -20 l -3.332,1.66 -1.668,3.34 v 6.66 l 1.668,3.34 3.332,1.66 h 20 l 3.332,-1.66 1.668,-3.34 v -6.66 l -1.668,-3.34 -3.332,-1.66 m -20.832,111.25 -4.168,4.16 h 30 m 0,-4.16 v 8.33 m -25.832,18.33 -4.168,4.17 h 30 m 0,-4.17 v 8.34 m -3.332,18.33 v 3.33 h 3.332 V 2925 h -3.332 m -1.668,22.5 h -20 l -3.332,1.67 -1.668,3.33 v 6.67 l 1.668,3.33 3.332,1.67 h 20 l 3.332,-1.67 1.668,-3.33 v -6.67 l -1.668,-3.33 -3.332,-1.67 m 0,26.67 h -20 l -3.332,1.66 -1.668,3.75 v 6.67 l 1.668,3.33 3.332,1.67 h 20 l 3.332,-1.67 1.668,-3.33 v -6.67 l -1.668,-3.75 -3.332,-1.66"
+         style="fill:none;stroke:#1e8cff;stroke-width:2.08333;stroke-linecap:butt;stroke-linejoin:round;stroke-miterlimit:10;stroke-dasharray:none;stroke-opacity:1"
+         transform="matrix(0,0.32,0.32,0,0,0)"
+         id="path102" />
+      <path
+         d="M 577.082,357.5 V 341.668 H 590 v 11.664 l 1.668,3.336 3.332,1.664 h 7.082 l 3.336,-1.664 1.664,-3.336 v -6.664 l -1.664,-3.336 -3.336,-1.664 m 1.668,30.832 h 3.332 v 3.332 H 603.75 V 372.5 m -13.332,0 h 3.332 v 3.332 h -3.332 V 372.5 m -9.168,90 -2.5,1.668 -1.668,3.332 v 5.832 l 1.668,3.336 3.332,1.664 H 585 l 3.332,-1.664 1.668,-3.336 1.668,3.336 3.75,1.664 h 6.664 l 3.336,-1.664 1.664,-3.336 v -6.664 l -1.664,-3.336 -2.5,-1.664 M 590,473.332 v -6.664 m 13.75,25.832 v 3.332 h 3.332 V 492.5 H 603.75 M 590,528.332 v -9.164 L 585.832,515 h -3.75 l -3.332,1.668 -1.668,3.75 v 6.664 l 1.668,3.336 3.332,1.664 h 3.75 l 4.168,-3.75 4.168,3.75 h 7.914 l 3.336,-1.664 1.664,-3.336 v -6.664 l -1.664,-3.75 -3.336,-1.668 h -7.914 L 590,519.168 M 590,555 v -9.168 l -4.168,-3.75 h -3.75 l -3.332,1.668 -1.668,3.332 v 6.668 l 1.668,3.332 3.332,1.668 h 3.75 L 590,555 l 4.168,3.75 h 7.914 l 3.336,-1.668 1.664,-3.332 v -6.668 l -1.664,-3.332 -3.336,-1.668 h -7.914 l -4.168,3.75 m 12.918,22.918 2.5,1.668 1.664,3.332 v 6.668 l -1.664,3.332 -3.336,1.668 h -20 l -3.332,-1.668 -1.668,-3.332 v -6.668 l 1.668,-3.332 3.332,-1.668 h 7.086 l 3.332,1.668 1.668,3.332 v 6.668 l -1.668,3.332 -3.332,1.668 m 12.914,143.75 h -20 l -3.332,1.664 -1.668,3.336 v 6.664 l 1.668,3.336 3.332,1.664 h 20 l 3.336,-1.664 1.664,-3.336 v -6.664 l -1.664,-3.336 -3.336,-1.664 M 603.75,760 v 3.332 h 3.332 V 760 h -3.332 m -1.668,22.5 h -20 l -3.332,1.668 -1.668,3.332 v 6.668 l 1.668,3.332 3.332,1.668 h 20 l 3.336,-1.668 1.664,-3.332 V 787.5 l -1.664,-3.332 -3.336,-1.668 m 0,160.418 h -20 l -3.332,1.664 -1.668,3.336 v 6.664 l 1.668,3.336 3.332,1.664 h 20 l 3.336,-1.664 1.664,-3.336 v -6.664 l -1.664,-3.336 -3.336,-1.664 m 1.668,30.832 v 3.332 h 3.332 V 973.75 H 603.75 M 590,1009.17 V 1000 l -4.168,-3.75 h -3.75 l -3.332,1.668 -1.668,3.332 v 6.67 l 1.668,3.33 3.332,1.67 h 3.75 l 4.168,-3.75 4.168,3.75 h 7.914 l 3.336,-1.67 1.664,-3.33 v -6.67 l -1.664,-3.332 -3.336,-1.668 h -7.914 L 590,1000 m 12.082,22.92 h -20 l -3.332,1.66 -1.668,3.34 v 6.66 l 1.668,3.34 3.332,1.66 h 20 l 3.336,-1.66 1.664,-3.34 v -6.66 l -1.664,-3.34 -3.336,-1.66 m 0,27.08 h -20 l -3.332,1.67 -1.668,3.33 v 6.67 l 1.668,3.33 3.332,1.67 h 20 l 3.336,-1.67 1.664,-3.33 V 1055 l -1.664,-3.33 -3.336,-1.67 m 0,26.67 h -20 l -3.332,1.66 -1.668,3.34 v 6.66 l 1.668,3.34 3.332,1.66 h 20 l 3.336,-1.66 1.664,-3.34 v -6.66 l -1.664,-3.34 -3.336,-1.66 m -20,106.66 -3.332,1.67 -1.668,3.33 v 6.67 l 1.668,3.33 3.332,1.67 h 4.168 l 3.332,-1.67 9.168,-13.33 3.332,-1.67 h 5 V 1200 m -3.332,14.17 v 3.33 h 3.332 v -3.33 h -3.332 m -26.668,38.75 v -15.84 H 590 v 11.67 l 1.668,3.33 3.332,1.67 h 7.082 l 3.336,-1.67 1.664,-3.33 v -6.67 l -1.664,-3.33 -3.336,-1.67 m 0,26.67 h -20 l -3.332,1.67 -1.668,3.33 v 6.67 l 1.668,3.33 3.332,1.67 h 20 l 3.336,-1.67 1.664,-3.33 v -6.67 l -1.664,-3.33 -3.336,-1.67 m 0,26.67 h -20 l -3.332,1.66 -1.668,3.34 v 6.66 l 1.668,3.34 3.332,1.66 h 20 l 3.336,-1.66 1.664,-3.34 v -6.66 l -1.664,-3.34 -3.336,-1.66 m 0.836,43.33 2.5,-1.67 1.664,-3.33 v -6.67 l -1.664,-3.33 -3.336,-1.67 h -10 l -3.332,1.67 -1.668,3.33 v 6.67 l 1.668,3.33 3.332,1.67 h 4.586 v -16.67 m -2.918,26.67 v 16.67 m -11.668,10 -3.332,1.66 -1.668,3.34 v 6.66 l 1.668,3.34 3.332,1.66 h 4.168 l 3.332,-1.66 9.168,-13.34 3.332,-1.66 h 5 v 16.66 m -30,52.92 v -15.83 H 590 v 11.66 l 1.668,3.34 3.332,1.66 h 7.082 l 3.336,-1.66 1.664,-3.34 v -6.66 l -1.664,-3.34 -3.336,-1.66 m 0,26.66 h -20 l -3.332,1.67 -1.668,3.33 v 6.67 l 1.668,3.33 3.332,1.67 h 20 l 3.336,-1.67 1.664,-3.33 v -6.67 l -1.664,-3.33 -3.336,-1.67 m 1.668,30.84 v 3.33 h 3.332 v -3.33 h -3.332 m -1.668,22.5 h -20 l -3.332,1.66 -1.668,3.34 v 6.66 l 1.668,3.34 3.332,1.66 h 20 l 3.336,-1.66 1.664,-3.34 v -6.66 l -1.664,-3.34 -3.336,-1.66 m 0,26.66 h -20 l -3.332,1.67 -1.668,3.33 v 6.67 l 1.668,3.33 3.332,1.67 h 20 l 3.336,-1.67 1.664,-3.33 v -6.67 l -1.664,-3.33 -3.336,-1.67 m -20.832,137.92 -4.168,4.17 h 30 m 0,-4.17 v 8.33 m -30,28.34 h 30 m 0,-4.17 v 8.33 m -10,0 v -18.33 h -20 m 26.668,30.83 v 3.34 h 3.332 v -3.34 H 603.75 M 590,1757.92 v -9.17 l -4.168,-4.17 h -3.75 l -3.332,1.67 -1.668,3.75 v 6.67 l 1.668,3.33 3.332,1.67 h 3.75 l 4.168,-3.75 4.168,3.75 h 7.914 l 3.336,-1.67 1.664,-3.33 V 1750 l -1.664,-3.75 -3.336,-1.67 h -7.914 l -4.168,4.17 m -7.918,22.92 -3.332,1.66 -1.668,3.34 v 6.66 l 1.668,3.34 3.332,1.66 h 4.168 l 3.332,-1.66 9.168,-13.34 3.332,-1.66 h 5 v 16.66 m -25.832,120.84 -4.168,4.16 h 30 m 0,-4.16 v 8.33 m -3.332,18.75 v 3.33 h 3.332 v -3.33 h -3.332 m -21.668,22.5 -3.332,1.67 -1.668,3.33 v 6.67 l 1.668,3.33 3.332,1.67 h 4.168 l 3.332,-1.67 9.168,-13.33 3.332,-1.67 h 5 v 16.67 m -25,10 -3.332,1.66 -1.668,3.34 v 6.66 l 1.668,3.34 3.332,1.66 h 4.168 l 3.332,-1.66 9.168,-13.34 3.332,-1.66 h 5 v 16.66 m -30,25.84 v -15.84 H 590 v 11.67 l 1.668,3.33 3.332,1.67 h 7.082 l 3.336,-1.67 1.664,-3.33 v -6.67 l -1.664,-3.33 -3.336,-1.67 M 581.25,2150 l -4.168,4.17 h 30 m 0,-4.17 v 8.33 M 590,2185.42 v -9.17 l -4.168,-3.75 h -3.75 l -3.332,1.67 -1.668,3.33 v 6.67 l 1.668,3.33 3.332,1.67 h 3.75 l 4.168,-3.75 4.168,3.75 h 7.914 l 3.336,-1.67 1.664,-3.33 v -6.67 l -1.664,-3.33 -3.336,-1.67 h -7.914 l -4.168,3.75 m 13.75,27.08 v 3.34 h 3.332 v -3.34 h -3.332 m -26.668,22.5 v 16.67 h 3.75 l 21.25,-10 h 5 M 590,2265.42 v -9.17 l -4.168,-3.75 h -3.75 l -3.332,1.67 -1.668,3.33 v 6.67 l 1.668,3.33 3.332,1.67 h 3.75 l 4.168,-3.75 4.168,3.75 h 7.914 l 3.336,-1.67 1.664,-3.33 v -6.67 l -1.664,-3.33 -3.336,-1.67 h -7.914 l -4.168,3.75 m -8.75,134.17 -4.168,4.16 h 30 m 0,-4.16 v 8.33 m -25.832,30.83 -2.5,-1.66 -1.668,-3.34 v -6.66 l 1.668,-3.34 3.332,-1.66 h 20 l 3.336,1.66 1.664,3.34 v 6.66 l -1.664,3.34 -3.336,1.66 H 595 l -3.332,-1.66 -1.668,-3.34 v -6.66 l 1.668,-3.34 3.332,-1.66 m 7.082,26.66 h -20 l -3.332,1.67 -1.668,3.33 v 6.67 l 1.668,3.75 3.332,1.67 h 20 l 3.336,-1.67 1.664,-3.75 v -6.67 l -1.664,-3.33 -3.336,-1.67 m 1.668,31.25 v 3.34 h 3.332 v -3.34 h -3.332 m -1.668,22.5 h -20 l -3.332,1.67 -1.668,3.33 v 6.67 l 1.668,3.33 3.332,1.67 h 20 l 3.336,-1.67 1.664,-3.33 v -6.67 l -1.664,-3.33 -3.336,-1.67 m -8.332,133.34 v 17.08 m -12.5,14.17 -4.168,4.16"
+         style="fill:none;stroke:#00ffff;stroke-width:2.08333;stroke-linecap:butt;stroke-linejoin:round;stroke-miterlimit:10;stroke-dasharray:none;stroke-opacity:1"
+         transform="matrix(0,0.32,0.32,0,0,0)"
+         id="path103" />
+      <path
+         d="m 577.082,2662.08 h 30 m 0,-4.16 v 8.33 m -25.832,30.83 -2.5,-1.66 -1.668,-3.34 v -6.66 l 1.668,-3.34 3.332,-1.66 h 20 l 3.336,1.66 1.664,3.34 v 6.66 l -1.664,3.34 -3.336,1.66 H 595 l -3.332,-1.66 -1.668,-3.34 v -6.66 l 1.668,-3.34 3.332,-1.66 m -17.918,42.5 v -15.84 H 590 v 11.67 l 1.668,3.33 3.332,1.67 h 7.082 l 3.336,-1.67 1.664,-3.33 v -6.67 l -1.664,-3.33 -3.336,-1.67 m 1.668,30.84 v 3.33 h 3.332 v -3.33 h -3.332 m -1.668,22.5 h -20 l -3.332,1.66 -1.668,3.34 v 6.66 l 1.668,3.34 3.332,1.66 h 20 l 3.336,-1.66 1.664,-3.34 v -6.66 l -1.664,-3.34 -3.336,-1.66 m -20.832,111.25 -4.168,4.16 h 30 m 0,-4.16 v 8.33 m -25.832,18.33 -4.168,4.17 h 30 m 0,-4.17 v 8.34 M 603.75,2925 v 3.33 h 3.332 V 2925 h -3.332 m -1.668,22.5 h -20 l -3.332,1.67 -1.668,3.33 v 6.67 l 1.668,3.33 3.332,1.67 h 20 l 3.336,-1.67 1.664,-3.33 v -6.67 l -1.664,-3.33 -3.336,-1.67 m 0,26.67 h -20 l -3.332,1.66 -1.668,3.75 v 6.67 l 1.668,3.33 3.332,1.67 h 20 l 3.336,-1.67 1.664,-3.33 v -6.67 l -1.664,-3.75 -3.336,-1.66"
+         style="fill:none;stroke:#00ffff;stroke-width:2.08333;stroke-linecap:butt;stroke-linejoin:round;stroke-miterlimit:10;stroke-dasharray:none;stroke-opacity:1"
+         transform="matrix(0,0.32,0.32,0,0,0)"
+         id="path104" />
+      <path
+         d="m 510,355.832 h 30.418 m 0,-4.164 V 360 M 530,360 v -18.332 h -20 m 26.668,30.832 h 3.75 v 3.332 h -3.75 V 372.5 m -13.336,0 h 3.336 v 3.332 h -3.336 V 372.5 m -9.164,90 -2.5,1.668 L 510,467.5 v 5.832 l 1.668,3.336 3.332,1.664 h 2.918 l 3.332,-1.664 1.668,-3.336 1.664,3.336 3.75,1.664 H 535 l 3.332,-1.664 2.086,-3.336 v -6.664 l -2.086,-3.336 -2.5,-1.664 m -12.914,11.664 v -6.664 m 13.75,25.832 v 3.332 h 3.75 V 492.5 h -3.75 m -0.836,22.5 2.5,1.668 2.086,3.75 v 6.664 l -2.086,3.336 -3.332,1.664 h -20 l -3.332,-1.664 -1.668,-3.336 v -6.664 l 1.668,-3.75 L 515,515 h 7.082 l 3.336,1.668 1.664,3.75 v 6.664 l -1.664,3.336 -3.336,1.664 m -7.914,26.668 -2.5,-1.668 L 510,553.75 v -6.668 l 1.668,-3.332 3.332,-1.668 h 20 l 3.332,1.668 2.086,3.332 v 6.668 l -2.086,3.332 -3.332,1.668 h -7.082 l -3.336,-1.668 -1.664,-3.332 v -6.668 l 1.664,-3.332 3.336,-1.668 M 510,584.582 V 568.75 h 12.918 v 11.668 l 1.664,3.332 3.336,1.668 H 535 l 3.332,-1.668 2.086,-3.332 V 573.75 L 538.332,570.418 535,568.75 m 0,160.418 h -20 l -3.332,1.664 -1.668,3.336 v 6.664 l 1.668,3.336 3.332,1.664 h 20 l 3.332,-1.664 2.086,-3.336 v -6.664 L 538.332,730.832 535,729.168 M 536.668,760 v 3.332 h 3.75 V 760 h -3.75 M 535,782.5 h -20 l -3.332,1.668 L 510,787.5 v 6.668 l 1.668,3.332 3.332,1.668 h 20 l 3.332,-1.668 2.086,-3.332 V 787.5 L 538.332,784.168 535,782.5 m 0,160.418 h -20 l -3.332,1.664 -1.668,3.336 v 6.664 l 1.668,3.336 3.332,1.664 h 20 l 3.332,-1.664 2.086,-3.336 v -6.664 l -2.086,-3.336 -3.332,-1.664 m 1.668,30.832 v 3.332 h 3.75 v -3.332 h -3.75 m -13.75,35.42 V 1000 l -4.168,-3.75 H 515 l -3.332,1.668 -1.668,3.332 v 6.67 l 1.668,3.33 3.332,1.67 h 3.75 l 4.168,-3.75 4.164,3.75 H 535 l 3.332,-1.67 2.086,-3.33 v -6.67 L 538.332,997.918 535,996.25 h -7.918 l -4.164,3.75 M 535,1022.92 h -20 l -3.332,1.66 -1.668,3.34 v 6.66 l 1.668,3.34 3.332,1.66 h 20 l 3.332,-1.66 2.086,-3.34 v -6.66 l -2.086,-3.34 -3.332,-1.66 m 0,27.08 h -20 l -3.332,1.67 L 510,1055 v 6.67 l 1.668,3.33 3.332,1.67 h 20 l 3.332,-1.67 2.086,-3.33 V 1055 l -2.086,-3.33 L 535,1050 m 0,26.67 h -20 l -3.332,1.66 -1.668,3.34 v 6.66 l 1.668,3.34 3.332,1.66 h 20 l 3.332,-1.66 2.086,-3.34 v -6.66 l -2.086,-3.34 -3.332,-1.66 m -20,106.66 -3.332,1.67 -1.668,3.33 v 6.67 l 1.668,3.33 3.332,1.67 h 4.168 l 3.332,-1.67 9.168,-13.33 3.332,-1.67 h 5.418 V 1200 m -3.75,14.17 v 3.33 h 3.75 v -3.33 h -3.75 M 510,1252.92 v -15.84 h 12.918 v 11.67 l 1.664,3.33 3.336,1.67 H 535 l 3.332,-1.67 2.086,-3.33 v -6.67 l -2.086,-3.33 -3.332,-1.67 m 0,26.67 h -20 l -3.332,1.67 -1.668,3.33 v 6.67 l 1.668,3.33 3.332,1.67 h 20 l 3.332,-1.67 2.086,-3.33 v -6.67 l -2.086,-3.33 -3.332,-1.67 m 0,26.67 h -20 l -3.332,1.66 -1.668,3.34 v 6.66 l 1.668,3.34 3.332,1.66 h 20 l 3.332,-1.66 2.086,-3.34 v -6.66 l -2.086,-3.34 -3.332,-1.66 m 0.832,43.33 2.5,-1.67 2.086,-3.33 v -6.67 l -2.086,-3.33 -3.332,-1.67 h -10 l -3.332,1.67 -1.668,3.33 v 6.67 l 1.668,3.33 3.332,1.67 h 4.582 v -16.67 m -2.914,26.67 v 16.67 m -11.668,10 -3.332,1.66 -1.668,3.34 v 6.66 l 1.668,3.34 3.332,1.66 h 4.168 l 3.332,-1.66 9.168,-13.34 3.332,-1.66 h 5.418 v 16.66 M 510,1438.33 h 30.418 m 0,-4.16 v 8.33 m -10.418,0 v -18.33 h -20 m 25,26.66 h -20 l -3.332,1.67 -1.668,3.33 v 6.67 l 1.668,3.33 3.332,1.67 h 20 l 3.332,-1.67 2.086,-3.33 v -6.67 l -2.086,-3.33 -3.332,-1.67 m 1.668,30.84 v 3.33 h 3.75 v -3.33 h -3.75 m -1.668,22.5 h -20 l -3.332,1.66 -1.668,3.34 v 6.66 l 1.668,3.34 3.332,1.66 h 20 l 3.332,-1.66 2.086,-3.34 v -6.66 l -2.086,-3.34 -3.332,-1.66 m 0,26.66 h -20 l -3.332,1.67 -1.668,3.33 v 6.67 l 1.668,3.33 3.332,1.67 h 20 l 3.332,-1.67 2.086,-3.33 v -6.67 l -2.086,-3.33 -3.332,-1.67 m -20.832,137.92 -4.168,4.17 h 30.418 m 0,-4.17 v 8.33 m -26.25,15 -2.5,1.67 -1.668,3.33 v 5.84 l 1.668,3.33 3.332,1.67 h 2.918 l 3.332,-1.67 1.668,-3.33 1.664,3.33 3.75,1.67 H 535 l 3.332,-1.67 2.086,-3.33 v -6.67 l -2.086,-3.33 -2.5,-1.67 m -12.914,11.67 v -6.67 m 13.75,25.83 v 3.34 h 3.75 v -3.34 h -3.75 M 510,1760.83 v -16.25 h 12.918 v 12.09 l 1.664,3.33 3.336,1.67 H 535 l 3.332,-1.67 2.086,-3.33 V 1750 l -2.086,-3.75 -3.332,-1.67 m -25,27.09 v 16.66 h 3.75 l 21.25,-10 h 5.418 m -26.25,130.84 -4.168,4.16 h 30.418 m 0,-4.16 v 8.33 m -3.75,18.75 v 3.33 h 3.75 v -3.33 h -3.75 m -21.668,22.5 -3.332,1.67 -1.668,3.33 v 6.67 l 1.668,3.33 3.332,1.67 h 4.168 l 3.332,-1.67 9.168,-13.33 3.332,-1.67 h 5.418 v 16.67 m -25.418,10 -3.332,1.66 -1.668,3.34 v 6.66 l 1.668,3.34 3.332,1.66 h 4.168 l 3.332,-1.66 9.168,-13.34 3.332,-1.66 h 5.418 v 16.66 M 510,2027.92 v -15.84 h 12.918 v 11.67 l 1.664,3.33 3.336,1.67 H 535 l 3.332,-1.67 2.086,-3.33 v -6.67 l -2.086,-3.33 -3.332,-1.67 m -20,133.75 -3.332,1.67 -1.668,3.33 v 6.67 l 1.668,3.33 3.332,1.67 h 4.168 l 3.332,-1.67 9.168,-13.33 3.332,-1.67 h 5.418 v 16.67 m -25.418,10 -3.332,1.67 -1.668,3.33 v 6.67 l 1.668,3.33 3.332,1.67 h 4.168 l 3.332,-1.67 9.168,-13.33 3.332,-1.67 h 5.418 v 16.67 m -3.75,14.16 v 3.34 h 3.75 v -3.34 h -3.75 m -22.5,23.34 -2.5,1.66 -1.668,3.34 v 5.83 l 1.668,3.33 3.332,1.67 h 2.918 l 3.332,-1.67 1.668,-3.33 1.664,3.33 3.75,1.67 H 535 l 3.332,-1.67 2.086,-3.33 v -6.67 l -2.086,-3.33 -2.5,-1.67 m -12.914,11.67 v -6.67 m 0,34.59 v -9.17 l -4.168,-3.75 H 515 l -3.332,1.67 -1.668,3.33 v 6.67 l 1.668,3.33 3.332,1.67 h 3.75 l 4.168,-3.75 4.164,3.75 H 535 l 3.332,-1.67 2.086,-3.33 v -6.67 l -2.086,-3.33 -3.332,-1.67 h -7.918 l -4.164,3.75 m -8.75,134.17 -4.168,4.16 h 30.418 m 0,-4.16 v 8.33 m -26.25,30.83 -2.5,-1.66 -1.668,-3.34 v -6.66 l 1.668,-3.34 3.332,-1.66 h 20 l 3.332,1.66 2.086,3.34 v 6.66 l -2.086,3.34 -3.332,1.66 h -7.082 l -3.336,-1.66 -1.664,-3.34 v -6.66 l 1.664,-3.34 3.336,-1.66 m 7.082,26.66 h -20 l -3.332,1.67 -1.668,3.33 v 6.67 l 1.668,3.75 3.332,1.67 h 20 l 3.332,-1.67 2.086,-3.75 v -6.67 l -2.086,-3.33 -3.332,-1.67 m 1.668,31.25 v 3.34 h 3.75 v -3.34 h -3.75 m -1.668,22.5 h -20 l -3.332,1.67 -1.668,3.33 v 6.67 l 1.668,3.33 3.332,1.67 h 20 l 3.332,-1.67 2.086,-3.33 v -6.67 L 538.332,2495 535,2493.33 m -8.332,133.34 v 17.08 m -12.5,14.17 -4.168,4.16 h 30.418 m 0,-4.16 v 8.33 m -26.25,30.83 -2.5,-1.66 -1.668,-3.34 v -6.66 l 1.668,-3.34 3.332,-1.66 h 20 l 3.332,1.66 2.086,3.34 v 6.66 l -2.086,3.34 -3.332,1.66"
+         style="fill:none;stroke:#00ff00;stroke-width:2.08333;stroke-linecap:butt;stroke-linejoin:round;stroke-miterlimit:10;stroke-dasharray:none;stroke-opacity:1"
+         transform="matrix(0,0.32,0.32,0,0,0)"
+         id="path105" />
+      <path
+         d="m 535,2697.08 h -7.082 l -3.336,-1.66 -1.664,-3.34 v -6.66 l 1.664,-3.34 3.336,-1.66 M 510,2722.92 v -15.84 h 12.918 v 11.67 l 1.664,3.33 3.336,1.67 H 535 l 3.332,-1.67 2.086,-3.33 v -6.67 l -2.086,-3.33 -3.332,-1.67 m 1.668,30.84 v 3.33 h 3.75 v -3.33 h -3.75 m -1.668,22.5 h -20 l -3.332,1.66 -1.668,3.34 v 6.66 l 1.668,3.34 3.332,1.66 h 20 l 3.332,-1.66 2.086,-3.34 v -6.66 l -2.086,-3.34 -3.332,-1.66 m -20.832,111.25 -4.168,4.16 h 30.418 m 0,-4.16 v 8.33 m -26.25,18.33 -4.168,4.17 h 30.418 m 0,-4.17 v 8.34 m -3.75,18.33 v 3.33 h 3.75 V 2925 h -3.75 M 535,2947.5 h -20 l -3.332,1.67 -1.668,3.33 v 6.67 l 1.668,3.33 3.332,1.67 h 20 l 3.332,-1.67 2.086,-3.33 v -6.67 l -2.086,-3.33 -3.332,-1.67 m 0,26.67 h -20 l -3.332,1.66 -1.668,3.75 v 6.67 l 1.668,3.33 3.332,1.67 h 20 l 3.332,-1.67 2.086,-3.33 v -6.67 l -2.086,-3.75 -3.332,-1.66"
+         style="fill:none;stroke:#00ff00;stroke-width:2.08333;stroke-linecap:butt;stroke-linejoin:round;stroke-miterlimit:10;stroke-dasharray:none;stroke-opacity:1"
+         transform="matrix(0,0.32,0.32,0,0,0)"
+         id="path106" />
+      <path
+         d="m 447.5,342.5 -2.5,1.668 -1.668,3.332 v 5.832 l 1.668,3.336 3.332,1.664 h 2.918 l 3.332,-1.664 1.668,-3.336 1.668,3.336 3.75,1.664 h 6.664 l 3.336,-1.664 1.664,-3.336 v -6.664 l -1.664,-3.336 -2.5,-1.664 m -12.918,11.664 v -6.664 M 470,372.5 h 3.332 v 3.332 H 470 V 372.5 m -13.332,0 H 460 v 3.332 h -3.332 V 372.5 m -13.336,103.332 h 30 m 0,-4.164 V 480 m -10,0 v -18.332 h -20 M 470,492.5 v 3.332 h 3.332 V 492.5 H 470 m -1.668,22.5 h -20 l -3.332,1.668 -1.668,3.75 v 6.664 l 1.668,3.336 3.332,1.664 h 20 l 3.336,-1.664 1.664,-3.336 v -6.664 l -1.664,-3.75 -3.336,-1.668 m -20,27.082 -3.332,1.668 -1.668,3.332 v 6.668 l 1.668,3.332 3.332,1.668 h 4.168 l 3.332,-1.668 9.168,-13.332 3.332,-1.668 h 5 v 16.668 m -4.164,10 2.5,1.668 1.664,3.332 v 6.668 l -1.664,3.332 -3.336,1.668 h -20 L 445,583.75 l -1.668,-3.332 v -6.668 l 1.668,-3.332 3.332,-1.668 h 7.086 l 3.332,1.668 1.668,3.332 v 6.668 l -1.668,3.332 -3.332,1.668 m 12.914,143.75 h -20 l -3.332,1.664 -1.668,3.336 v 6.664 l 1.668,3.336 3.332,1.664 h 20 l 3.336,-1.664 1.664,-3.336 v -6.664 l -1.664,-3.336 -3.336,-1.664 M 470,760 v 3.332 h 3.332 V 760 H 470 m -1.668,22.5 h -20 l -3.332,1.668 -1.668,3.332 v 6.668 l 1.668,3.332 3.332,1.668 h 20 l 3.336,-1.668 1.664,-3.332 V 787.5 l -1.664,-3.332 -3.336,-1.668 m 0,160.418 h -20 l -3.332,1.664 -1.668,3.336 v 6.664 l 1.668,3.336 3.332,1.664 h 20 l 3.336,-1.664 1.664,-3.336 v -6.664 l -1.664,-3.336 -3.336,-1.664 M 470,973.75 v 3.332 h 3.332 V 973.75 H 470 m -13.75,35.42 V 1000 l -4.168,-3.75 h -3.75 l -3.332,1.668 -1.668,3.332 v 6.67 l 1.668,3.33 3.332,1.67 h 3.75 l 4.168,-3.75 4.168,3.75 h 7.914 l 3.336,-1.67 1.664,-3.33 v -6.67 l -1.664,-3.332 -3.336,-1.668 h -7.914 l -4.168,3.75 m 12.082,22.92 h -20 l -3.332,1.66 -1.668,3.34 v 6.66 l 1.668,3.34 3.332,1.66 h 20 l 3.336,-1.66 1.664,-3.34 v -6.66 l -1.664,-3.34 -3.336,-1.66 m 0,27.08 h -20 l -3.332,1.67 -1.668,3.33 v 6.67 l 1.668,3.33 3.332,1.67 h 20 l 3.336,-1.67 1.664,-3.33 V 1055 l -1.664,-3.33 -3.336,-1.67 m 0,26.67 h -20 l -3.332,1.66 -1.668,3.34 v 6.66 l 1.668,3.34 3.332,1.66 h 20 l 3.336,-1.66 1.664,-3.34 v -6.66 l -1.664,-3.34 -3.336,-1.66 m -20,106.66 -3.332,1.67 -1.668,3.33 v 6.67 l 1.668,3.33 3.332,1.67 h 4.168 l 3.332,-1.67 9.168,-13.33 3.332,-1.67 h 5 V 1200 M 470,1214.17 v 3.33 h 3.332 v -3.33 H 470 m -26.668,38.75 v -15.84 h 12.918 v 11.67 l 1.668,3.33 3.332,1.67 h 7.082 l 3.336,-1.67 1.664,-3.33 v -6.67 l -1.664,-3.33 -3.336,-1.67 m 0,26.67 h -20 l -3.332,1.67 -1.668,3.33 v 6.67 l 1.668,3.33 3.332,1.67 h 20 l 3.336,-1.67 1.664,-3.33 v -6.67 l -1.664,-3.33 -3.336,-1.67 m 0,26.67 h -20 l -3.332,1.66 -1.668,3.34 v 6.66 l 1.668,3.34 3.332,1.66 h 20 l 3.336,-1.66 1.664,-3.34 v -6.66 l -1.664,-3.34 -3.336,-1.66 m 0.836,43.33 2.5,-1.67 1.664,-3.33 v -6.67 l -1.664,-3.33 -3.336,-1.67 h -10 l -3.332,1.67 -1.668,3.33 v 6.67 l 1.668,3.33 3.332,1.67 h 4.586 v -16.67 M 460,1343.75 v 16.67 m -11.668,10 -3.332,1.66 -1.668,3.34 v 6.66 l 1.668,3.34 3.332,1.66 h 4.168 l 3.332,-1.66 9.168,-13.34 3.332,-1.66 h 5 v 16.66 M 447.5,1425 l -2.5,1.67 -1.668,3.33 v 5.83 l 1.668,3.34 3.332,1.66 h 2.918 l 3.332,-1.66 1.668,-3.34 1.668,3.34 3.75,1.66 h 6.664 l 3.336,-1.66 1.664,-3.34 v -6.66 l -1.664,-3.34 -2.5,-1.66 m -12.918,11.66 v -6.66 m 12.082,21.66 h -20 l -3.332,1.67 -1.668,3.33 v 6.67 l 1.668,3.33 3.332,1.67 h 20 l 3.336,-1.67 1.664,-3.33 v -6.67 l -1.664,-3.33 -3.336,-1.67 m 1.668,30.84 v 3.33 h 3.332 v -3.33 H 470 m -1.668,22.5 h -20 l -3.332,1.66 -1.668,3.34 v 6.66 l 1.668,3.34 3.332,1.66 h 20 l 3.336,-1.66 1.664,-3.34 v -6.66 l -1.664,-3.34 -3.336,-1.66 m 0,26.66 h -20 l -3.332,1.67 -1.668,3.33 v 6.67 l 1.668,3.33 3.332,1.67 h 20 l 3.336,-1.67 1.664,-3.33 v -6.67 l -1.664,-3.33 -3.336,-1.67 m -20.832,137.92 -4.168,4.17 h 30 m 0,-4.17 v 8.33 m -25,14.17 -3.332,1.67 -1.668,3.33 v 6.67 l 1.668,3.33 3.332,1.67 h 4.168 l 3.332,-1.67 9.168,-13.33 3.332,-1.67 h 5 v 16.67 M 470,1722.08 v 3.34 h 3.332 v -3.34 H 470 m -26.668,22.5 v 17.09 h 3.75 l 21.25,-10 h 5 m -30,20 v 16.66 h 3.75 l 21.25,-10 h 5 m -25.832,130.84 -4.168,4.16 h 30 m 0,-4.16 v 8.33 M 470,1936.25 v 3.33 h 3.332 v -3.33 H 470 m -21.668,22.5 -3.332,1.67 -1.668,3.33 v 6.67 l 1.668,3.33 3.332,1.67 h 4.168 l 3.332,-1.67 9.168,-13.33 3.332,-1.67 h 5 v 16.67 m -25,10 -3.332,1.66 -1.668,3.34 v 6.66 l 1.668,3.34 3.332,1.66 h 4.168 l 3.332,-1.66 9.168,-13.34 3.332,-1.66 h 5 v 16.66 m -30,25.84 v -15.84 h 12.918 v 11.67 l 1.668,3.33 3.332,1.67 h 7.082 l 3.336,-1.67 1.664,-3.33 v -6.67 l -1.664,-3.33 -3.336,-1.67 m -20,133.75 -3.332,1.67 -1.668,3.33 v 6.67 l 1.668,3.33 3.332,1.67 h 4.168 l 3.332,-1.67 9.168,-13.33 3.332,-1.67 h 5 v 16.67 m -17.082,22.92 v -9.17 l -4.168,-3.75 h -3.75 l -3.332,1.67 -1.668,3.33 v 6.67 l 1.668,3.33 3.332,1.67 h 3.75 l 4.168,-3.75 4.168,3.75 h 7.914 l 3.336,-1.67 1.664,-3.33 v -6.67 l -1.664,-3.33 -3.336,-1.67 h -7.914 l -4.168,3.75 m 13.75,27.08 v 3.34 h 3.332 v -3.34 H 470 m -26.668,22.5 v 16.67 h 3.75 l 21.25,-10 h 5 m -17.082,32.92 v -9.17 l -4.168,-3.75 h -3.75 l -3.332,1.67 -1.668,3.33 v 6.67 l 1.668,3.33 3.332,1.67 h 3.75 l 4.168,-3.75 4.168,3.75 h 7.914 l 3.336,-1.67 1.664,-3.33 v -6.67 l -1.664,-3.33 -3.336,-1.67 h -7.914 l -4.168,3.75 m -8.75,134.17 -4.168,4.16 h 30 m 0,-4.16 v 8.33 m -25.832,30.83 -2.5,-1.66 -1.668,-3.34 v -6.66 l 1.668,-3.34 3.332,-1.66 h 20 l 3.336,1.66 1.664,3.34 v 6.66 l -1.664,3.34 -3.336,1.66 h -7.082 l -3.332,-1.66 -1.668,-3.34 v -6.66 l 1.668,-3.34 3.332,-1.66 m 7.082,26.66 h -20 l -3.332,1.67 -1.668,3.33 v 6.67 l 1.668,3.75 3.332,1.67 h 20 l 3.336,-1.67 1.664,-3.75 v -6.67 l -1.664,-3.33 -3.336,-1.67 m 1.668,31.25 v 3.34 h 3.332 v -3.34 H 470 m -1.668,22.5 h -20 L 445,2495 l -1.668,3.33 v 6.67 l 1.668,3.33 3.332,1.67 h 20 l 3.336,-1.67 1.664,-3.33 v -6.67 l -1.664,-3.33 -3.336,-1.67 M 460,2626.67 v 17.08 m -12.5,14.17 -4.168,4.16 h 30 m 0,-4.16 v 8.33 m -25.832,30.83 -2.5,-1.66 -1.668,-3.34 v -6.66 l 1.668,-3.34 3.332,-1.66 h 20 l 3.336,1.66 1.664,3.34 v 6.66 l -1.664,3.34 -3.336,1.66 h -7.082 l -3.332,-1.66 -1.668,-3.34 v -6.66 l 1.668,-3.34 3.332,-1.66 m -17.918,42.5 v -15.84 h 12.918 v 11.67 l 1.668,3.33"
+         style="fill:none;stroke:#ffff00;stroke-width:2.08333;stroke-linecap:butt;stroke-linejoin:round;stroke-miterlimit:10;stroke-dasharray:none;stroke-opacity:1"
+         transform="matrix(0,0.32,0.32,0,0,0)"
+         id="path107" />
+      <path
+         d="m 457.918,2722.08 3.332,1.67 h 7.082 l 3.336,-1.67 1.664,-3.33 v -6.67 l -1.664,-3.33 -3.336,-1.67 m 1.668,30.84 v 3.33 h 3.332 v -3.33 H 470 m -1.668,22.5 h -20 l -3.332,1.66 -1.668,3.34 v 6.66 l 1.668,3.34 3.332,1.66 h 20 l 3.336,-1.66 1.664,-3.34 v -6.66 l -1.664,-3.34 -3.336,-1.66 m -20.832,111.25 -4.168,4.16 h 30 m 0,-4.16 v 8.33 m -25.832,18.33 -4.168,4.17 h 30 m 0,-4.17 v 8.34 M 470,2925 v 3.33 h 3.332 V 2925 H 470 m -1.668,22.5 h -20 l -3.332,1.67 -1.668,3.33 v 6.67 l 1.668,3.33 3.332,1.67 h 20 l 3.336,-1.67 1.664,-3.33 v -6.67 l -1.664,-3.33 -3.336,-1.67 m 0,26.67 h -20 l -3.332,1.66 -1.668,3.75 v 6.67 l 1.668,3.33 3.332,1.67 h 20 l 3.336,-1.67 1.664,-3.33 v -6.67 l -1.664,-3.75 -3.336,-1.66"
+         style="fill:none;stroke:#ffff00;stroke-width:2.08333;stroke-linecap:butt;stroke-linejoin:round;stroke-miterlimit:10;stroke-dasharray:none;stroke-opacity:1"
+         transform="matrix(0,0.32,0.32,0,0,0)"
+         id="path108" />
+      <path
+         d="m 381.668,341.668 -3.336,1.664 -1.664,3.336 v 6.664 l 1.664,3.336 3.336,1.664 h 4.164 l 3.336,-1.664 9.164,-13.336 3.336,-1.664 h 5 v 16.664 m -3.336,14.168 h 3.336 v 3.332 h -3.336 V 372.5 m -13.332,0 h 3.332 v 3.332 H 390 V 372.5 m -13.332,103.332 h 30 m 0,-4.164 V 480 m -10,0 v -18.332 h -20 m 26.664,30.832 v 3.332 h 3.336 V 492.5 h -3.336 m -1.664,22.5 h -20 l -3.336,1.668 -1.664,3.75 v 6.664 l 1.664,3.336 3.336,1.664 h 20 l 3.332,-1.664 1.668,-3.336 v -6.664 L 405,516.668 401.668,515 m -25,27.082 v 16.668 h 3.75 l 21.25,-10 h 5 m -25.836,36.668 -2.5,-1.668 -1.664,-3.332 v -6.668 l 1.664,-3.332 3.336,-1.668 h 20 l 3.332,1.668 1.668,3.332 v 6.668 l -1.668,3.332 -3.332,1.668 h -7.086 l -3.332,-1.668 -1.668,-3.332 v -6.668 l 1.668,-3.332 3.332,-1.668 m 7.086,160.418 h -20 l -3.336,1.664 -1.664,3.336 v 6.664 l 1.664,3.336 3.336,1.664 h 20 l 3.332,-1.664 1.668,-3.336 v -6.664 L 405,730.832 401.668,729.168 M 403.332,760 v 3.332 h 3.336 V 760 h -3.336 m -1.664,22.5 h -20 l -3.336,1.668 -1.664,3.332 v 6.668 l 1.664,3.332 3.336,1.668 h 20 L 405,797.5 l 1.668,-3.332 V 787.5 L 405,784.168 401.668,782.5 m 0,160.418 h -20 l -3.336,1.664 -1.664,3.336 v 6.664 l 1.664,3.336 3.336,1.664 h 20 l 3.332,-1.664 1.668,-3.336 v -6.664 l -1.668,-3.336 -3.332,-1.664 m 1.664,30.832 v 3.332 h 3.336 v -3.332 h -3.336 m -13.75,35.42 V 1000 l -4.164,-3.75 h -3.75 l -3.336,1.668 -1.664,3.332 v 6.67 l 1.664,3.33 3.336,1.67 h 3.75 l 4.164,-3.75 4.168,3.75 h 7.918 l 3.332,-1.67 1.668,-3.33 v -6.67 L 405,997.918 401.668,996.25 h -7.918 l -4.168,3.75 m 12.086,22.92 h -20 l -3.336,1.66 -1.664,3.34 v 6.66 l 1.664,3.34 3.336,1.66 h 20 l 3.332,-1.66 1.668,-3.34 v -6.66 l -1.668,-3.34 -3.332,-1.66 m 0,27.08 h -20 l -3.336,1.67 -1.664,3.33 v 6.67 l 1.664,3.33 3.336,1.67 h 20 L 405,1065 l 1.668,-3.33 V 1055 L 405,1051.67 401.668,1050 m 0,26.67 h -20 l -3.336,1.66 -1.664,3.34 v 6.66 l 1.664,3.34 3.336,1.66 h 20 l 3.332,-1.66 1.668,-3.34 v -6.66 l -1.668,-3.34 -3.332,-1.66 m -20,106.66 -3.336,1.67 -1.664,3.33 v 6.67 l 1.664,3.33 3.336,1.67 h 4.164 l 3.336,-1.67 9.164,-13.33 3.336,-1.67 h 5 V 1200 m -3.336,14.17 v 3.33 h 3.336 v -3.33 h -3.336 m -26.664,38.75 v -15.84 h 12.914 v 11.67 l 1.668,3.33 3.332,1.67 h 7.086 l 3.332,-1.67 1.668,-3.33 v -6.67 l -1.668,-3.33 -3.332,-1.67 m 0,26.67 h -20 l -3.336,1.67 -1.664,3.33 v 6.67 l 1.664,3.33 3.336,1.67 h 20 l 3.332,-1.67 1.668,-3.33 v -6.67 l -1.668,-3.33 -3.332,-1.67 m 0,26.67 h -20 l -3.336,1.66 -1.664,3.34 v 6.66 l 1.664,3.34 3.336,1.66 h 20 l 3.332,-1.66 1.668,-3.34 v -6.66 l -1.668,-3.34 -3.332,-1.66 m 0.832,43.33 2.5,-1.67 1.668,-3.33 v -6.67 l -1.668,-3.33 -3.332,-1.67 h -10 l -3.336,1.67 -1.664,3.33 v 6.67 l 1.664,3.33 3.336,1.67 h 4.582 v -16.67 m -2.918,26.67 v 16.67 m -11.664,10 -3.336,1.66 -1.664,3.34 v 6.66 l 1.664,3.34 3.336,1.66 h 4.164 l 3.336,-1.66 9.164,-13.34 3.336,-1.66 h 5 v 16.66 m -25,37.09 -3.336,1.66 -1.664,3.34 v 6.66 l 1.664,3.34 3.336,1.66 h 4.164 l 3.336,-1.66 9.164,-13.34 3.336,-1.66 h 5 v 16.66 m -5,10 h -20 l -3.336,1.67 -1.664,3.33 v 6.67 l 1.664,3.33 3.336,1.67 h 20 l 3.332,-1.67 1.668,-3.33 v -6.67 l -1.668,-3.33 -3.332,-1.67 m 1.664,30.84 v 3.33 h 3.336 v -3.33 h -3.336 m -1.664,22.5 h -20 l -3.336,1.66 -1.664,3.34 v 6.66 l 1.664,3.34 3.336,1.66 h 20 l 3.332,-1.66 1.668,-3.34 v -6.66 l -1.668,-3.34 -3.332,-1.66 m 0,26.66 h -20 l -3.336,1.67 -1.664,3.33 v 6.67 l 1.664,3.33 3.336,1.67 h 20 l 3.332,-1.67 1.668,-3.33 v -6.67 l -1.668,-3.33 -3.332,-1.67 m -20.836,137.92 -4.164,4.17 h 30 m 0,-4.17 v 8.33 m -25,14.17 -3.336,1.67 -1.664,3.33 v 6.67 l 1.664,3.33 3.336,1.67 h 4.164 l 3.336,-1.67 9.164,-13.33 3.336,-1.67 h 5 v 16.67 m -3.336,14.16 v 3.34 h 3.336 v -3.34 h -3.336 m -21.664,22.5 -3.336,1.67 -1.664,3.75 v 6.67 l 1.664,3.33 3.336,1.67 h 4.164 l 3.336,-1.67 9.164,-13.75 3.336,-1.67 h 5 v 17.09 m -25.836,26.66 -2.5,-1.66 -1.664,-3.34 v -6.66 l 1.664,-3.34 3.336,-1.66 h 20 l 3.332,1.66 1.668,3.34 v 6.66 l -1.668,3.34 -3.332,1.66 h -7.086 l -3.332,-1.66 -1.668,-3.34 v -6.66 l 1.668,-3.34 3.332,-1.66 m -13.75,137.5 -4.164,4.16 h 30 m 0,-4.16 v 8.33 m -3.336,18.75 v 3.33 h 3.336 v -3.33 h -3.336 m -21.664,22.5 -3.336,1.67 -1.664,3.33 v 6.67 l 1.664,3.33 3.336,1.67 h 4.164 l 3.336,-1.67 9.164,-13.33 3.336,-1.67 h 5 v 16.67 m -25,10 -3.336,1.66 -1.664,3.34 v 6.66 l 1.664,3.34 3.336,1.66 h 4.164 l 3.336,-1.66 9.164,-13.34 3.336,-1.66 h 5 v 16.66 m -30,25.84 v -15.84 h 12.914 v 11.67 l 1.668,3.33 3.332,1.67 h 7.086 l 3.332,-1.67 1.668,-3.33 v -6.67 l -1.668,-3.33 -3.332,-1.67 m -25,147.92 h 30 m 0,-4.17 v 8.34 m -10,0 v -18.34 h -20 m 5,26.67 -3.336,1.67 -1.664,3.33 v 6.67 l 1.664,3.33 3.336,1.67 h 4.164 l 3.336,-1.67 9.164,-13.33 3.336,-1.67 h 5 v 16.67 m -3.336,14.16 v 3.34 h 3.336 v -3.34 h -3.336 m -1.664,22.5 h -20 l -3.336,1.67 -1.664,3.33 v 6.67 l 1.664,3.33 3.336,1.67 h 20 l 3.332,-1.67 1.668,-3.33 v -6.67 l -1.668,-3.33 -3.332,-1.67 m -25,26.67 v 16.67 h 3.75 l 21.25,-10 h 5 m -25.836,131.25 -4.164,4.16 h 30 m 0,-4.16 v 8.33 m -25.836,30.83 -2.5,-1.66 -1.664,-3.34 v -6.66 l 1.664,-3.34 3.336,-1.66 h 20 l 3.332,1.66 1.668,3.34 v 6.66 l -1.668,3.34 -3.332,1.66 h -7.086 l -3.332,-1.66 -1.668,-3.34 v -6.66 l 1.668,-3.34 3.332,-1.66 m 7.086,26.66 h -20 l -3.336,1.67 -1.664,3.33 v 6.67 l 1.664,3.75 3.336,1.67 h 20 L 405,2455 l 1.668,-3.75 v -6.67 l -1.668,-3.33 -3.332,-1.67 m 1.664,31.25 v 3.34 h 3.336 v -3.34 h -3.336 m -1.664,22.5 h -20 l -3.336,1.67 -1.664,3.33 v 6.67 l 1.664,3.33 3.336,1.67 h 20 l 3.332,-1.67 1.668,-3.33 v -6.67 L 405,2495 l -3.332,-1.67 m -8.336,133.34 v 17.08 m -12.5,14.17 -4.164,4.16 h 30 m 0,-4.16 v 8.33 m -25.836,30.83 -2.5,-1.66 -1.664,-3.34 v -6.66 l 1.664,-3.34 3.336,-1.66 h 20 l 3.332,1.66 1.668,3.34 v 6.66 l -1.668,3.34 -3.332,1.66 h -7.086 l -3.332,-1.66 -1.668,-3.34 v -6.66 l 1.668,-3.34 3.332,-1.66 m -17.914,42.5 v -15.84 h 12.914 v 11.67 l 1.668,3.33 3.332,1.67 h 7.086 l 3.332,-1.67 1.668,-3.33 v -6.67 l -1.668,-3.33 -3.332,-1.67 m 1.664,30.84 v 3.33 h 3.336 v -3.33 h -3.336 m -1.664,22.5 h -20 l -3.336,1.66 -1.664,3.34 v 6.66 l 1.664,3.34 3.336,1.66 h 20 l 3.332,-1.66 1.668,-3.34 v -6.66"
+         style="fill:none;stroke:#ffa500;stroke-width:2.08333;stroke-linecap:butt;stroke-linejoin:round;stroke-miterlimit:10;stroke-dasharray:none;stroke-opacity:1"
+         transform="matrix(0,0.32,0.32,0,0,0)"
+         id="path109" />
+      <path
+         d="m 406.668,2765.42 -1.668,-3.34 -3.332,-1.66 m -20.836,111.25 -4.164,4.16 h 30 m 0,-4.16 v 8.33 m -25.836,18.33 -4.164,4.17 h 30 m 0,-4.17 v 8.34 m -3.336,18.33 v 3.33 h 3.336 V 2925 h -3.336 m -1.664,22.5 h -20 l -3.336,1.67 -1.664,3.33 v 6.67 l 1.664,3.33 3.336,1.67 h 20 l 3.332,-1.67 1.668,-3.33 v -6.67 l -1.668,-3.33 -3.332,-1.67 m 0,26.67 h -20 l -3.336,1.66 -1.664,3.75 v 6.67 l 1.664,3.33 3.336,1.67 h 20 l 3.332,-1.67 1.668,-3.33 v -6.67 l -1.668,-3.75 -3.332,-1.66"
+         style="fill:none;stroke:#ffa500;stroke-width:2.08333;stroke-linecap:butt;stroke-linejoin:round;stroke-miterlimit:10;stroke-dasharray:none;stroke-opacity:1"
+         transform="matrix(0,0.32,0.32,0,0,0)"
+         id="path110" />
+      <path
+         d="M 313.75,345.832 309.582,350 h 30 m 0,-4.168 v 8.336 M 336.25,372.5 h 3.332 v 3.332 H 336.25 V 372.5 m -13.332,0 h 3.332 v 3.332 h -3.332 V 372.5 m -13.336,103.332 h 30 m 0,-4.164 V 480 m -10,0 v -18.332 h -20 M 336.25,492.5 v 3.332 h 3.332 V 492.5 h -3.332 m -22.5,27.082 -4.168,4.168 h 30 m 0,-4.168 v 8.336 m -5,14.164 h -20 l -3.332,1.668 -1.668,3.332 v 6.668 l 1.668,3.332 3.332,1.668 h 20 l 3.336,-1.668 1.664,-3.332 v -6.668 l -1.664,-3.332 -3.336,-1.668 m -25,42.5 V 568.75 H 322.5 v 11.668 l 1.668,3.332 3.332,1.668 h 7.082 l 3.336,-1.668 1.664,-3.332 v -6.668 l -1.664,-3.332 -3.336,-1.668 m 0,160.418 h -20 l -3.332,1.664 -1.668,3.336 v 6.664 l 1.668,3.336 3.332,1.664 h 20 l 3.336,-1.664 1.664,-3.336 v -6.664 l -1.664,-3.336 -3.336,-1.664 M 336.25,760 v 3.332 h 3.332 V 760 h -3.332 m -1.668,22.5 h -20 l -3.332,1.668 -1.668,3.332 v 6.668 l 1.668,3.332 3.332,1.668 h 20 l 3.336,-1.668 1.664,-3.332 V 787.5 l -1.664,-3.332 -3.336,-1.668 m 0,160.418 h -20 l -3.332,1.664 -1.668,3.336 v 6.664 l 1.668,3.336 3.332,1.664 h 20 l 3.336,-1.664 1.664,-3.336 v -6.664 l -1.664,-3.336 -3.336,-1.664 m 1.668,30.832 v 3.332 h 3.332 v -3.332 h -3.332 m -13.75,35.42 V 1000 l -4.168,-3.75 h -3.75 l -3.332,1.668 -1.668,3.332 v 6.67 l 1.668,3.33 3.332,1.67 h 3.75 l 4.168,-3.75 4.168,3.75 h 7.914 l 3.336,-1.67 1.664,-3.33 v -6.67 l -1.664,-3.332 -3.336,-1.668 h -7.914 L 322.5,1000 m 12.082,22.92 h -20 l -3.332,1.66 -1.668,3.34 v 6.66 l 1.668,3.34 3.332,1.66 h 20 l 3.336,-1.66 1.664,-3.34 v -6.66 l -1.664,-3.34 -3.336,-1.66 m 0,27.08 h -20 l -3.332,1.67 -1.668,3.33 v 6.67 l 1.668,3.33 3.332,1.67 h 20 l 3.336,-1.67 1.664,-3.33 V 1055 l -1.664,-3.33 -3.336,-1.67 m 0,26.67 h -20 l -3.332,1.66 -1.668,3.34 v 6.66 l 1.668,3.34 3.332,1.66 h 20 l 3.336,-1.66 1.664,-3.34 v -6.66 l -1.664,-3.34 -3.336,-1.66 m -20,106.66 -3.332,1.67 -1.668,3.33 v 6.67 l 1.668,3.33 3.332,1.67 h 4.168 l 3.332,-1.67 9.168,-13.33 3.332,-1.67 h 5 V 1200 m -3.332,14.17 v 3.33 h 3.332 v -3.33 h -3.332 m -26.668,38.75 v -15.84 H 322.5 v 11.67 l 1.668,3.33 3.332,1.67 h 7.082 l 3.336,-1.67 1.664,-3.33 v -6.67 l -1.664,-3.33 -3.336,-1.67 m 0,26.67 h -20 l -3.332,1.67 -1.668,3.33 v 6.67 l 1.668,3.33 3.332,1.67 h 20 l 3.336,-1.67 1.664,-3.33 v -6.67 l -1.664,-3.33 -3.336,-1.67 m 0,26.67 h -20 l -3.332,1.66 -1.668,3.34 v 6.66 l 1.668,3.34 3.332,1.66 h 20 l 3.336,-1.66 1.664,-3.34 v -6.66 l -1.664,-3.34 -3.336,-1.66 m 0.836,43.33 2.5,-1.67 1.664,-3.33 v -6.67 l -1.664,-3.33 -3.336,-1.67 h -10 l -3.332,1.67 -1.668,3.33 v 6.67 l 1.668,3.33 3.332,1.67 h 4.586 v -16.67 m -2.918,26.67 v 16.67 m -11.668,10 -3.332,1.66 -1.668,3.34 v 6.66 l 1.668,3.34 3.332,1.66 h 4.168 l 3.332,-1.66 9.168,-13.34 3.332,-1.66 h 5 v 16.66 m -25.832,41.25 -4.168,4.17 h 30 m 0,-4.17 v 8.34 m -5,14.16 h -20 l -3.332,1.67 -1.668,3.33 v 6.67 l 1.668,3.33 3.332,1.67 h 20 l 3.336,-1.67 1.664,-3.33 v -6.67 l -1.664,-3.33 -3.336,-1.67 m 1.668,30.84 v 3.33 h 3.332 v -3.33 h -3.332 m -1.668,22.5 h -20 l -3.332,1.66 -1.668,3.34 v 6.66 l 1.668,3.34 3.332,1.66 h 20 l 3.336,-1.66 1.664,-3.34 v -6.66 l -1.664,-3.34 -3.336,-1.66 m 0,26.66 h -20 l -3.332,1.67 -1.668,3.33 v 6.67 l 1.668,3.33 3.332,1.67 h 20 l 3.336,-1.67 1.664,-3.33 v -6.67 l -1.664,-3.33 -3.336,-1.67 m -20.832,137.92 -4.168,4.17 h 30 m 0,-4.17 v 8.33 m -25.832,18.34 -4.168,4.16 h 30 m 0,-4.16 v 8.33 m -3.332,18.33 v 3.34 h 3.332 v -3.34 h -3.332 m -0.832,22.5 2.5,1.67 1.664,3.75 v 6.67 l -1.664,3.33 -3.336,1.67 h -20 l -3.332,-1.67 -1.668,-3.33 V 1750 l 1.668,-3.75 3.332,-1.67 h 7.086 l 3.332,1.67 1.668,3.75 v 6.67 L 325,1760 l -3.332,1.67 m -12.086,10 v 16.66 h 3.75 l 21.25,-10 h 5 m -25.832,130.84 -4.168,4.16 h 30 m 0,-4.16 v 8.33 m -3.332,18.75 v 3.33 h 3.332 v -3.33 h -3.332 m -21.668,22.5 -3.332,1.67 -1.668,3.33 v 6.67 l 1.668,3.33 3.332,1.67 h 4.168 l 3.332,-1.67 9.168,-13.33 3.332,-1.67 h 5 v 16.67 m -25,10 -3.332,1.66 -1.668,3.34 v 6.66 l 1.668,3.34 3.332,1.66 h 4.168 l 3.332,-1.66 9.168,-13.34 3.332,-1.66 h 5 v 16.66 m -30,25.84 v -15.84 H 322.5 v 11.67 l 1.668,3.33 3.332,1.67 h 7.082 l 3.336,-1.67 1.664,-3.33 v -6.67 l -1.664,-3.33 -3.336,-1.67 M 322.5,2158.75 v -9.17 l -4.168,-3.75 h -3.75 l -3.332,1.67 -1.668,3.33 v 6.67 l 1.668,3.33 3.332,1.67 h 3.75 l 4.168,-3.75 4.168,3.75 h 7.914 l 3.336,-1.67 1.664,-3.33 v -6.67 l -1.664,-3.33 -3.336,-1.67 h -7.914 l -4.168,3.75 m -7.918,22.92 -3.332,1.67 -1.668,3.33 v 6.67 l 1.668,3.33 3.332,1.67 h 4.168 l 3.332,-1.67 9.168,-13.33 3.332,-1.67 h 5 v 16.67 m -3.332,14.16 v 3.34 h 3.332 v -3.34 h -3.332 m -13.75,35.42 v -9.17 l -4.168,-3.75 h -3.75 l -3.332,1.67 -1.668,3.33 v 6.67 l 1.668,3.33 3.332,1.67 h 3.75 l 4.168,-3.75 4.168,3.75 h 7.914 l 3.336,-1.67 1.664,-3.33 v -6.67 l -1.664,-3.33 -3.336,-1.67 h -7.914 l -4.168,3.75 m -8.75,39.59 -2.5,-1.67 -1.668,-3.33 v -6.67 l 1.668,-3.33 3.332,-1.67 h 20 l 3.336,1.67 1.664,3.33 v 6.67 l -1.664,3.33 -3.336,1.67 H 327.5 l -3.332,-1.67 -1.668,-3.33 v -6.67 l 1.668,-3.33 3.332,-1.67 m -13.75,137.92 -4.168,4.16 h 30 m 0,-4.16 v 8.33 m -25.832,30.83 -2.5,-1.66 -1.668,-3.34 v -6.66 l 1.668,-3.34 3.332,-1.66 h 20 l 3.336,1.66 1.664,3.34 v 6.66 l -1.664,3.34 -3.336,1.66 H 327.5 l -3.332,-1.66 -1.668,-3.34 v -6.66 l 1.668,-3.34 3.332,-1.66 m 7.082,26.66 h -20 l -3.332,1.67 -1.668,3.33 v 6.67 l 1.668,3.75 3.332,1.67 h 20 l 3.336,-1.67 1.664,-3.75 v -6.67 l -1.664,-3.33 -3.336,-1.67 m 1.668,31.25 v 3.34 h 3.332 v -3.34 h -3.332 m -1.668,22.5 h -20 l -3.332,1.67 -1.668,3.33 v 6.67 l 1.668,3.33 3.332,1.67 h 20 l 3.336,-1.67 1.664,-3.33 v -6.67 l -1.664,-3.33 -3.336,-1.67 m -8.332,133.34 v 17.08 m -12.5,14.17 -4.168,4.16 h 30 m 0,-4.16 v 8.33 m -25.832,30.83 -2.5,-1.66 -1.668,-3.34 v -6.66 l 1.668,-3.34 3.332,-1.66 h 20 l 3.336,1.66 1.664,3.34 v 6.66 l -1.664,3.34 -3.336,1.66 H 327.5 l -3.332,-1.66 -1.668,-3.34 v -6.66 l 1.668,-3.34 3.332,-1.66 m -17.918,42.5 v -15.84 H 322.5 v 11.67 l 1.668,3.33 3.332,1.67 h 7.082 l 3.336,-1.67 1.664,-3.33 v -6.67 l -1.664,-3.33 -3.336,-1.67 m 1.668,30.84 v 3.33 h 3.332 v -3.33 h -3.332 m -1.668,22.5 h -20 l -3.332,1.66 -1.668,3.34 v 6.66 l 1.668,3.34 3.332,1.66 h 20 l 3.336,-1.66 1.664,-3.34 v -6.66 l -1.664,-3.34 -3.336,-1.66 m -20.832,111.25 -4.168,4.16"
+         style="fill:none;stroke:#ff0000;stroke-width:2.08333;stroke-linecap:butt;stroke-linejoin:round;stroke-miterlimit:10;stroke-dasharray:none;stroke-opacity:1"
+         transform="matrix(0,0.32,0.32,0,0,0)"
+         id="path111" />
+      <path
+         d="m 309.582,2875.83 h 30 m 0,-4.16 v 8.33 m -25.832,18.33 -4.168,4.17 h 30 m 0,-4.17 v 8.34 M 336.25,2925 v 3.33 h 3.332 V 2925 h -3.332 m -1.668,22.5 h -20 l -3.332,1.67 -1.668,3.33 v 6.67 l 1.668,3.33 3.332,1.67 h 20 l 3.336,-1.67 1.664,-3.33 v -6.67 l -1.664,-3.33 -3.336,-1.67 m 0,26.67 h -20 l -3.332,1.66 -1.668,3.75 v 6.67 l 1.668,3.33 3.332,1.67 h 20 l 3.336,-1.67 1.664,-3.33 v -6.67 l -1.664,-3.75 -3.336,-1.66"
+         style="fill:none;stroke:#ff0000;stroke-width:2.08333;stroke-linecap:butt;stroke-linejoin:round;stroke-miterlimit:10;stroke-dasharray:none;stroke-opacity:1"
+         transform="matrix(0,0.32,0.32,0,0,0)"
+         id="path112" />
+      <path
+         d="m 238.75,521.668 5.418,-2.5 9.164,-3.336 7.918,-3.332 2.918,-3.75 0.832,-3.75 -0.832,-3.75 -2.5,-2.918 -6.668,-1.25 -6.25,1.25 -5.418,2.918 -3.332,3.75 -1.25,3.332 v 2.5 l 2.082,2.086 5.418,1.664 h 7.082 l 10,1.25 1.668,2.5 -2.082,3.75 m -41.668,15.836 v 4.582 l 2.5,2.918 3.332,2.5 h 4.168 l 3.332,-2.5 2.086,-2.918 v -4.582 l -2.086,-3.336 -3.332,-2.082 h -4.168 l -3.332,2.082 -2.5,3.336 m 47.918,200 -25.418,5.832 -11.25,3.332 -5.418,3.75 -1.25,3.75 0.418,3.336 2.918,2.082 H 235 l 5.418,-2.5 2.914,-5 -0.832,-8.332 m 0.832,8.332 3.75,6.668 6.25,2.082 6.25,-1.25 4.168,-3.75 1.25,-5.832 v -4.586 l -2.082,-6.25 M 221.25,778.75 v 4.168 l 2.5,3.332 3.332,2.082 h 4.168 l 3.332,-2.082 2.086,-3.332 v -4.168 l -2.086,-3.332 -3.332,-2.086 h -4.168 l -3.332,2.086 -2.5,3.332 m 12.082,222.08 -5,-2.912 -2.5,-3.75 v -8.75 l 2.5,-3.75 6.25,-2.5 h 21.668 l 5.832,2.5 2.918,3.75 v 8.75 l -2.918,3.75 -4.164,2.912 m -6.668,10.84 h 27.5 v 15.41 m -45.418,214.17 -5,-2.5 -2.5,-4.17 v -8.33 l 2.5,-4.17 6.25,-2.5 h 21.668 l 5.832,2.5 2.918,4.17 v 8.33 l -2.918,4.17 -4.164,2.5 m 20.832,8.75 v 11.25 l -1.668,2.92 -4.164,1.66 H 257.5 l -4.168,-1.66 -2.082,-2.92 V 1250 m 27.5,1.67 h -27.5 M 274.168,1275 H 265 l -2.918,1.67 -1.664,2.91 v 6.25 l 1.664,2.92 2.918,1.67 h 9.168 l 2.914,-1.67 1.668,-2.92 v -6.25 l -1.668,-2.91 -2.914,-1.67 m -48.336,186.25 H 265 m -19.582,0 -4.586,2.08 -2.082,4.59 v 8.33 l 2.082,4.58 4.586,2.09 h 12.914 l 4.586,-2.09 2.082,-4.58 v -8.33 l -2.082,-4.59 -4.586,-2.08 m -19.582,35.83 v 12.09 l 2.918,4.58 4.582,2.92 H 265 m -14.168,0 v -15.42 l 2.086,-4.17 4.164,-2.08 h 1.25 l 4.586,2.08 2.082,4.17 v 8.75 l -2.082,4.58 -4.586,2.09 m -19.582,12.91 H 265 m -19.582,0 -4.586,2.09 -2.082,4.58 v 8.75 l 2.082,4.17 4.586,2.08 H 265 m -39.168,14.17 H 265 m -15.418,0 -12.914,18.33 m 9.582,-13.33 18.75,16.66 m -39.168,113.75 h 3.336 l 35.832,10.84 -35.832,10.83 h -3.336 m 47.918,218.33 -24.168,3.75 -5.832,2.09 -3.332,2.91 -1.668,3.75 v 4.59 l 2.082,4.16 4.586,1.25 6.25,-0.41 5.414,-1.67 4.168,-5.83 0.418,-6.67 -0.418,-5.83 m 3.75,238.75 h -39.168 v 14.16 l 2.5,5.42 4.168,2.08 h 7.5 l 3.75,-2.08 2.5,-5.42 v -14.16 m 0,14.16 18.75,8.75 m -12.082,11.67 h 21.25 l 2.914,1.25 1.668,3.33 v 4.59 l -1.668,2.91 -2.914,1.67 m -14.586,-17.08 v 10 m 0.836,14.58 h 13.75 l 2.914,1.25 1.668,3.33 v 5.84 l -1.668,3.33 -2.914,1.25 m -13.75,0 h 18.332 m -18.332,10.83 h 18.332 m -13.75,0 -2.918,1.25 -1.664,3.34 v 5.41 l 1.664,2.92 2.918,1.25 m -4.582,8.75 h 18.332 m -13.75,0 -2.918,1.25 -1.664,3.33 v 5.84 l 1.664,2.91 2.918,1.67 h 13.75 m -52.918,121.25 h 3.336 l 32.5,21.67 H 265 m -39.168,0 h 3.336 l 32.5,-21.67 H 265 m 0,46.25 -2.918,-1.25 -1.664,-3.33 v -5.84 l 1.664,-3.33 2.918,-1.25 h 9.168 l 2.914,1.25 1.668,3.33 v 5.84 l -1.668,3.33 -2.914,1.25 m 4.582,9.17 2.918,1.66 1.664,2.92 v 6.25 l -1.664,2.92 -2.918,1.66 h -18.332 m 4.582,0 -2.918,-1.66 -1.664,-2.92 v -6.25 l 1.664,-2.92 2.918,-1.66 h 5.832 l 2.918,1.66 1.668,2.92 v 6.25 l -1.668,2.92 -2.918,1.66 m -45,169.59 v 21.66 L 265,2662.92 v 21.66 m -21.668,-15.83 v 10 m 21.668,30.83 -2.918,-1.66 -1.664,-2.92 v -6.25 l 1.664,-2.92 2.918,-1.66 h 9.168 l 2.914,1.66 1.668,2.92 v 6.25 l -1.668,2.92 -2.914,1.66 m 4.582,9.17 2.918,1.25 1.664,2.92 v 6.25 l -1.664,2.91 -2.918,1.67 h -18.332 m 4.582,0 -2.918,-1.67 -1.664,-2.91 v -6.25 l 1.664,-2.92 2.918,-1.25 h 5.832 l 2.918,1.25 1.668,2.92 v 6.25 l -1.668,2.91 -2.918,1.67 M 238.75,2902.5 H 265 m -20,0 -4.168,1.67 -2.082,3.33 v 2.08 l 2.082,3.34 4.168,1.66 -4.168,1.25 -2.082,3.34 v 2.08 l 2.082,3.33 4.168,1.67 h 20 m -20,-11.67 h 15.418 m -21.668,25.84 v 12.08 l 2.918,4.58 4.582,2.92 H 265 m -14.168,0 v -15 l 2.086,-4.58 4.164,-2.09 h 1.25 l 4.586,2.09 2.082,4.58 v 8.33 l -2.082,4.59 -4.586,2.08 m -15,34.58 -2.914,-1.66 -1.668,-3.75 v -10.84 l 1.668,-3.75 3.75,-1.66 h 1.664 l 3.336,1.66 2.082,3.75 v 10.84 l 2.082,3.75 3.336,1.66 h 2.914 l 3.75,-1.66 1.668,-3.75 v -10.84 l -1.668,-3.75 -2.914,-1.66 m -17.086,56.66 -2.914,-1.66 -1.668,-3.75 v -10.84 l 1.668,-3.75 3.75,-1.66 h 1.664 l 3.336,1.66 2.082,3.75 v 10.84 l 2.082,3.75 3.336,1.66 h 2.914 l 3.75,-1.66 1.668,-3.75 v -10.84 l -1.668,-3.75 -2.914,-1.66 M 150,341.668 h -32.082 l -6.25,2.5 -2.918,4.164 v 9.168 l 2.918,3.75 6.25,2.918 H 150 m -19.582,-22.5 v 22.5 m -21.668,25 H 150 m -41.25,-12.5 v 25 m 0,15 H 150 v 22.914 m 0,11.25 h -32.082 l -6.25,2.918 -2.918,3.75 v 9.168 l 2.918,4.164 6.25,2.918 H 150 m -19.582,-22.918 v 22.918 m -14.586,36.25 -4.164,-2.918 -2.918,-5 v -6.664 l 2.918,-5.418 5.414,-2.918 h 2.086 l 5,2.918 2.914,5.418 v 6.664 l 2.918,5 5,2.918 h 7.082 l 5,-2.918 2.918,-5 v -6.664 l -2.918,-5.418 -5,-2.918 M 108.75,523.75 h 3.75 L 150,535 112.5,546.668 h -3.75 m 50.418,8.75 v 36.664 m -42.086,27.5 -5.414,-2.914 -2.918,-4.168 v -9.168 l 2.918,-3.75 6.25,-2.914 h 22.914 l 6.25,2.914 2.918,3.75 v 9.168 l -2.918,4.168 -4.582,2.914 m -27.918,14.586 -3.332,2.5 -2.5,4.164 v 8.336 l 2.5,4.582 4.582,2.082 h 3.75 l 4.586,-2.082 2.5,-4.582 2.082,4.582 5.418,2.082 h 8.75 l 4.582,-2.082 2.5,-4.582 V 640 l -2.5,-4.582 -3.332,-2.5 m -17.5,16.25 V 640 m 5,29.582 v 22.5 m -11.25,-11.25 h 22.5 m -11.25,25 v 22.918 m -11.25,-11.25 h 22.5"
+         style="fill:none;stroke:#000000;stroke-width:3.125;stroke-linecap:butt;stroke-linejoin:round;stroke-miterlimit:10;stroke-dasharray:none;stroke-opacity:1"
+         transform="matrix(0,0.32,0.32,0,0,0)"
+         id="path113" />
+    </g>
+  </g>
+</svg>

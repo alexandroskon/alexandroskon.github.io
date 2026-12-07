@@ -1,0 +1,110 @@
+---
+/**
+ * A figure: one image with an optional caption. Click to zoom.
+ *
+ *   <Figure src="/assets/img/projects/my-project/result.png" caption="Reconstructed velocity field." />
+ *   <Figure src="..." caption="..." width="60%" />
+ *
+ * Dark figures (black lines/text) on the dark theme — pick one per figure:
+ *   <Figure src="plot.svg" dark="paper" />             ← light panel behind it in dark mode
+ *   <Figure src="plot.svg" dark="invert" />            ← black ↔ white, colours kept (line plots, diagrams)
+ *   <Figure src="plot.svg" srcDark="plot-dark.svg" />  ← your own dark-mode version
+ */
+import { withBase } from '@utils/base';
+
+interface Props {
+  /** Image path in public/, e.g. /assets/img/projects/my-project/fig1.png (or a full URL). */
+  src: string;
+  /** Text under the image (HTML allowed). */
+  caption?: string;
+  /** Alt text for screen readers (defaults to the caption). */
+  alt?: string;
+  /** Width on wide screens: any CSS width, e.g. '100%' (default), '70%', '400px'. */
+  width?: string;
+  /** Add a thin border around the image (good for plots on white backgrounds). */
+  border?: boolean;
+  /** How to show the figure in dark mode: 'paper' (light panel), 'invert' (flip black/white,
+   *  keep colours — not for photos or colour maps), or 'none' (as is, default). */
+  dark?: 'paper' | 'invert' | 'none';
+  /** A separate image to show in dark mode instead (e.g. a plot exported with light lines). */
+  srcDark?: string;
+}
+
+const { src, caption, alt, width = '100%', border = false, dark = 'none', srcDark } = Astro.props;
+const resolve = (s: string) => (s.includes('://') ? s : withBase(s));
+const href = resolve(src);
+const altText = alt ?? caption?.replace(/<[^>]+>/g, '') ?? '';
+---
+
+<figure class="pfig" style={`--pfig-width: ${width}`}>
+  <img
+    src={href}
+    alt={altText}
+    loading="lazy"
+    class:list={[
+      'pfig-img',
+      {
+        'pfig-border': border,
+        'pfig-dark-paper': dark === 'paper',
+        'pfig-dark-invert': dark === 'invert',
+        'pfig-light-only': !!srcDark,
+      },
+    ]}
+  />
+  {
+    srcDark && (
+      <img
+        src={resolve(srcDark)}
+        alt={altText}
+        loading="lazy"
+        class:list={['pfig-img', 'pfig-dark-only', { 'pfig-border': border }]}
+      />
+    )
+  }
+  {caption && <figcaption class="caption" set:html={caption} />}
+</figure>
+
+<style>
+  .pfig {
+    width: var(--pfig-width);
+    max-width: 100%;
+    margin: 1.75rem auto;
+  }
+  .pfig-img {
+    display: block;
+    width: 100%;
+    height: auto;
+    border-radius: 4px;
+  }
+  .pfig-border {
+    border: 1px solid var(--global-divider-color);
+  }
+  /* ─── Dark mode treatments (on the <img> itself so they also apply when zoomed) */
+  :global(html[data-theme='dark']) .pfig-dark-paper {
+    background: #f6f8fa;
+    padding: 0.9rem;
+    border-radius: 10px;
+  }
+  :global(html[data-theme='dark']) .pfig-dark-invert {
+    /* black → white, white → black; hue-rotate puts colours back roughly where they were */
+    filter: invert(0.92) hue-rotate(180deg);
+  }
+  .pfig-dark-only {
+    display: none;
+  }
+  :global(html[data-theme='dark']) .pfig-light-only {
+    display: none;
+  }
+  :global(html[data-theme='dark']) .pfig-dark-only {
+    display: block;
+  }
+
+  .pfig :global(.caption) {
+    margin-bottom: 0;
+  }
+  @media (max-width: 640px) {
+    .pfig {
+      width: 100%;
+    }
+  }
+</style>

@@ -1,0 +1,187 @@
+---
+title: Ice Accretion on Aircraft Wings
+description: Developing and testing ONERA's icing simulation suite, IGLOO2D.
+img: /assets/img/projects/icing/icing_wt2.jpg
+importance: 97
+status: completed
+category: 'pre-phd: fluid mechanics, aerospace, and optimisation'
+related_publications: [Trontin2017, Radenac2018]
+---
+
+import Figure from '@components/project/Figure.astro';
+import Callout from '@components/project/Callout.astro';
+import Facts from '@components/project/Facts.astro';
+import Gallery from '@components/project/Gallery.astro';
+import IcingLoop from '@components/project/IcingLoop.astro';
+
+<Facts items={[
+  { value: 'ONERA', label: 'Toulouse · internship 2017' },
+  { value: 'NASA', label: 'joint icing benchmark' },
+  { value: '14 glaze-ice', label: 'conditions vs. NASA LEWICE' },
+  { value: '2 publications', label: 'AIAA AVIATION Forum' },
+]} />
+
+
+<div style={{ display: 'flex', alignItems: 'center', gap: '2rem', flexWrap: 'wrap' }}>
+<div style={{ flex: '1 1 18rem' }}>
+
+> This project was part of the NASA/ONERA [collaboration on icing research](https://ntrs.nasa.gov/citations/20150019655).
+
+</div>
+<div style={{ flex: '0 0 auto' }}>
+
+<Gallery
+  height="79px"
+  gap="0rem"
+  images={[
+    { src: '/assets/img/projects/icing/nasa_logo.svg', dark: 'invert' },
+    { src: '/assets/img/projects/icing/onera_logo.svg', dark: 'invert' },
+  ]}
+/>
+
+</div>
+</div>
+
+
+<Callout title="Why simulate ice accretion?">
+When an aircraft flies through clouds of supercooled droplets, ice builds up on its wings and degrades
+lift, drag and handling. Certification rules require manufacturers to predict these ice shapes, and newer
+regulations add harder cases such as supercooled large droplets and ice crystals. Fast and robust **2D icing
+codes** are still the industry workhorse for this, because thousands of conditions must be simulated.
+</Callout>
+
+<div style={{ height: '1rem' }} />
+## ONERA's icing simulation suite, IGLOO2D
+
+IGLOO2D couples dedicated multi-physics solvers to model ice accretion on aircraft wings,
+either with a fast `predictor/corrector` approach, or with a more accurate `multi-time-step` approach.
+
+<Figure src="/assets/img/projects/icing/ice_growth_demo_nobg.gif"
+caption="Multistep ice accretion simulation with IGLOO2D for two different airfoils
+at different atmospheric conditions." width="85%" dark="invert" />
+
+
+<IcingLoop
+  highlight={["aero"]}
+  caption="The IGLOO2D computational loop, from the clean profile to the final iced shape."
+/>
+
+<Callout type="tip">
+**Note**: I ran the full IGLOO2D chain, from mesh generation to ice accretion, for the validation and
+benchmark cases. My development work focused on the AERO2D module, specifically its integral boundary
+layer models, which predict the heat transfer coefficient (h<sub>t</sub>) on ice-roughened walls.
+</Callout>
+
+
+<div style={{ height: '1rem' }} />
+## Part I $\cdot$ NASA/ONERA Icing Benchmark
+
+The benchmark is a joint NASA/ONERA test of icing codes on `14 large glaze-ice conditions`, which are
+widely considered the hardest ice shapes to predict. IGLOO2D was compared with NASA's `LEWICE` and with ice
+shapes measured in the Icing Research Tunnel at NASA Glenn. For each case we compared the ice shape, the
+iced area, and the height and angle of the upper and lower horns.
+
+Two IGLOO2D strategies were tested:
+
+- **Predictor/corrector (P/C):** fast and robust, run on the default coarse structured grid (128 nodes on the profile).
+  A grid study showed that refining the grid barely changed the result.
+- **Multistep:** more accurate but more expensive, run on a very fine unstructured grid (~66k cells) with
+  50 time steps, chosen after a convergence study on the number of steps and the grid size.
+
+<Figure
+  src="/assets/img/projects/icing/igloo2d_icing_cases.svg"
+  caption="Ice shape comparison between LEWICE (NASA) and IGLOO2D (ONERA). Experimental results provided by NASA
+are depicted using solid plain grayscale. The darker the shape, the more likely the experimental ice shape.
+The experimental ice shapes are obtained from a statistical average (several trials of the same experiment
+or spanwise average) showing the experimental repeatability. [<a href='https://doi.org/10.2514/6.2017-3417' target='_blank' rel='noopener'>1</a>]"
+  dark="invert"
+/>
+
+### Benchmark atmospheric icing conditions
+
+| No. | Airfoil   | Chord (m) | Airspeed (m/s) | AoA (°) | MVD (µm) | LWC (g/m³) | Total T (°C) | Static T (°C) | Spray (s) |
+| --: | --------- | --------: | -------------: | ------: | -------: | ---------: | -----------: | ------------: | --------: |
+|  3  | NACA0012  |  0.5334   |  102.9         |   4     |   30     |   1.80     |   -5.6       |  -10.9        |   360     |
+|  4  | NACA0012  |  0.9144   |   77.1         |   0     |   15     |   1.00     |   -8.3       |  -11.3        |  1224     |
+|  7  | GLC305    |  0.3048   |  139.4         |   0     |   19     |   1.12     |   -7.9       |  -17.6        |   138     |
+|  9  | GLC305    |  0.6096   |   89.4         |   0     |   35     |   1.30     |   -6.0       |  -10.0        |   360     |
+| 11  | GLC305    |  0.9144   |   90.0         |   6     |   20.0   |   0.54     |   -0.8       |   -4.8        |  1350     |
+| 13  | LTHS      |  0.9144   |  130.2         |   0     |   21.0   |   0.56     |   -1.4       |   -9.8        |  1476     |
+
+<p style={{ textAlign: 'center', fontSize: '0.875rem', opacity: 0.75, marginTop: '0.5rem' }}>
+  Icing conditions of the NASA/ONERA benchmark (6 out of 14 large glaze-ice cases, Icing Research Tunnel at NASA Glenn) [[1](https://doi.org/10.2514/6.2017-3417)].<br />
+  MVD: Median Volume Diameter (of droplets); LWC: Liquid Water Content
+</p>
+
+### Iced area
+
+| No. | Experiment (10⁻³ m²) | LEWICE (error) | IGLOO2D P/C (error) | IGLOO2D multistep (error) |
+| --: | -------------------: | -------------: | ------------------: | ------------------------: |
+|  3  | 1.594 | 1.607 (0.8%)  | 2.039 (27.9%) | 2.365 (48.3%)  |
+|  4  | 1.768 | 1.436 (18.8%) | 1.739 (1.6%)  | 1.771 (0.1%)   |
+|  7  | 0.190 | 0.305 (60.1%) | 0.370 (94.1%) | 0.391 (105.1%) |
+|  9  | 0.795 | 0.865 (8.8%)  | 1.061 (33.5%) | 1.139 (43.3%)  |
+| 11  | 1.408 | 1.276 (9.4%)  | 1.475 (4.7%)  | 1.485 (5.4%)   |
+| 13  | 1.951 | 3.626 (85.8%) | 3.185 (63.2%) | 3.010 (54.3%)  |
+
+<p style={{ textAlign: 'center', fontSize: '0.875rem', opacity: 0.75, marginTop: '0.5rem' }}>
+  Iced area for the same six conditions, relative error vs. experiment in brackets [[1](https://doi.org/10.2514/6.2017-3417)].
+</p>
+
+<Callout type="tip" title="Key findings">
+- **Similar to LEWICE:** the P/C shapes closely match LEWICE's, except for thicker ice near the leading edge.
+- **Horns:** the multistep approach places the horns better, but makes them sharper and taller than measured.
+- **Overestimation:** both codes tend to overpredict the iced area, mainly from too much runback ice
+  behind the horns. We attributed this to physics missing from the model, 
+  mainly droplet shedding (important at high LWC), and separation bubbles behind the horns, which are not captured by the 
+  inviscid flow (Euler) model.
+- **Engineering use:** even the fast predictor/corrector on a coarse grid gives the overall shape and accreted mass
+  well enough for engineering use.
+</Callout>
+
+<div style={{ height: '1rem' }} />
+## Part II $\cdot$ Ice-Roughened Wall Heat Transfer Models
+Among the possible causes of the ice overprediction, alongside droplet shedding and separation bubbles, 
+was the heat transfer coefficient $h_t$ on ice-roughened walls. This was the part I worked on next.
+On rough ice, the standard `equivalent sand-grain roughness` approach may predict the skin friction $c_f$ well
+but **overpredicts the heat transfer** $h_t$. In other words, the Reynolds analogy between momentum and heat
+transfer no longer holds. This is because roughness affects heat transfer in two ways:
+turbulent diffusion, governed by the roughness height $k_s$, and the extra wetted surface,
+captured by the corrected wetted surface ratio $S_\text{corr}$.
+
+`Aupoix's model`, derived from higher-fidelity discrete element simulations, corrects for this by
+raising the turbulent Prandtl number $\mathcal{P}r_t$ inside the rough sublayer. This lowers the turbulent
+conductivity, and therefore the wall heat flux:
+
+<Callout>
+$$
+\begin{aligned}
+\mathcal{P}r_t &= \mathcal{P}r_{t,\text{smooth}} + \Delta\mathcal{P}r_t,
+\qquad \Delta\mathcal{P}r_t = \mathcal{F}(k_s^+, S_\text{corr})\, e^{-y/k} \\
+\mathcal{F} &= \mathcal{A}\,(\Delta u^+)^2 + \mathcal{B}\,\Delta u^+ \\
+\mathcal{A} &= (0.0155 - 0.0035\,S_\text{corr})\,\{1 - \exp[-12\,(S_\text{corr} - 1)]\} \\
+\mathcal{B} &= -0.08 + 0.25\,\exp[-10\,(S_\text{corr} - 1)]
+\end{aligned}
+$$
+where $\Delta u^+(k_s^+)$ is the velocity shift from Colebrook/Grigson or Nikuradse, and $k$ is the rough sublayer thickness.
+</Callout>
+
+This model was adapted, originally built for RANS solvers, into an **integral boundary layer** formulation
+(the *AGC integral model*: Aupoix–Grigson–Colebrook) so it could be used inside IGLOO2D. Tested on [Dukhan's
+rough flat plates](https://doi.org/10.2514/2.2556) and an iced NACA0012, it works best as a `closure relation` of the boundary layer model rather than
+as a post-processing step.
+
+<Gallery
+  sizes={[0.95, 1.8]}
+  align="center"
+  dark="invert"
+  gap="2rem"
+  images={[
+    { src: '/assets/img/projects/icing/dukhan_ice_case2.svg' },
+    { src: '/assets/img/projects/icing/dukhan_htc_case2.svg' },
+    { src: '/assets/img/projects/icing/dukhan_ice_case4.svg' },
+    { src: '/assets/img/projects/icing/dukhan_htc_case4.svg' },
+  ]}
+  caption="Ice-roughened model surfaces (left) and predicted heat transfer coefficient, h<sub>t</sub>,
+  for different boundary layer models (right)."
+/>

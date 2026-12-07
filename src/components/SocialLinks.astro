@@ -1,0 +1,67 @@
+---
+import { site } from '@config/site';
+import { withBase } from '@utils/base';
+
+import IconArxiv from '~icons/academicons/arxiv';
+import IconGoogleScholar from '~icons/academicons/google-scholar';
+import IconOrcid from '~icons/academicons/orcid';
+import IconResearchgate from '~icons/academicons/researchgate';
+import IconGithub from '~icons/fa-brands/github';
+import IconLinkedin from '~icons/fa-brands/linkedin';
+import IconTwitter from '~icons/fa-brands/twitter';
+import IconBriefcase from '~icons/fa-solid/briefcase';
+import IconEnvelope from '~icons/fa-solid/envelope';
+import IconFilePdf from '~icons/fa-solid/file-pdf';
+
+interface Props {
+  /** Additional CSS classes for the container */
+  class?: string;
+  /** Icon size in pixels */
+  size?: number;
+}
+
+const { class: className = '', size = 18 } = Astro.props;
+const s = site.socials;
+
+// Each link is shown only when its value is set in src/config/site.ts → socials
+const candidates = [
+  [s.email, `mailto:${s.email}`, 'Email', IconEnvelope],
+  [s.scholar_userid, `https://scholar.google.com/citations?user=${s.scholar_userid}`, 'Google Scholar', IconGoogleScholar],
+  [s.orcid_id, `https://orcid.org/${s.orcid_id}`, 'ORCID', IconOrcid],
+  [s.researchgate_username, `https://www.researchgate.net/profile/${s.researchgate_username}`, 'ResearchGate', IconResearchgate],
+  [s.arxiv_id, `https://arxiv.org/a/${s.arxiv_id}.html`, 'arXiv', IconArxiv],
+  [s.linkedin_username, `https://www.linkedin.com/in/${s.linkedin_username}`, 'LinkedIn', IconLinkedin],
+  [s.github_username, `https://github.com/${s.github_username}`, 'GitHub', IconGithub],
+  [s.x_username, `https://x.com/${s.x_username}`, 'X (Twitter)', IconTwitter],
+  [s.work_url, s.work_url, 'Work page', IconBriefcase],
+  [s.cv_pdf, s.cv_pdf && withBase(s.cv_pdf), 'CV', IconFilePdf],
+] as const;
+
+const links = candidates
+  .filter(([value]) => !!value)
+  .map(([, href, label, Icon]) => ({ href: href as string, label, Icon }));
+---
+
+<div class={`social-links flex flex-wrap gap-2 ${className}`}>
+  {
+    links.map((link) => (
+      <a
+        href={link.href}
+        aria-label={link.label}
+        title={link.label}
+        target={link.href.startsWith('mailto:') ? undefined : '_blank'}
+        rel={link.href.startsWith('mailto:') ? undefined : 'noopener noreferrer'}
+        style="color: var(--global-text-color); text-decoration: none; transition: color 0.15s;"
+        class="social-link"
+      >
+        <link.Icon width={size} height={size} aria-hidden="true" />
+      </a>
+    ))
+  }
+</div>
+
+<style>
+  .social-link:hover {
+    color: var(--global-theme-color) !important;
+  }
+</style>

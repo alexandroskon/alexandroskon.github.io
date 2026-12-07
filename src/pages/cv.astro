@@ -1,0 +1,155 @@
+---
+import CVEntry from '@components/cv/CVEntry.astro';
+import CVSection from '@components/cv/CVSection.astro';
+import { site } from '@config/site';
+import Page from '@layouts/Page.astro';
+import { withBase } from '@utils/base';
+import yaml from 'js-yaml';
+
+import IconFilePdf from '~icons/fa-solid/file-pdf';
+
+import cvRaw from '../data/cv.yml?raw';
+
+type Entry = { dates?: string | number; title?: string; subtitle?: string; details?: string[] };
+type Section =
+  | { title: string; type: 'info'; items: Array<{ name: string; value: string }> }
+  | { title: string; type: 'list'; items: string[] }
+  | { title: string; type?: undefined; items: Entry[] };
+
+const { sections = [] } = (yaml.load(cvRaw) ?? {}) as { sections?: Section[] };
+const slug = (s: string) => s.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/(^-|-$)/g, '');
+---
+
+<Page title={site.cv.title} description={`Biography of ${site.author.name}`}>
+  <div class="post">
+    <header class="post-header">
+      <h1 class="post-title">
+        {site.cv.title}
+        {
+          site.cv.pdfPath && (
+            <a
+              href={withBase(site.cv.pdfPath)}
+              target="_blank"
+              rel="noopener noreferrer"
+              class="float-right"
+              aria-label="Download CV PDF"
+            >
+              <IconFilePdf />
+            </a>
+          )
+        }
+      </h1>
+    </header>
+
+    <article>
+      <div class="cv-page-wrapper">
+        <!-- Sidebar table of contents -->
+        <nav class="cv-sidebar-toc" aria-label="Bio sections">
+          <ul>
+            {
+              sections.map((s) => (
+                <li>
+                  <a href={`#${slug(s.title)}`}>{s.title}</a>
+                </li>
+              ))
+            }
+          </ul>
+        </nav>
+
+        <div class="cv">
+          {
+            sections.map((s) => (
+              <CVSection title={s.title} id={slug(s.title)}>
+                {s.type === 'info' ? (
+                  <table class="table table-cv table-sm table-borderless">
+                    {s.items.map((row) => (
+                      <tr>
+                        <td class="p-1 pr-2 font-weight-bold">
+                          <b>{row.name}</b>
+                        </td>
+                        <td class="p-1 pl-2 font-weight-light" set:html={row.value} />
+                      </tr>
+                    ))}
+                  </table>
+                ) : s.type === 'list' ? (
+                  <ul class="card-text font-weight-light cv-plain-list">
+                    {s.items.map((item) => (
+                      <li set:html={item} />
+                    ))}
+                  </ul>
+                ) : (
+                  <ul class="card-text font-weight-light list-group list-group-flush">
+                    {s.items.map((e) => (
+                      <CVEntry {...e} />
+                    ))}
+                  </ul>
+                )}
+              </CVSection>
+            ))
+          }
+        </div>
+      </div>
+    </article>
+  </div>
+</Page>
+
+<style>
+  /* Two-column layout: sidebar + content */
+  .cv-page-wrapper {
+    display: flex;
+    gap: 2rem;
+    align-items: flex-start;
+  }
+
+  /* Sticky left sidebar TOC */
+  .cv-sidebar-toc {
+    flex-shrink: 0;
+    width: 180px;
+    position: sticky;
+    top: 80px;
+    max-height: calc(100vh - 100px);
+    overflow-y: auto;
+  }
+
+  .cv-sidebar-toc ul {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+    border-left: 2px solid var(--global-divider-color);
+  }
+
+  .cv-sidebar-toc li a {
+    display: block;
+    padding: 0.3rem 0 0.3rem 0.75rem;
+    font-size: 0.8rem;
+    color: var(--global-text-color-light);
+    text-decoration: none;
+    transition: color 0.15s ease;
+    line-height: 1.3;
+  }
+
+  .cv-sidebar-toc li a:hover {
+    color: var(--global-theme-color);
+  }
+
+  .cv {
+    flex: 1;
+    min-width: 0;
+  }
+
+  .cv-plain-list {
+    list-style: disc;
+    padding-left: 1.25rem;
+    margin: 0;
+  }
+
+  /* Hide sidebar on small screens */
+  @media (max-width: 768px) {
+    .cv-page-wrapper {
+      flex-direction: column;
+    }
+    .cv-sidebar-toc {
+      display: none;
+    }
+  }
+</style>

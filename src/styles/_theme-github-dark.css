@@ -1,0 +1,116 @@
+/*
+ * GitHub-dark look: GitHub Dark background, light blue-lavender links,
+ * pink inline-code highlights and labels. Matching GitHub-style light mode.
+ * Crisp shapes: small radius, flat 1px borders.
+ *
+ * Enabled by `@import './_theme-github-dark.css';` in global.css — delete that
+ * line to go back to the original as-folio look.
+ */
+
+/* ─── Light mode ─────────────────────────────────────────────────────────── */
+:root {
+  --global-bg-color: #ffffff;
+  --global-text-color: #1f2328;
+  --global-text-color-light: #59636e;
+  --global-theme-color: var(--user-accent-light, #5a4fcf); /* links, titles */
+  --global-hover-color: #bf3989;
+  --global-hover-text-color: #ffffff;
+  --global-dropdown-hover-bg: #5a4fcf;
+  --global-divider-color: #d1d9e0;
+  --global-card-bg-color: #ffffff;
+  --global-code-bg-color: #fbeff5;
+  --global-footer-bg-color: #0d1117;
+  --global-footer-text-color: #8b949e;
+  --global-footer-link-color: #b4befe;
+
+  --theme-pink: #bf3989; /* inline code + labels */
+  --theme-pink-text: #ffffff; /* text on pink labels */
+  --radius-crisp: 3px;
+}
+
+/* ─── Dark mode: GitHub Dark ─────────────────────────────────────────────── */
+html[data-theme='dark'] {
+  --global-bg-color: #0d1117;
+  --global-text-color: #e6edf3;
+  --global-text-color-light: #8b949e;
+  --global-theme-color: var(--user-accent-dark, #b4befe); /* links, titles */
+  --global-hover-color: #ff79c6;
+  --global-hover-text-color: #0d1117;
+  --global-dropdown-hover-bg: rgba(180, 190, 254, 0.12);
+  --global-divider-color: #30363d;
+  --global-card-bg-color: #010409;
+  --global-code-bg-color: rgba(255, 121, 198, 0.1);
+  --global-footer-bg-color: #010409;
+  --global-footer-text-color: #8b949e;
+  --global-footer-link-color: #b4befe;
+
+  --theme-pink: #ff79c6;
+  --theme-pink-text: #0d1117;
+}
+
+/* Inline `code` highlights in pink */
+code:not(pre code) {
+  color: var(--theme-pink);
+}
+
+/* Publication labels (J. Fluid Mech., IEEE TIP…) in pink —
+   on the publications page (abbr.badge) and the about page (.badge-abbr) */
+.badge-abbr {
+  background-color: var(--theme-pink);
+  color: var(--theme-pink-text);
+}
+abbr.badge {
+  background-color: var(--theme-pink) !important;
+  color: var(--theme-pink-text) !important;
+}
+
+/* Date badges on the bio page in pink (inside the same layer as the theme's
+   original rule, so this more specific selector wins) */
+@layer utilities {
+  .date-column .danger-color-dark {
+    background-color: var(--theme-pink) !important;
+    color: var(--theme-pink-text) !important;
+  }
+}
+
+/* Publication link buttons (Abs, DOI, HTML, PDF…) outlined in pink */
+.publications ol.bibliography li .links .btn,
+.pub-actions .btn {
+  color: var(--theme-pink) !important;
+  border-color: var(--theme-pink) !important;
+}
+.publications ol.bibliography li .links .btn:hover,
+.pub-actions .btn:hover {
+  background-color: var(--theme-pink) !important;
+  color: var(--theme-pink-text) !important;
+}
+
+/* ─── Crisp shapes: small radius, no soft shadows, hairline borders ─────── */
+.rounded,
+.card,
+.badge,
+.btn,
+.btn-sm,
+abbr.badge,
+input[type='search'],
+.list-group-item,
+img.preview {
+  border-radius: var(--radius-crisp) !important;
+}
+
+.z-depth-1,
+.z-depth-1-half,
+.card,
+.card:hover {
+  box-shadow: none !important;
+}
+
+.card,
+img.z-depth-1,
+img.preview {
+  border: 1px solid var(--global-divider-color) !important;
+}
+
+.publications h2.pub-group {
+  border-bottom: 2px solid var(--global-theme-color);
+}

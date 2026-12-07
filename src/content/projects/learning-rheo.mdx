@@ -1,0 +1,165 @@
+---
+title: Learning the Rheology of a Fluid
+description: |
+ from noisy flow MRI data of 
+ a non-Newtonian jet
+img: /assets/img/projects/learning_rheo/3d_flow_mri_jet.jpg
+importance: 27
+category: inverse problems in fluid mechanics
+status: completed
+builds_on: [cham3]
+short_title: "Learning Rheology from flow MRI"
+related_publications: [kontogiannis2024b, Kontogiannis_2025]
+---
+
+import Figure from '@components/project/Figure.astro';
+import Gallery from '@components/project/Gallery.astro';
+import Callout from '@components/project/Callout.astro';
+
+
+
+<Callout title="Paper">
+**Alexandros Kontogiannis**, Richard Hodgkinson, Steven Reynolds, and Emily Manchester, 
+[Learning rheological parameters of non-Newtonian fluids from velocimetry data](https://doi.org/10.1017/jfm.2025.92),
+*Journal of Fluid Mechanics*, 2025.
+</Callout>
+
+
+<Callout type="warning" title="JFM Editors' Pick">
+  
+  [**Sarah Waters**](https://www.cambridge.org/core/blog/2025/05/19/jfm-rapids-the-editors-insights-2025/): <br/>
+  *“This exciting and innovative work, combining theory and experiment, 
+  infers the rheological parameters of a non-Newtonian fluid from velocity fields alone. 
+  Specifically, the authors solve a Bayesian-based inverse problem that assimilates velocimetry 
+  data of a shear-thinning fluid to jointly reconstruct the flow field and quantitatively 
+  determine its parameters.  This important and impactful study paves the way for determining 
+  rheological parameters from velocity data for a wealth of applications underpinned 
+  by complex fluid flows, including in biological and industrial fluid mechanics.”*
+</Callout>
+
+<div style={{ height: '1rem' }} />
+## Learning the Rheology via Navier-Stokes Inversion
+
+### Baseline Method
+We treat the unknowns of the flow as parameters of a Navier–Stokes problem,
+
+$$
+\boldsymbol{x} = \big({\color{#e0569f}\Omega},\, {\color{#e0569f}\boldsymbol{g}_i},\, {\color{#e0569f}\boldsymbol{g}_o},\, {\color{#e0569f}\nu_e}\big),
+$$
+
+namely the flow domain, the inlet and outlet boundary conditions, and the effective viscosity. We then look for the
+**most likely** parameters given the measured velocity $\boldsymbol{u}^\star$, the *maximum a posteriori* (MAP) estimate
+
+$$
+\boldsymbol{x}^\circ = \operatorname{argmin}_{\boldsymbol{x}}\, \mathscr{J},
+$$ 
+where
+
+$$
+\mathscr{J} \coloneqq -\log \pi\big(\boldsymbol{x} \,\big|\, \boldsymbol{u}^\star\big)
+= \underbrace{\tfrac{1}{2}\big\lVert \boldsymbol{u}^\star - \mathcal{Z}\boldsymbol{x} \big\rVert^2_{\mathcal{C}_{\boldsymbol{u}}}}_{\text{fit the data}}
++ \underbrace{\tfrac{1}{2}\big\lVert \boldsymbol{x} - \overline{\boldsymbol{x}} \big\rVert^2_{\mathcal{C}_{\boldsymbol{x}}}}_{\text{stay close to the prior}} .
+$$
+
+Here $\mathcal{Z}$ maps the parameters to a velocity field by solving the steady Navier–Stokes problem
+
+$$
+\left\{
+\begin{alignedat}{2}
+\boldsymbol{u}\cdot\nabla\boldsymbol{u} - \nabla\cdot\big(2\,{\color{#e0569f}\nu_e}\,\boldsymbol{\varepsilon}(\boldsymbol{u})\big) + \nabla p &= \boldsymbol{0} &\quad& \text{in } {\color{#e0569f}\Omega}, \\
+\nabla\cdot\boldsymbol{u} &= 0 && \text{in } {\color{#e0569f}\Omega}, \\
+\boldsymbol{u} &= \boldsymbol{0} && \text{on } {\color{#e0569f}\Gamma}, \\
+\boldsymbol{u} &= {\color{#e0569f}\boldsymbol{g}_i} && \text{on } {\color{#e0569f}\Gamma_i}, \\
+-2\,{\color{#e0569f}\nu_e}\,\boldsymbol{\varepsilon}(\boldsymbol{u})\cdot\boldsymbol{\nu} + p\,\boldsymbol{\nu} &= {\color{#e0569f}\boldsymbol{g}_o} && \text{on } {\color{#e0569f}\Gamma_o},
+\end{alignedat}
+\right.
+$$
+
+with strain rate $\varepsilon_{ij} \coloneqq \tfrac{1}{2}(\partial_j u_i + \partial_i u_j)$. The unknown parameters are shown in pink.
+
+> More details on the formulation and the solver are in [our *Inverse Problems* paper](/publications/Kontogiannis_2025/).
+
+### Extension to non-Newtonian fluids (with no memory)
+We used steady 3D flow MRI experiments of a laminar jet through a sudden expansion (the FDA nozzle).
+The fluid is a non-Newtonian blood analogue, whose effective viscosity follows the Carreau model:
+
+$$
+\mu_e(\dot{\gamma};\, \boldsymbol{p}_\mu) \coloneqq
+{\color{#e0569f}\mu_\infty} + {\color{#e0569f}\delta\mu}
+\big(1 + ({\color{#e0569f}\lambda}\,\dot{\gamma})^2\big)^{({\color{#e0569f}n} - 1)/2},
+\qquad
+\dot{\gamma} \coloneqq \sqrt{2\,\boldsymbol{\varepsilon}(\boldsymbol{u}) : \boldsymbol{\varepsilon}(\boldsymbol{u})},
+$$
+where ${\color{#e0569f}\nu_e} = {\color{#e0569f}\mu_e} / \rho$.
+
+> The goal is to **jointly reconstruct the flow field and learn the rheology parameters** <br />
+$\boldsymbol{p}_\mu = ({\color{#e0569f}\mu_\infty}, {\color{#e0569f}\delta\mu}, {\color{#e0569f}\lambda}, {\color{#e0569f}n})$
+from the flow MRI data alone.
+
+
+### Reconstructed flow and rheology
+> Starting from a **Newtonian fluid prior**, the algorithm **learns the non-Newtonian fluid** rheology from the flow MRI data:
+
+<Gallery
+  columns={2}
+  gap="2rem"
+  align="center"
+  dark="invert"
+  images={[
+    { src: '/assets/img/projects/learning_rheo/jet_mri_vs_rec.svg', caption: '(a) Reconstructed velocity field vs. Measured (flow MRI)', dark: 'none' },
+    { src: '/assets/img/projects/learning_rheo/jet_mri_vs_rec_slices2.svg', caption: '(b) Transverse velocity slices' },
+    { src: '/assets/img/projects/learning_rheo/jet_gamma_dot.svg', caption: '(c) Shear-rate magnitude, reconstructed and prior', dark: 'none' },
+    { src: '/assets/img/projects/learning_rheo/jet_visc_eff.svg', caption: '(d) Effective viscosity, reconstructed and prior', dark: 'none' },
+  ]}
+/>
+
+
+<Figure
+  dark="invert"
+  src="/assets/img/projects/learning_rheo/rheo_evol_beamer.png"
+  caption="Evolution of the learned rheology, from the Newtonian prior to the non-Newtonian posterior."
+  width="70%"
+/>
+
+To validate the result, we ran independent rheometry experiments that measure $\mu_e(\dot{\gamma})$
+directly. The parameters learned from flow MRI agree with the rheometry.
+
+<Figure
+  dark="invert"
+  src="/assets/img/projects/learning_rheo/rheo_learned.svg"
+  caption="Rheology learned from flow MRI vs. independent rheometry measurements."
+/>
+
+<Figure
+  dark="invert"
+  src="/assets/img/projects/learning_rheo/rheo_evol_beamer2.png"
+  caption="Posterior uncertainty of the rheology parameters."
+  width="95%"
+/>
+
+<Callout type="warning" title="What the data cannot tell us (yet)">
+The posterior uncertainty collapses along ${\color{#e0569f}n}$ and ${\color{#e0569f}\delta\mu}$, but not along
+${\color{#e0569f}\mu_\infty}$ and ${\color{#e0569f}\lambda}$. The learned model is most uncertain at the two ends of the
+shear-rate range:
+
+- **Low shear,** $\dot{\gamma} \lesssim 10\ \mathrm{s^{-1}}$: the velocities are small, so the signal-to-noise ratio is too low to resolve them.
+  This calls for **higher-SNR** flow MRI data.
+- **High shear,** $\dot{\gamma} \gtrsim 200\ \mathrm{s^{-1}}$: the jet only reaches $\dot{\gamma} \le 200\ \mathrm{s^{-1}}$,
+  so the data contains no information there. This calls for experiments at **higher flow speeds** in the same geometry.
+</Callout>
+
+<Callout type="tip" title="So what?">
+We learned the rheology of a non-Newtonian fluid from flow MRI data alone. A Bayesian inverse Navier–Stokes
+solver reconstructs the noisy flow field and learns the Carreau viscosity parameters with their uncertainties.
+**Independent rheometry confirmed the learned parameters**. The same approach works for any differentiable
+generalised Newtonian model, and could extend to viscoelastic fluids.
+To the best of our knowledge, this was the first time
+flow MRI was used to measure rheological parameters **non-invasively**.
+</Callout>
+
+
+> The flow MRI data are openly available:
+https://doi.org/10.17863/CAM.113320.
+
+> Supported by UKRI (EPSRC) National Fellowships in Fluid Dynamics (NFFDy), Grant
+EP/X028232/1.

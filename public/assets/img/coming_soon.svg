@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 750" width="1200" height="750">
+  <rect width="1200" height="750" fill="#161b22"/>
+
+  <!-- robot -->
+  <g stroke="#c9d1d9" stroke-width="10" stroke-linecap="round" stroke-linejoin="round" fill="none">
+    <path d="M600 190 V230"/>
+    <rect x="490" y="230" width="220" height="170" rx="44"/>
+  </g>
+  <circle cx="600" cy="178" r="14" fill="#e0569f"/>
+  <circle cx="560" cy="310" r="15" fill="#c9d1d9"/>
+  <circle cx="640" cy="310" r="15" fill="#c9d1d9"/>
+
+  <!-- text -->
+  <text x="600" y="530" text-anchor="middle" font-family="'Fira Sans', 'Helvetica Neue', Arial, sans-serif"
+        font-size="64" font-weight="700" letter-spacing="6" fill="#c9d1d9">COMING SOON</text>
+</svg>
