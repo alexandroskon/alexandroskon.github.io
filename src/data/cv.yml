@@ -17,7 +17,7 @@ sections:
       - name: position
         value: Assistant Research Professor of Physics-based Machine Learning at the Department of Engineering, University of Cambridge.
       - name: address
-        value: CUED, Trumpington Street, Cambridge, CB2 1PZ, UK
+        value: Engineering Department, Trumpington Street, Cambridge, CB2 1PZ, UK
       - name: languages
         value: English, French, Greek
 
