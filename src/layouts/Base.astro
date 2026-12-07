@@ -142,6 +142,23 @@ const personJsonLd = isHome ? JSON.stringify({
       applyTheme();
       document.addEventListener('astro:after-swap', applyTheme);
     </script>
+    <script
+  is:inline
+  data-goatcounter="https://alexandroskon.goatcounter.com/count"
+  data-goatcounter-settings='{"no_onload": true}'
+  async
+  src="//gc.zgo.at/count.js"></script>
+  <script is:inline>
+    // Count every page view, including pages opened without a full reload
+    function gcCount(tries) {
+      if (window.goatcounter && window.goatcounter.count) {
+        window.goatcounter.count({ path: location.pathname + location.search });
+      } else if ((tries || 0) < 20) {
+        setTimeout(function () { gcCount((tries || 0) + 1); }, 300);
+      }
+    }
+    document.addEventListener('astro:page-load', function () { gcCount(0); });
+  </script>
   </head>
 
   <body
